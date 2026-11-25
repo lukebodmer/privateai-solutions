@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import InstallPicker from '../components/InstallPicker.astro';
 
-// The install path is Neuman's, and it is Nix: one flake, a NixOS module for
-// the server and a home-manager module for the client. Every command here is
-// from docs/setup.md, checked against nix/module/{default,client}.nix — change
-// them there first, then here.
+// The install path is Neuman's: one flake with a NixOS module for the server
+// and a home-manager module for the client, and a .deb of each for Ubuntu
+// 24.04. Every command here is from docs/setup.md and docs/platforms.md,
+// checked against nix/module/, deploy/ubuntu/ and the client package's
+// postinst — change them there first, then here.
 //
 // Each section is one picker and the panels under it: a square per platform,
 // and the install of the one picked. A new platform is a tile in the list, a
@@ -46,7 +47,7 @@ const clientDebUrl = `/neuman/${clientDebFile}`;
 
 <Base
   title="Download — Private AI Solutions"
-  description="Install Neuman from its Nix flake: the server as a NixOS module, the client through home-manager."
+  description="Install Neuman on NixOS from its flake, or on Ubuntu 24.04 from a package: the server as a NixOS module or a .deb, the client through home-manager or a .deb."
 >
   <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-16">
 
@@ -59,10 +60,11 @@ const clientDebUrl = `/neuman/${clientDebFile}`;
 
     <PageHeader eyebrow="Neuman" title="Download" accent="Neuman" class="mb-10">
       <p>
-        Neuman is two programs and one flake. The <span class="text-nord-100">server</span>
+        Neuman is two programs. The <span class="text-nord-100">server</span>
         runs the models and keeps the record, on the appliance you own; the
         <span class="text-nord-100">client</span> runs on each machine a person works
-        at. Pick a platform to see its install.
+        at. Both are a flake on NixOS and a package on Ubuntu 24.04. Pick a platform
+        to see its install.
       </p>
     </PageHeader>
 
@@ -283,12 +285,31 @@ neuman-client login --server https://neuman.example.com --user you</code></pre>
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>The package is built for 24.04's Python 3.12, and depends on git. Chromium is recommended, not bundled: <code class={ic}>chromium</code>, <code class={ic}>chromium-browser</code>, <code class={ic}>google-chrome</code> or the Chromium snap all work.</span>
+                    <span>The package is built for 24.04's Python 3.12, and depends on git. Chromium is recommended, not bundled, and is found on <code class={ic}>PATH</code>: <code class={ic}>chromium</code>, <code class={ic}>chromium-browser</code>, <code class={ic}>google-chrome</code> or <code class={ic}>google-chrome-stable</code>.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>On 24.04 <code class={ic}>chromium</code> is the snap, so a machine with no browser gets one that is confined. The next step is the consequence; Google Chrome's <code class={ic}>.deb</code> needs none of it.</span>
                   </li>
                 </ul>
               </li>
               <li>
-                <p class={stepLabel}>3 &middot; Log in to the appliance</p>
+                <p class={stepLabel}>3 &middot; If Chromium is Ubuntu's snap, allow it the DevTools port</p>
+                <pre class={code}><code>sudo snap connect chromium:network-bind</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>The snap may write only to non-hidden paths under your home, so Neuman keeps its browser profile in <code class={ic}>~/snap/chromium/common/neuman-browser</code> rather than under <code class={ic}>~/.local</code>. Skip this command if your browser came from a package.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>Without the connection the browser starts and <code class={ic}>browse</code> cannot reach it. The browser unit waits for that port and fails with a sentence naming this command, rather than sitting there looking healthy.</span>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <p class={stepLabel}>4 &middot; Log in to the appliance</p>
                 <pre class={code}><code>{`neuman-client login --server https://neuman.example.com --user you`}</code></pre>
 
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
@@ -299,7 +320,7 @@ neuman-client login --server https://neuman.example.com --user you</code></pre>
                 </ul>
               </li>
               <li>
-                <p class={stepLabel}>4 &middot; Start it</p>
+                <p class={stepLabel}>5 &middot; Start it</p>
                 <pre class={code}><code>{`systemctl --user daemon-reload
 systemctl --user enable --now neuman-client.service
 systemctl --user enable --now neuman-browser.service`}</code></pre>
@@ -308,6 +329,10 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
                     <span>The browser service opens the window; the Neuman entry in the application menu starts it again later.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>If no window opens, <code class={ic}>journalctl --user -u neuman-browser -n 20</code> gives one sentence about why — the port from step 3, a profile another window holds, or the browser itself.</span>
                   </li>
                 </ul>
               </li>
@@ -320,7 +345,7 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
               </li>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
-                <span><code class={ic}>neuman-client doctor</code> reports the interpreter, session, browser and socket — the first thing to run when something is wrong.</span>
+                <span><code class={ic}>neuman-client doctor</code> reports the interpreter, session, browser, profile and socket — and fails if the browser it found cannot open the profile it names. The first thing to run when something is wrong.</span>
               </li>
             </ul>
 
