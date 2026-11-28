@@ -29,22 +29,22 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 87
+          "percent": 88.3
         },
         {
           "name": "HTML",
-          "percent": 10.2
+          "percent": 9.1
         },
         {
           "name": "Other",
-          "percent": 2.8
+          "percent": 2.6
         }
       ],
       "source": "https://github.com/earendil-works/pi",
-      "fetched": "2026-11-17",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-17",
-      "snapshot_hash": "63574031e448fc2d51240b32539c5e301b9fff587e2d019ffb75ec644b7a5173",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "1330546cacaeb7980fb239c9be49265151d2c15404e8b49fd3ec2a4acbbb58fd",
       "snapshot_ext": "json"
     },
     "my_take": {

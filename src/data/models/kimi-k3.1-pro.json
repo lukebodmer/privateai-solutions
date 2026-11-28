@@ -156,39 +156,39 @@
       "quote": "Kimi K3.1 Pro (Max)"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 46.5,
+      "value": 46.6,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "fetched": "2026-11-12",
+      "fetched": "2026-11-26",
       "verified_by": "auto",
-      "verified_at": "2026-11-12",
-      "snapshot_hash": "a25963c9c45a7cc258f327657b5a8280b8076bb88b4bdd06f51f48a8c108b51e",
+      "verified_at": "2026-11-26",
+      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 28.28,
+      "value": 32.92,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-24",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "96ac6b94310077209a45be91767586c523ba491107b0b2091d0ee56862e63457",
+      "verified_at": "2026-11-24",
+      "snapshot_hash": "937f916f3d5ec1392a598060d13affb660d634cf8b4c5d840120566b9aa25c87",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 2.68,
+      "value": 2.89,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "2ecc214d3233635f940fefac989ecb1d79a18282bd856fed364e12e1b19765e7",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_coding": {
-      "value": 1532,
+      "value": 1535,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "native_size_gb": {
@@ -289,9 +289,25 @@
         {
           "provider": "Decart",
           "quantization": "mxfp4",
-          "input": 1.2,
-          "output": 6,
-          "cached_input": 0.12,
+          "input": 1.24,
+          "output": 6.2,
+          "cached_input": 0.124,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Pareto Inference",
+          "quantization": "mxfp4",
+          "input": 1.4,
+          "output": 7,
+          "cached_input": 0.14,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Morph",
+          "quantization": "fp8",
+          "input": 1.306,
+          "output": 8.55,
+          "cached_input": 0.163,
           "context_length": 1048576
         },
         {
@@ -315,7 +331,7 @@
           "quantization": "mxfp4",
           "input": 1.8,
           "output": 9,
-          "cached_input": 0.182,
+          "cached_input": 0.217,
           "context_length": 1048576
         },
         {
@@ -323,7 +339,7 @@
           "quantization": "mxfp4",
           "input": 1.8,
           "output": 9,
-          "cached_input": 0.182,
+          "cached_input": 0.217,
           "context_length": 1048576
         },
         {
@@ -337,6 +353,14 @@
         {
           "provider": "DeepInfra",
           "quantization": "bf16",
+          "input": 1.9,
+          "output": 9.5,
+          "cached_input": 0.19,
+          "context_length": 1048576
+        },
+        {
+          "provider": "DigitalOcean",
+          "quantization": "unknown",
           "input": 1.9,
           "output": 9.5,
           "cached_input": 0.19,
@@ -359,16 +383,8 @@
           "context_length": 1048576
         },
         {
-          "provider": "Alibaba",
-          "quantization": "unknown",
-          "input": 2,
-          "output": 10,
-          "cached_input": 0.2,
-          "context_length": 1048576
-        },
-        {
-          "provider": "DigitalOcean",
-          "quantization": "unknown",
+          "provider": "Doubleword",
+          "quantization": "mxfp4",
           "input": 2,
           "output": 10,
           "cached_input": 0.2,
@@ -423,6 +439,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "Reka",
+          "quantization": "unknown",
+          "input": 2,
+          "output": 10,
+          "cached_input": 0.2,
+          "context_length": 1048576
+        },
+        {
           "provider": "River",
           "quantization": "unknown",
           "input": 2,
@@ -439,11 +463,27 @@
           "context_length": 1048576
         },
         {
-          "provider": "Morph",
-          "quantization": "fp8",
-          "input": 0.932,
-          "output": 13.979,
-          "cached_input": 0.296,
+          "provider": "Alibaba",
+          "quantization": "unknown",
+          "input": 2.3,
+          "output": 11.5,
+          "cached_input": 0.23,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Io Net",
+          "quantization": "fp4",
+          "input": 2.2,
+          "output": 12,
+          "cached_input": 0.28,
+          "context_length": 1048320
+        },
+        {
+          "provider": "Fireworks",
+          "quantization": "unknown",
+          "input": 2.5,
+          "output": 12.5,
+          "cached_input": 0.25,
           "context_length": 1048576
         },
         {
@@ -485,13 +525,21 @@
           "output": 22,
           "cached_input": 0.22,
           "context_length": 1048576
+        },
+        {
+          "provider": "Alibaba",
+          "quantization": "unknown",
+          "input": 4.6,
+          "output": 23,
+          "cached_input": 0.23,
+          "context_length": 1048576
         }
       ],
       "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "06743ea05f3388d46768e8adffb53c99c1f106f0bd1e748dd4e8e8e5410ca65c",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "4e8355b40e4c8da5b9254c8c6528a5f5173a5d8a7ffdb974475acc6f914b6d80",
       "snapshot_ext": "json"
     },
     "architecture.experts": {
@@ -513,12 +561,12 @@
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {
-      "value": 1495,
+      "value": 1491,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {

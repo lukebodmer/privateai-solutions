@@ -194,57 +194,57 @@
       "verified_at": "2026-09-08"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 31.7,
+      "value": 31.6,
       "source": "https://artificialanalysis.ai/models/glm-5-3",
-      "fetched": "2026-11-08",
+      "fetched": "2026-11-26",
       "verified_by": "auto",
-      "verified_at": "2026-11-08",
-      "snapshot_hash": "452cb17ff0d2bd866af438d14a68120f18a1a257f75da1b58f76e533a7901305",
+      "verified_at": "2026-11-26",
+      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 1.26,
+      "value": 1.17,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "ed11bf3793c1907fce0648dedb85739cfada77792f0a5e8aac6adca7fbf626f8",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "d183d2fbfea31a8e4b87f16d729431db49099f2511a7e5500f05c69f55902cf2",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 4.4,
+      "value": 4.2921,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-11-17",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-17",
-      "snapshot_hash": "6697f4d3df6e5ad85fae7657dd2c05669b2ae6384eb8e31e2311965366937b06",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "d183d2fbfea31a8e4b87f16d729431db49099f2511a7e5500f05c69f55902cf2",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 2.0027,
+      "value": 1.85,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "81e16c687b6cb7b78674b9b7d4a8b5939e55d3b64a8358aa56a9b9cf555451a0",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "d183d2fbfea31a8e4b87f16d729431db49099f2511a7e5500f05c69f55902cf2",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 67.41,
+      "value": 90.88,
       "source": "https://artificialanalysis.ai/models/glm-5-3",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-26",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "2ecc214d3233635f940fefac989ecb1d79a18282bd856fed364e12e1b19765e7",
+      "verified_at": "2026-11-26",
+      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 1.64,
+      "value": 1.08,
       "source": "https://artificialanalysis.ai/models/glm-5-3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-26",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "96ac6b94310077209a45be91767586c523ba491107b0b2091d0ee56862e63457",
+      "verified_at": "2026-11-26",
+      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
       "snapshot_ext": "json"
     },
     "snapshot.huggingface_card": {
@@ -302,12 +302,12 @@
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.169,
+      "value": 0.19,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-24",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "81e16c687b6cb7b78674b9b7d4a8b5939e55d3b64a8358aa56a9b9cf555451a0",
+      "verified_at": "2026-11-24",
+      "snapshot_hash": "1efca0c4f684a2367d1e23d9f8faace5d601c14737c04ec9070c94fbf6472d80",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -319,12 +319,12 @@
       "quote": "GLM-5.3 (Max)"
     },
     "benchmark.arena_text_coding": {
-      "value": 1524,
+      "value": 1523,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
@@ -355,19 +355,19 @@
           "context_length": 1048576
         },
         {
-          "provider": "Featherless",
-          "quantization": "unknown",
-          "input": 0.42,
-          "output": 1.32,
-          "cached_input": 0.078,
-          "context_length": 262144
-        },
-        {
           "provider": "DeepInfra",
           "quantization": "fp4",
           "input": 0.45,
           "output": 2,
           "cached_input": 0.1,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Cloudflare",
+          "quantization": "unknown",
+          "input": 0.56,
+          "output": 1.76,
+          "cached_input": 0.104,
           "context_length": 1048576
         },
         {
@@ -419,7 +419,15 @@
           "context_length": 1048576
         },
         {
-          "provider": "Cloudflare",
+          "provider": "Doubleword",
+          "quantization": "nvfp4",
+          "input": 0.6,
+          "output": 2.4,
+          "cached_input": 0.3,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Fireworks",
           "quantization": "unknown",
           "input": 0.7,
           "output": 2.2,
@@ -435,19 +443,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "GMICloud",
-          "quantization": "fp8",
-          "input": 0.7,
-          "output": 2.2,
-          "cached_input": 0.13,
-          "context_length": 1048576
-        },
-        {
           "provider": "Tenstorrent",
           "quantization": "fp8",
           "input": 0.6,
           "output": 2.5,
-          "cached_input": 0.1,
+          "cached_input": 0.14,
           "context_length": 1044480
         },
         {
@@ -501,9 +501,17 @@
         {
           "provider": "Inceptron",
           "quantization": "fp4",
-          "input": 1.05,
-          "output": 3.4,
-          "cached_input": 0.1249,
+          "input": 1,
+          "output": 3.5,
+          "cached_input": 0.1295,
+          "context_length": 1048576
+        },
+        {
+          "provider": "River",
+          "quantization": "unknown",
+          "input": 1.12,
+          "output": 3.52,
+          "cached_input": 0.208,
           "context_length": 1048576
         },
         {
@@ -515,11 +523,27 @@
           "context_length": 1000000
         },
         {
+          "provider": "Crusoe",
+          "quantization": "fp4",
+          "input": 1.19,
+          "output": 3.74,
+          "cached_input": 0.221,
+          "context_length": 786432
+        },
+        {
           "provider": "Sail Research",
           "quantization": "fp8",
           "input": 1.05,
           "output": 4.2,
           "cached_input": 0.168,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Reka",
+          "quantization": "unknown",
+          "input": 1.15,
+          "output": 4,
+          "cached_input": 0.2,
           "context_length": 1048576
         },
         {
@@ -533,25 +557,9 @@
         {
           "provider": "Morph",
           "quantization": "fp8",
-          "input": 1.045,
-          "output": 4.876,
-          "cached_input": 0.212,
-          "context_length": 1048576
-        },
-        {
-          "provider": "AtlasCloud",
-          "quantization": "fp8",
-          "input": 1.4,
-          "output": 4.4,
-          "cached_input": 0.26,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Baidu",
-          "quantization": "fp8",
-          "input": 1.4,
-          "output": 4.4,
-          "cached_input": 0.26,
+          "input": 1.053,
+          "output": 4.915,
+          "cached_input": 0.213,
           "context_length": 1048576
         },
         {
@@ -571,12 +579,12 @@
           "context_length": 1048576
         },
         {
-          "provider": "Crusoe",
-          "quantization": "fp4",
+          "provider": "Featherless",
+          "quantization": "unknown",
           "input": 1.4,
           "output": 4.4,
           "cached_input": 0.26,
-          "context_length": 1048576
+          "context_length": 262144
         },
         {
           "provider": "Fireworks",
@@ -667,14 +675,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "Doubleword",
-          "quantization": "nvfp4",
-          "input": 1.36,
-          "output": 5.44,
-          "cached_input": 0.136,
-          "context_length": 1048576
-        },
-        {
           "provider": "Alibaba",
           "quantization": "unknown",
           "input": 1.68,
@@ -689,6 +689,14 @@
           "output": 5.28,
           "cached_input": 0.312,
           "context_length": 1048576
+        },
+        {
+          "provider": "Together",
+          "quantization": "unknown",
+          "input": 1.75,
+          "output": 5.5,
+          "cached_input": 0.325,
+          "context_length": 1048575
         },
         {
           "provider": "BaseTen",
@@ -732,19 +740,19 @@
         }
       ],
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "81e16c687b6cb7b78674b9b7d4a8b5939e55d3b64a8358aa56a9b9cf555451a0",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "d183d2fbfea31a8e4b87f16d729431db49099f2511a7e5500f05c69f55902cf2",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {
-      "value": 1483,
+      "value": 1482,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {

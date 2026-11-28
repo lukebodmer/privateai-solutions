@@ -114,13 +114,13 @@
     },
     "price.new_usd": {
       "value": 104830,
-      "source": "https://www.exxactcorp.com/Exxact-VWS-158270643-E158270643",
+      "source": "https://www.exxactcorp.com/api/configurations/find?site=exx&filters=%7B%22mpn%22%3A%22VWS-158270643%22%7D&replaceRef=true",
       "fetched": "2026-11-18",
       "verified_by": "luke",
-      "verified_at": "2026-11-19",
-      "quote": "Starting Price: $104,830.00",
-      "snapshot_hash": "e1697f96ee6c978aa6fe8beabf6f85ea5f1b142d796746fd6092d48bcfa5ce00",
-      "snapshot_ext": "html"
+      "verified_at": "2026-11-25",
+      "quote": "\"mpn\":\"VWS-158270643\",\"site\":\"exx\",\"status\":\"live\",\"isActive\":true,\"optimizedConfigurations\":{\"good\":{\"priceTotal\":\"$104,830.00\"}}",
+      "snapshot_hash": "1a491d611f75d86dcc622dc871819a2e2c11b0228cf1c9aea4b91f2b63a73ce1",
+      "snapshot_ext": "json"
     },
     "price.swept": {
       "value": true,

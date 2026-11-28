@@ -1,9 +1,45 @@
 {
-  "fetched": "2026-11-20T04:19:42.899Z",
+  "fetched": "2026-11-27T18:18:33.287Z",
   "attribution": "https://openrouter.ai/",
   "source_url": "https://openrouter.ai/api/v1/models",
-  "catalog_snapshot_hash": "a8d48972730f67653b28773da2ac74719e1ba6d63585470191f5a1bed24dc38b",
+  "catalog_snapshot_hash": "de098906a552e1dcdff891c09aa8ccea79c4d3f1e2db6831e6efb5cda030410a",
   "catalog": [
+    {
+      "id": "inclusionai/lingsante-3.1-air-vl",
+      "name": "inclusionAI: LingSante 3.1 Air VL",
+      "hugging_face_id": "inclusionAI/LingSante-3.1-air-VL",
+      "created": 1795705284
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "name": "Upstage: Solar Mini 4.5 (Preview)",
+      "hugging_face_id": null,
+      "created": 1795562304
+    },
+    {
+      "id": "upstage/solar-pro-4-contributor",
+      "name": "Upstage: Solar Pro 4 Contributor",
+      "hugging_face_id": null,
+      "created": 1795562304
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-flash-mopd",
+      "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+      "hugging_face_id": "XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+      "created": 1795456634
+    },
+    {
+      "id": "thinkingmachines/inkling-2-mini",
+      "name": "Thinking Machines: Inkling 2 Mini",
+      "hugging_face_id": "thinkingmachines/Inkling-2-Mini",
+      "created": 1795227585
+    },
+    {
+      "id": "radixark/daisyrose-27b",
+      "name": "RadixArk: DaisyRose 27B",
+      "hugging_face_id": "RadixArk/DaisyRose-27B",
+      "created": 1795222188
+    },
     {
       "id": "mistralai/pixtral-large-2502",
       "name": "Mistral: Pixtral Large 2502",
@@ -83,8 +119,8 @@
       "created": 1794795526
     },
     {
-      "id": "inclusionai/ling-3.2-flash:free",
-      "name": "inclusionAI: Ling 3.2 Flash (free)",
+      "id": "inclusionai/ling-3.2-flash",
+      "name": "inclusionAI: Ling 3.2 Flash",
       "hugging_face_id": "inclusionAI/Ling-3.2-flash",
       "created": 1794591958
     },
@@ -329,22 +365,10 @@
       "created": 1792076662
     },
     {
-      "id": "unbiased/pareto-26.10",
-      "name": "Pareto 26.10",
-      "hugging_face_id": null,
-      "created": 1792073620
-    },
-    {
       "id": "~unbiased/pareto-latest",
       "name": "Pareto Latest",
       "hugging_face_id": null,
       "created": 1791933050
-    },
-    {
-      "id": "unbiased/pareto-26.9",
-      "name": "Pareto 26.9",
-      "hugging_face_id": null,
-      "created": 1791930537
     },
     {
       "id": "liquid/lfm-2.5-24b-a2b",
@@ -417,12 +441,6 @@
       "name": "inclusionAI: Ling 3.1 Flash",
       "hugging_face_id": "inclusionAI/Ling-3.1-flash",
       "created": 1790950024
-    },
-    {
-      "id": "unbiased/pareto-26.10-preview",
-      "name": "Pareto 26.10 Preview",
-      "hugging_face_id": null,
-      "created": 1790863623
     },
     {
       "id": "openai/gpt-6.1-sol-pro",
@@ -743,6 +761,12 @@
       "created": 1788469704
     },
     {
+      "id": "meta/muse-spark-1.3-contributor",
+      "name": "Meta: Muse Spark 1.3 Contributor",
+      "hugging_face_id": null,
+      "created": 1788381519
+    },
+    {
       "id": "meta/muse-spark-1.3",
       "name": "Meta: Muse Spark 1.3",
       "hugging_face_id": null,
@@ -809,6 +833,12 @@
       "created": 1787752741
     },
     {
+      "id": "meta/muse-spark-1.2-contributor",
+      "name": "Meta: Muse Spark 1.2 Contributor",
+      "hugging_face_id": null,
+      "created": 1787336476
+    },
+    {
       "id": "deepseek/deepseek-v4-flash-vision-exp",
       "name": "DeepSeek: DeepSeek V4 Flash Vision Exp",
       "hugging_face_id": "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
@@ -863,12 +893,6 @@
       "created": 1786722910
     },
     {
-      "id": "dots-studio/dots-3-note-preview:free",
-      "name": "Dots Studio: Dots3-Note Preview (free)",
-      "hugging_face_id": "dots-studio/dots3-note-prev",
-      "created": 1786680361
-    },
-    {
       "id": "google/gemini-3.7-flash",
       "name": "Google: Gemini 3.7 Flash",
       "hugging_face_id": null,
@@ -921,6 +945,12 @@
       "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
       "hugging_face_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
       "created": 1786452751
+    },
+    {
+      "id": "sakana/sakana-namazu",
+      "name": "Sakana: Sakana Namazu",
+      "hugging_face_id": null,
+      "created": 1786410129
     },
     {
       "id": "upstage/solar-pro4",
@@ -1029,12 +1059,6 @@
       "name": "Google: Gemini 3.5 Flash Lite (batch)",
       "hugging_face_id": null,
       "created": 1784646726
-    },
-    {
-      "id": "meituan/longcat-2.0",
-      "name": "Meituan: LongCat 2.0",
-      "hugging_face_id": "meituan-longcat/LongCat-2.0",
-      "created": 1784554658
     },
     {
       "id": "thinkingmachines/inkling",
@@ -1169,6 +1193,12 @@
       "created": 1782843083
     },
     {
+      "id": "anthropic/claude-sonnet-5:batch",
+      "name": "Anthropic: Claude Sonnet 5 (batch)",
+      "hugging_face_id": null,
+      "created": 1782843083
+    },
+    {
       "id": "google/gemini-3.1-flash-lite-image",
       "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
       "hugging_face_id": null,
@@ -1223,6 +1253,12 @@
       "created": 1781007515
     },
     {
+      "id": "anthropic/claude-fable-5:batch",
+      "name": "Anthropic: Claude Fable 5 (batch)",
+      "hugging_face_id": null,
+      "created": 1781007515
+    },
+    {
       "id": "nvidia/nemotron-3.5-content-safety",
       "name": "NVIDIA: Nemotron 3.5 Content Safety",
       "hugging_face_id": "nvidia/Nemotron-3.5-Content-Safety",
@@ -1273,6 +1309,12 @@
     {
       "id": "anthropic/claude-opus-4.8",
       "name": "Anthropic: Claude Opus 4.8",
+      "hugging_face_id": null,
+      "created": 1779905091
+    },
+    {
+      "id": "anthropic/claude-opus-4.8:batch",
+      "name": "Anthropic: Claude Opus 4.8 (batch)",
       "hugging_face_id": null,
       "created": 1779905091
     },
@@ -1415,8 +1457,20 @@
       "created": 1777051896
     },
     {
+      "id": "openai/gpt-5.5-pro:batch",
+      "name": "OpenAI: GPT-5.5 Pro (batch)",
+      "hugging_face_id": null,
+      "created": 1777051896
+    },
+    {
       "id": "openai/gpt-5.5",
       "name": "OpenAI: GPT-5.5",
+      "hugging_face_id": null,
+      "created": 1777051893
+    },
+    {
+      "id": "openai/gpt-5.5:batch",
+      "name": "OpenAI: GPT-5.5 (batch)",
       "hugging_face_id": null,
       "created": 1777051893
     },
@@ -1431,24 +1485,6 @@
       "name": "DeepSeek: DeepSeek V4 Flash 0423",
       "hugging_face_id": "deepseek-ai/DeepSeek-V4-Flash",
       "created": 1777000666
-    },
-    {
-      "id": "tencent/hy3-preview",
-      "name": "Tencent: Hy3 preview",
-      "hugging_face_id": "tencent/Hy3-preview",
-      "created": 1776878150
-    },
-    {
-      "id": "xiaomi/mimo-v2.5-pro",
-      "name": "Xiaomi: MiMo-V2.5-Pro",
-      "hugging_face_id": "XiaomiMiMo/MiMo-V2.5-Pro",
-      "created": 1776874273
-    },
-    {
-      "id": "xiaomi/mimo-v2.5",
-      "name": "Xiaomi: MiMo-V2.5",
-      "hugging_face_id": "XiaomiMiMo/MiMo-V2.5",
-      "created": 1776874269
     },
     {
       "id": "openai/gpt-5.4-image-2",
@@ -1471,6 +1507,12 @@
     {
       "id": "anthropic/claude-opus-4.7",
       "name": "Anthropic: Claude Opus 4.7",
+      "hugging_face_id": null,
+      "created": 1776351100
+    },
+    {
+      "id": "anthropic/claude-opus-4.7:batch",
+      "name": "Anthropic: Claude Opus 4.7 (batch)",
       "hugging_face_id": null,
       "created": 1776351100
     },
@@ -1559,14 +1601,32 @@
       "created": 1773748187
     },
     {
+      "id": "openai/gpt-5.4-nano:batch",
+      "name": "OpenAI: GPT-5.4 Nano (batch)",
+      "hugging_face_id": null,
+      "created": 1773748187
+    },
+    {
       "id": "openai/gpt-5.4-mini",
       "name": "OpenAI: GPT-5.4 Mini",
       "hugging_face_id": null,
       "created": 1773748178
     },
     {
+      "id": "openai/gpt-5.4-mini:batch",
+      "name": "OpenAI: GPT-5.4 Mini (batch)",
+      "hugging_face_id": null,
+      "created": 1773748178
+    },
+    {
       "id": "mistralai/mistral-small-2603",
       "name": "Mistral: Mistral Small 4",
+      "hugging_face_id": "mistralai/Mistral-Small-4-119B-2603",
+      "created": 1773695685
+    },
+    {
+      "id": "mistralai/mistral-small-2603:batch",
+      "name": "Mistral: Mistral Small 4 (batch)",
       "hugging_face_id": "mistralai/Mistral-Small-4-119B-2603",
       "created": 1773695685
     },
@@ -1601,8 +1661,20 @@
       "created": 1772734366
     },
     {
+      "id": "openai/gpt-5.4-pro:batch",
+      "name": "OpenAI: GPT-5.4 Pro (batch)",
+      "hugging_face_id": null,
+      "created": 1772734366
+    },
+    {
       "id": "openai/gpt-5.4",
       "name": "OpenAI: GPT-5.4",
+      "hugging_face_id": null,
+      "created": 1772734352
+    },
+    {
+      "id": "openai/gpt-5.4:batch",
+      "name": "OpenAI: GPT-5.4 (batch)",
       "hugging_face_id": null,
       "created": 1772734352
     },
@@ -1685,6 +1757,12 @@
       "created": 1771342990
     },
     {
+      "id": "anthropic/claude-sonnet-4.6:batch",
+      "name": "Anthropic: Claude Sonnet 4.6 (batch)",
+      "hugging_face_id": null,
+      "created": 1771342990
+    },
+    {
       "id": "qwen/qwen3.5-plus-02-15",
       "name": "Qwen: Qwen3.5 Plus 2026-02-15",
       "hugging_face_id": null,
@@ -1711,6 +1789,12 @@
     {
       "id": "anthropic/claude-opus-4.6",
       "name": "Anthropic: Claude Opus 4.6",
+      "hugging_face_id": null,
+      "created": 1770219050
+    },
+    {
+      "id": "anthropic/claude-opus-4.6:batch",
+      "name": "Anthropic: Claude Opus 4.6 (batch)",
       "hugging_face_id": null,
       "created": 1770219050
     },
@@ -1781,14 +1865,32 @@
       "created": 1765731275
     },
     {
+      "id": "openai/gpt-5.2-chat",
+      "name": "OpenAI: GPT-5.2 Chat",
+      "hugging_face_id": null,
+      "created": 1765389783
+    },
+    {
       "id": "openai/gpt-5.2-pro",
       "name": "OpenAI: GPT-5.2 Pro",
       "hugging_face_id": null,
       "created": 1765389780
     },
     {
+      "id": "openai/gpt-5.2-pro:batch",
+      "name": "OpenAI: GPT-5.2 Pro (batch)",
+      "hugging_face_id": null,
+      "created": 1765389780
+    },
+    {
       "id": "openai/gpt-5.2",
       "name": "OpenAI: GPT-5.2",
+      "hugging_face_id": null,
+      "created": 1765389775
+    },
+    {
+      "id": "openai/gpt-5.2:batch",
+      "name": "OpenAI: GPT-5.2 (batch)",
       "hugging_face_id": null,
       "created": 1765389775
     },
@@ -1835,6 +1937,12 @@
       "created": 1764681654
     },
     {
+      "id": "mistralai/ministral-8b-2512:batch",
+      "name": "Mistral: Ministral 3 8B 2512 (batch)",
+      "hugging_face_id": "mistralai/Ministral-3-8B-Instruct-2512",
+      "created": 1764681654
+    },
+    {
       "id": "mistralai/ministral-3b-2512",
       "name": "Mistral: Ministral 3 3B 2512",
       "hugging_face_id": "mistralai/Ministral-3-3B-Instruct-2512",
@@ -1843,6 +1951,12 @@
     {
       "id": "mistralai/mistral-large-2512",
       "name": "Mistral: Mistral Large 3 2512",
+      "hugging_face_id": "mistralai/Mistral-Large-3-675B-Instruct-2512",
+      "created": 1764624472
+    },
+    {
+      "id": "mistralai/mistral-large-2512:batch",
+      "name": "Mistral: Mistral Large 3 2512 (batch)",
       "hugging_face_id": "mistralai/Mistral-Large-3-675B-Instruct-2512",
       "created": 1764624472
     },
@@ -1859,6 +1973,12 @@
       "created": 1764010580
     },
     {
+      "id": "anthropic/claude-opus-4.5:batch",
+      "name": "Anthropic: Claude Opus 4.5 (batch)",
+      "hugging_face_id": null,
+      "created": 1764010580
+    },
+    {
       "id": "google/gemini-3-pro-image-preview",
       "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
       "hugging_face_id": null,
@@ -1867,6 +1987,12 @@
     {
       "id": "openai/gpt-5.1",
       "name": "OpenAI: GPT-5.1",
+      "hugging_face_id": null,
+      "created": 1763060305
+    },
+    {
+      "id": "openai/gpt-5.1:batch",
+      "name": "OpenAI: GPT-5.1 (batch)",
       "hugging_face_id": null,
       "created": 1763060305
     },
@@ -1881,12 +2007,6 @@
       "name": "OpenAI: GPT-5.1-Codex-Mini",
       "hugging_face_id": null,
       "created": 1763057820
-    },
-    {
-      "id": "moonshotai/kimi-k2-thinking",
-      "name": "MoonshotAI: Kimi K2 Thinking",
-      "hugging_face_id": "moonshotai/Kimi-K2-Thinking",
-      "created": 1762440622
     },
     {
       "id": "amazon/nova-premier-v1",
@@ -1925,6 +2045,12 @@
       "created": 1760547638
     },
     {
+      "id": "anthropic/claude-haiku-4.5:batch",
+      "name": "Anthropic: Claude Haiku 4.5 (batch)",
+      "hugging_face_id": null,
+      "created": 1760547638
+    },
+    {
       "id": "qwen/qwen3-vl-8b-instruct",
       "name": "Qwen: Qwen3 VL 8B Instruct",
       "hugging_face_id": "Qwen/Qwen3-VL-8B-Instruct",
@@ -1955,6 +2081,12 @@
       "created": 1759776663
     },
     {
+      "id": "openai/gpt-5-pro:batch",
+      "name": "OpenAI: GPT-5 Pro (batch)",
+      "hugging_face_id": null,
+      "created": 1759776663
+    },
+    {
       "id": "z-ai/glm-4.6",
       "name": "Z.ai: GLM 4.6",
       "hugging_face_id": "zai-org/GLM-4.6",
@@ -1963,6 +2095,12 @@
     {
       "id": "anthropic/claude-sonnet-4.5",
       "name": "Anthropic: Claude Sonnet 4.5",
+      "hugging_face_id": null,
+      "created": 1759161676
+    },
+    {
+      "id": "anthropic/claude-sonnet-4.5:batch",
+      "name": "Anthropic: Claude Sonnet 4.5 (batch)",
       "hugging_face_id": null,
       "created": 1759161676
     },
@@ -2027,12 +2165,6 @@
       "created": 1755779628
     },
     {
-      "id": "mistralai/mistral-medium-3.1",
-      "name": "Mistral: Mistral Medium 3.1",
-      "hugging_face_id": null,
-      "created": 1755095639
-    },
-    {
       "id": "z-ai/glm-4.5v",
       "name": "Z.ai: GLM 4.5V",
       "hugging_face_id": "zai-org/GLM-4.5V",
@@ -2045,8 +2177,20 @@
       "created": 1754587413
     },
     {
+      "id": "openai/gpt-5:batch",
+      "name": "OpenAI: GPT-5 (batch)",
+      "hugging_face_id": null,
+      "created": 1754587413
+    },
+    {
       "id": "openai/gpt-5-mini",
       "name": "OpenAI: GPT-5 Mini",
+      "hugging_face_id": null,
+      "created": 1754587407
+    },
+    {
+      "id": "openai/gpt-5-mini:batch",
+      "name": "OpenAI: GPT-5 Mini (batch)",
       "hugging_face_id": null,
       "created": 1754587407
     },
@@ -2093,8 +2237,20 @@
       "created": 1754411591
     },
     {
+      "id": "anthropic/claude-opus-4.1:batch",
+      "name": "Anthropic: Claude Opus 4.1 (batch)",
+      "hugging_face_id": null,
+      "created": 1754411591
+    },
+    {
       "id": "mistralai/codestral-2508",
       "name": "Mistral: Codestral 2508",
+      "hugging_face_id": null,
+      "created": 1754079630
+    },
+    {
+      "id": "mistralai/codestral-2508:batch",
+      "name": "Mistral: Codestral 2508 (batch)",
       "hugging_face_id": null,
       "created": 1754079630
     },
@@ -2165,6 +2321,12 @@
       "created": 1752094966
     },
     {
+      "id": "tngtech/deepseek-r1t2-chimera",
+      "name": "TNG: DeepSeek R1T2 Chimera",
+      "hugging_face_id": "tngtech/DeepSeek-TNG-R1T2-Chimera",
+      "created": 1751986985
+    },
+    {
       "id": "morph/morph-v3-large",
       "name": "Morph: Morph V3 Large",
       "hugging_face_id": null,
@@ -2225,12 +2387,6 @@
       "created": 1748455170
     },
     {
-      "id": "mistralai/mistral-medium-3",
-      "name": "Mistral: Mistral Medium 3",
-      "hugging_face_id": null,
-      "created": 1746627341
-    },
-    {
       "id": "meta-llama/llama-guard-4-12b",
       "name": "Meta: Llama Guard 4 12B",
       "hugging_face_id": "meta-llama/Llama-Guard-4-12B",
@@ -2261,8 +2417,26 @@
       "created": 1744823457
     },
     {
+      "id": "openai/o3:batch",
+      "name": "OpenAI: o3 (batch)",
+      "hugging_face_id": null,
+      "created": 1744823457
+    },
+    {
+      "id": "openai/o4-mini:batch",
+      "name": "OpenAI: o4 Mini (batch)",
+      "hugging_face_id": null,
+      "created": 1744820942
+    },
+    {
       "id": "openai/gpt-4.1",
       "name": "OpenAI: GPT-4.1",
+      "hugging_face_id": null,
+      "created": 1744651385
+    },
+    {
+      "id": "openai/gpt-4.1:batch",
+      "name": "OpenAI: GPT-4.1 (batch)",
       "hugging_face_id": null,
       "created": 1744651385
     },
@@ -2273,8 +2447,20 @@
       "created": 1744651381
     },
     {
+      "id": "openai/gpt-4.1-mini:batch",
+      "name": "OpenAI: GPT-4.1 Mini (batch)",
+      "hugging_face_id": null,
+      "created": 1744651381
+    },
+    {
       "id": "openai/gpt-4.1-nano",
       "name": "OpenAI: GPT-4.1 Nano",
+      "hugging_face_id": null,
+      "created": 1744651369
+    },
+    {
+      "id": "openai/gpt-4.1-nano:batch",
+      "name": "OpenAI: GPT-4.1 Nano (batch)",
       "hugging_face_id": null,
       "created": 1744651369
     },
@@ -2381,6 +2567,12 @@
       "created": 1738409840
     },
     {
+      "id": "openai/o3-mini:batch",
+      "name": "OpenAI: o3 Mini (batch)",
+      "hugging_face_id": null,
+      "created": 1738351721
+    },
+    {
       "id": "mistralai/mistral-small-24b-instruct-2501",
       "name": "Mistral: Mistral Small 3",
       "hugging_face_id": "mistralai/Mistral-Small-24B-Instruct-2501",
@@ -2465,12 +2657,6 @@
       "created": 1729555200
     },
     {
-      "id": "meta-llama/llama-3.2-1b-instruct",
-      "name": "Meta: Llama 3.2 1B Instruct",
-      "hugging_face_id": "meta-llama/Llama-3.2-1B-Instruct",
-      "created": 1727222400
-    },
-    {
       "id": "meta-llama/llama-3.2-3b-instruct",
       "name": "Meta: Llama 3.2 3B Instruct",
       "hugging_face_id": "meta-llama/Llama-3.2-3B-Instruct",
@@ -2543,6 +2729,12 @@
       "created": 1721260800
     },
     {
+      "id": "openai/gpt-4o-mini:batch",
+      "name": "OpenAI: GPT-4o-mini (batch)",
+      "hugging_face_id": null,
+      "created": 1721260800
+    },
+    {
       "id": "google/gemma-2-27b-it",
       "name": "Google: Gemma 2 27B",
       "hugging_face_id": "google/gemma-2-27b-it",
@@ -2561,10 +2753,22 @@
       "created": 1715558400
     },
     {
+      "id": "openai/gpt-4o:batch",
+      "name": "OpenAI: GPT-4o (batch)",
+      "hugging_face_id": null,
+      "created": 1715558400
+    },
+    {
       "id": "mistralai/mixtral-8x22b-instruct",
       "name": "Mistral: Mixtral 8x22B Instruct",
       "hugging_face_id": "mistralai/Mixtral-8x22B-Instruct-v0.1",
       "created": 1713312000
+    },
+    {
+      "id": "openai/gpt-4-turbo:batch",
+      "name": "OpenAI: GPT-4 Turbo (batch)",
+      "hugging_face_id": null,
+      "created": 1712620800
     },
     {
       "id": "mistralai/mistral-large",
@@ -2665,19 +2869,8 @@
   ],
   "models": {
     "deepseek/deepseek-v4.1-flash-1017": {
-      "snapshot_hash": "cdd040ebb1071bdefbb7a028f175c6f89d4a9e76a8d2d9f36932b6300c9ac3db",
+      "snapshot_hash": "1077ee9376d9173677c1266f1779ed086f8fc8868377adfdffabffdf0d536d2b",
       "endpoints": [
-        {
-          "provider_name": "Particle AI",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.00000003",
-            "completion": "0.00000025",
-            "input_cache_read": "0.000000003",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
         {
           "provider_name": "Wafer",
           "quantization": "mxfp4",
@@ -2690,12 +2883,34 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "PrimeIntellect",
+          "provider_name": "Sail Research",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.00000004",
+            "completion": "0.0000001",
+            "input_cache_read": "0.000000007",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Sail Research",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.00000004",
+            "completion": "0.0000001",
+            "input_cache_read": "0.000000007",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Particle AI",
           "quantization": "unknown",
           "pricing": {
-            "prompt": "0.00000004368",
-            "completion": "0.0000007",
-            "input_cache_read": "0.0000000024",
+            "prompt": "0.00000004",
+            "completion": "0.00000075",
+            "input_cache_read": "0.000000003",
             "discount": 0
           },
           "context_length": 1048576
@@ -2712,12 +2927,45 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "OpenInference",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.000000048",
+            "completion": "0.0000006",
+            "input_cache_read": "0.0000000087",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Pearl Research",
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.00000005",
             "completion": "0.0000003",
             "input_cache_read": "0.000000003",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Particle AI",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000005",
+            "completion": "0.0000009",
+            "input_cache_read": "0.000000003",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Tenstorrent",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.000000054",
+            "completion": "0.0000003",
+            "input_cache_read": "0.0000000024",
             "discount": 0
           },
           "context_length": 1048576
@@ -2734,34 +2982,115 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Particle AI",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.00000006",
-            "completion": "0.0000005",
-            "input_cache_read": "0.000000006",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "OpenInference",
-          "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.00000006",
-            "completion": "0.0000009",
-            "input_cache_read": "0.000000002",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Wafer",
           "quantization": "mxfp4",
           "pricing": {
             "prompt": "0.000000066",
             "completion": "0.0000005",
             "input_cache_read": "0.0000000065",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Pareto Inference",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.000000075",
+            "completion": "0.0000003",
+            "input_cache_read": "0.0000000015",
+            "discount": 0,
+            "overrides": [
+              {
+                "utc_days": [
+                  "saturday",
+                  "sunday"
+                ],
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000015"
+              },
+              {
+                "utc_start": 0,
+                "utc_end": 100,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000015"
+              },
+              {
+                "utc_start": 100,
+                "utc_end": 400,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000003"
+              },
+              {
+                "utc_start": 400,
+                "utc_end": 600,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000015"
+              },
+              {
+                "utc_start": 600,
+                "utc_end": 1000,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000003"
+              },
+              {
+                "utc_start": 1000,
+                "utc_end": 0,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.000000075",
+                "completion": "0.0000003",
+                "input_cache_read": "0.0000000015"
+              }
+            ]
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Cloudflare",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.000000075",
+            "completion": "0.0000003",
+            "input_cache_read": "0.000000003",
             "discount": 0
           },
           "context_length": 1048576
@@ -2800,6 +3129,44 @@
           "context_length": 1040000
         },
         {
+          "provider_name": "StreamLake",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.00000009",
+            "completion": "0.00000036",
+            "input_cache_read": "0.0000000018",
+            "discount": 0.7
+          },
+          "context_length": 1024000
+        },
+        {
+          "provider_name": "Alibaba",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000009",
+            "completion": "0.00000036",
+            "input_cache_read": "0.0000000018",
+            "discount": 0,
+            "overrides": [
+              {
+                "utc_start": 0,
+                "utc_end": 1400,
+                "prompt": "0.00000018",
+                "completion": "0.00000072",
+                "input_cache_read": "0.0000000036"
+              },
+              {
+                "utc_start": 1400,
+                "utc_end": 0,
+                "prompt": "0.00000009",
+                "completion": "0.00000036",
+                "input_cache_read": "0.0000000018"
+              }
+            ]
+          },
+          "context_length": 1000000
+        },
+        {
           "provider_name": "DeepInfra",
           "quantization": "fp8",
           "pricing": {
@@ -2811,11 +3178,11 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Tenstorrent",
-          "quantization": "fp8",
+          "provider_name": "ModelRun",
+          "quantization": "fp4",
           "pricing": {
             "prompt": "0.0000001",
-            "completion": "0.0000004",
+            "completion": "0.0000005",
             "input_cache_read": "0.000000003",
             "discount": 0
           },
@@ -2833,50 +3200,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "DekaLLM",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.0000001",
-            "completion": "0.0000006",
-            "input_cache_read": "0.000000003",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Cloudflare",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.0000001",
-            "completion": "0.0000006",
-            "input_cache_read": "0.000000003",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "StepFun",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.000000105",
-            "completion": "0.00000042",
-            "input_cache_read": "0.0000000021",
-            "discount": 0.65
-          },
-          "context_length": 1000000
-        },
-        {
-          "provider_name": "StreamLake",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.000000111",
-            "completion": "0.000000444",
-            "input_cache_read": "0.00000000222",
-            "discount": 0.63
-          },
-          "context_length": 1024000
-        },
-        {
           "provider_name": "Cohere",
           "quantization": "fp8",
           "pricing": {
@@ -2884,17 +3207,6 @@
             "completion": "0.0000004",
             "input_cache_read": "0.0000000025",
             "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Ant Digital",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000012",
-            "completion": "0.00000048",
-            "input_cache_read": "0.0000000024",
-            "discount": 0.6
           },
           "context_length": 1048576
         },
@@ -2932,6 +3244,28 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Baidu",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.0000001498",
+            "completion": "0.00000060455",
+            "input_cache_read": "0.00000000321",
+            "discount": 0.465
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Fireworks",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000003",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Fireworks",
           "quantization": "unknown",
           "pricing": {
@@ -2950,6 +3284,98 @@
             "completion": "0.0000006",
             "input_cache_read": "0.000000003",
             "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "DeepSeek",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000003",
+            "discount": 0,
+            "overrides": [
+              {
+                "utc_days": [
+                  "saturday",
+                  "sunday"
+                ],
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000003"
+              },
+              {
+                "utc_start": 0,
+                "utc_end": 100,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000003"
+              },
+              {
+                "utc_start": 100,
+                "utc_end": 400,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.0000003",
+                "completion": "0.0000012",
+                "input_cache_read": "0.000000006"
+              },
+              {
+                "utc_start": 400,
+                "utc_end": 600,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000003"
+              },
+              {
+                "utc_start": 600,
+                "utc_end": 1000,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.0000003",
+                "completion": "0.0000012",
+                "input_cache_read": "0.000000006"
+              },
+              {
+                "utc_start": 1000,
+                "utc_end": 0,
+                "utc_days": [
+                  "monday",
+                  "tuesday",
+                  "wednesday",
+                  "thursday",
+                  "friday"
+                ],
+                "prompt": "0.00000015",
+                "completion": "0.0000006",
+                "input_cache_read": "0.000000003"
+              }
+            ]
           },
           "context_length": 1048576
         },
@@ -2976,17 +3402,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "ModelRun",
-          "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.00000017",
-            "completion": "0.00000067",
-            "input_cache_read": "0.000000006",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Nebius",
           "quantization": "fp4",
           "pricing": {
@@ -2998,57 +3413,30 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "DigitalOcean",
+          "provider_name": "Crusoe",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.0000001885",
+            "completion": "0.00000078",
+            "input_cache_read": "0.00000000455",
+            "discount": 0.35
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "PrimeIntellect",
           "quantization": "unknown",
           "pricing": {
-            "prompt": "0.00000018",
-            "completion": "0.00000072",
-            "input_cache_read": "0.0000000036",
+            "prompt": "0.000000194",
+            "completion": "0.0000007",
+            "input_cache_read": "0.000000007",
             "discount": 0
           },
           "context_length": 1048576
         },
         {
-          "provider_name": "GMICloud",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000018",
-            "completion": "0.00000072",
-            "input_cache_read": "0.0000000036",
-            "discount": 0.4
-          },
-          "context_length": 1048575
-        },
-        {
-          "provider_name": "Alibaba",
+          "provider_name": "DigitalOcean",
           "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.00000018",
-            "completion": "0.00000072",
-            "input_cache_read": "0.0000000036",
-            "discount": 0,
-            "overrides": [
-              {
-                "utc_start": 0,
-                "utc_end": 1400,
-                "prompt": "0.00000018",
-                "completion": "0.00000072",
-                "input_cache_read": "0.0000000036"
-              },
-              {
-                "utc_start": 1400,
-                "utc_end": 0,
-                "prompt": "0.00000009",
-                "completion": "0.00000036",
-                "input_cache_read": "0.0000000018"
-              }
-            ]
-          },
-          "context_length": 1000000
-        },
-        {
-          "provider_name": "AtlasCloud",
-          "quantization": "fp8",
           "pricing": {
             "prompt": "0.000000195",
             "completion": "0.00000078",
@@ -3067,6 +3455,17 @@
             "discount": 0
           },
           "context_length": 1048576
+        },
+        {
+          "provider_name": "Featherless",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.000000225",
+            "completion": "0.0000009",
+            "input_cache_read": "0.000000006",
+            "discount": 0
+          },
+          "context_length": 262144
         },
         {
           "provider_name": "PrimaLabs",
@@ -3091,34 +3490,23 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Baidu",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000028",
-            "completion": "0.00000113",
-            "input_cache_read": "0.000000006",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Crusoe",
+          "provider_name": "Krea",
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.00000029",
-            "completion": "0.0000012",
-            "input_cache_read": "0.000000007",
+            "completion": "0.00000116",
+            "input_cache_read": "0.0000000068",
             "discount": 0
           },
           "context_length": 1048576
         },
         {
-          "provider_name": "Mistral",
-          "quantization": "fp8",
+          "provider_name": "Google",
+          "quantization": "unknown",
           "pricing": {
             "prompt": "0.0000003",
             "completion": "0.0000012",
-            "input_cache_read": "0.000000007",
+            "input_cache_read": "0.000000006",
             "discount": 0
           },
           "context_length": 1048576
@@ -3155,6 +3543,28 @@
             "discount": 0
           },
           "context_length": 1000000
+        },
+        {
+          "provider_name": "Mistral",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.000000007",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Reka",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.0000012",
+            "input_cache_read": "0.000000006",
+            "discount": 0
+          },
+          "context_length": 1048576
         },
         {
           "provider_name": "Together",
@@ -3201,12 +3611,34 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Together",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.000000375",
+            "completion": "0.0000015",
+            "input_cache_read": "0.0000000075",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Fireworks",
           "quantization": "unknown",
           "pricing": {
             "prompt": "0.00000045",
             "completion": "0.0000018",
             "input_cache_read": "0.000000009",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Together",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000006",
+            "completion": "0.0000024",
+            "input_cache_read": "0.000000012",
             "discount": 0
           },
           "context_length": 1048576
@@ -3236,15 +3668,37 @@
       ]
     },
     "z-ai/glm-5.3-flash": {
-      "snapshot_hash": "9cb9f55dc92c7e081ebf9151b8483b09f83ae209486f48ab8308b4e3cfba4db7",
+      "snapshot_hash": "2be699d49a8c42d28c1d8e2e2faa6a8a18b1676a0e490cfd149fdffce88f42b1",
       "endpoints": [
         {
           "provider_name": "Relace",
           "quantization": "fp4",
           "pricing": {
-            "prompt": "0.0000000399",
-            "completion": "0.0000000784",
+            "prompt": "0.0000000356",
+            "completion": "0.0000000815",
             "input_cache_read": "0.00000003",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Pareto Inference",
+          "quantization": "nvfp4",
+          "pricing": {
+            "prompt": "0.0000000375",
+            "completion": "0.000000125",
+            "input_cache_read": "0.0000000075",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "OpenInference",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.00000004",
+            "completion": "0.0000004",
+            "input_cache_read": "0.000000033",
             "discount": 0
           },
           "context_length": 1048576
@@ -3261,17 +3715,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "OpenInference",
-          "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.00000005",
-            "completion": "0.00000045",
-            "input_cache_read": "0.000000025",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Darkbloom",
           "quantization": "fp4",
           "pricing": {
@@ -3280,7 +3723,7 @@
             "input_cache_read": "0.000000012",
             "discount": 0
           },
-          "context_length": 262144
+          "context_length": 32768
         },
         {
           "provider_name": "Wafer",
@@ -3294,12 +3737,12 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Particle AI",
-          "quantization": "nvfp4",
+          "provider_name": "Fireworks",
+          "quantization": "unknown",
           "pricing": {
-            "prompt": "0.000000065",
+            "prompt": "0.000000075",
             "completion": "0.00000025",
-            "input_cache_read": "0.00000002",
+            "input_cache_read": "0.000000015",
             "discount": 0
           },
           "context_length": 1048576
@@ -3314,17 +3757,6 @@
             "discount": 0
           },
           "context_length": 262000
-        },
-        {
-          "provider_name": "GMICloud",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.000000075",
-            "completion": "0.00000025",
-            "input_cache_read": "0.000000015",
-            "discount": 0.5
-          },
-          "context_length": 1048576
         },
         {
           "provider_name": "Near AI",
@@ -3360,22 +3792,22 @@
           "context_length": 1024000
         },
         {
+          "provider_name": "DeepInfra",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.00000009",
+            "completion": "0.0000003",
+            "input_cache_read": "0.000000018",
+            "discount": 0.4
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "SiliconFlow",
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.0000001",
             "completion": "0.0000004",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "DekaLLM",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.0000001",
-            "completion": "0.0000005",
             "input_cache_read": "0.00000003",
             "discount": 0
           },
@@ -3415,12 +3847,23 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Morph",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.000000111",
+            "completion": "0.000000321",
+            "input_cache_read": "0.000000056",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "DigitalOcean",
           "quantization": "unknown",
           "pricing": {
             "prompt": "0.0000001125",
             "completion": "0.000000375",
-            "input_cache_read": "0.00000003",
+            "input_cache_read": "0.0000000225",
             "discount": 0
           },
           "context_length": 1048576
@@ -3459,13 +3902,13 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Morph",
-          "quantization": "fp8",
+          "provider_name": "Crusoe",
+          "quantization": "fp4",
           "pricing": {
-            "prompt": "0.000000124",
-            "completion": "0.000000358",
-            "input_cache_read": "0.000000062",
-            "discount": 0
+            "prompt": "0.00000012",
+            "completion": "0.0000004",
+            "input_cache_read": "0.000000024",
+            "discount": 0.2
           },
           "context_length": 1048576
         },
@@ -3474,7 +3917,7 @@
           "quantization": "nvfp4",
           "pricing": {
             "prompt": "0.00000013",
-            "completion": "0.0000005",
+            "completion": "0.00000065",
             "input_cache_read": "0.00000004",
             "discount": 0
           },
@@ -3485,7 +3928,18 @@
           "quantization": "fp4",
           "pricing": {
             "prompt": "0.00000014",
-            "completion": "0.00000024",
+            "completion": "0.00000029",
+            "input_cache_read": "0.00000003",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Inceptron",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.00000015",
+            "completion": "0.0000003",
             "input_cache_read": "0.00000003",
             "discount": 0
           },
@@ -3537,28 +3991,6 @@
         },
         {
           "provider_name": "Modal",
-          "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000005",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Inceptron",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000005",
-            "input_cache_read": "0.00000004",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Crusoe",
           "quantization": "fp4",
           "pricing": {
             "prompt": "0.00000015",
@@ -3635,17 +4067,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "DeepInfra",
-          "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000005",
-            "input_cache_read": "0.00000003",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Z.AI",
           "quantization": "fp8",
           "pricing": {
@@ -3679,6 +4100,17 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Together",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000001875",
+            "completion": "0.000000625",
+            "input_cache_read": "0.0000000375",
+            "discount": 0
+          },
+          "context_length": 1048575
+        },
+        {
           "provider_name": "Parasail",
           "quantization": "fp4",
           "pricing": {
@@ -3703,7 +4135,7 @@
       ]
     },
     "z-ai/glm-5.3": {
-      "snapshot_hash": "81e16c687b6cb7b78674b9b7d4a8b5939e55d3b64a8358aa56a9b9cf555451a0",
+      "snapshot_hash": "d183d2fbfea31a8e4b87f16d729431db49099f2511a7e5500f05c69f55902cf2",
       "endpoints": [
         {
           "provider_name": "Wafer",
@@ -3772,17 +4204,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Featherless",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.00000042",
-            "completion": "0.00000132",
-            "input_cache_read": "0.000000078",
-            "discount": 0.7
-          },
-          "context_length": 262144
-        },
-        {
           "provider_name": "DeepInfra",
           "quantization": "fp4",
           "pricing": {
@@ -3800,6 +4221,17 @@
             "prompt": "0.0000005",
             "completion": "0.0000035",
             "input_cache_read": "0.0000001",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Cloudflare",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000056",
+            "completion": "0.00000176",
+            "input_cache_read": "0.000000104",
             "discount": 0
           },
           "context_length": 1048576
@@ -3827,12 +4259,23 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Doubleword",
+          "quantization": "nvfp4",
+          "pricing": {
+            "prompt": "0.0000006",
+            "completion": "0.0000024",
+            "input_cache_read": "0.0000003",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Tenstorrent",
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.0000006",
             "completion": "0.0000025",
-            "input_cache_read": "0.0000001",
+            "input_cache_read": "0.00000014",
             "discount": 0
           },
           "context_length": 1044480
@@ -3871,18 +4314,7 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "GMICloud",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.0000007",
-            "completion": "0.0000022",
-            "input_cache_read": "0.00000013",
-            "discount": 0.5
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Cloudflare",
+          "provider_name": "Fireworks",
           "quantization": "unknown",
           "pricing": {
             "prompt": "0.0000007",
@@ -3926,23 +4358,12 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Morph",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.000001045",
-            "completion": "0.000004876",
-            "input_cache_read": "0.000000212",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Inceptron",
           "quantization": "fp4",
           "pricing": {
-            "prompt": "0.00000105",
-            "completion": "0.0000034",
-            "input_cache_read": "0.0000001249",
+            "prompt": "0.000001",
+            "completion": "0.0000035",
+            "input_cache_read": "0.0000001295",
             "discount": 0
           },
           "context_length": 1048576
@@ -3959,6 +4380,39 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Morph",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.000001053",
+            "completion": "0.000004915",
+            "input_cache_read": "0.000000213",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "River",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000112",
+            "completion": "0.00000352",
+            "input_cache_read": "0.000000208",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Reka",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000115",
+            "completion": "0.000004",
+            "input_cache_read": "0.0000002",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Alibaba",
           "quantization": "unknown",
           "pricing": {
@@ -3968,6 +4422,17 @@
             "discount": 0
           },
           "context_length": 1000000
+        },
+        {
+          "provider_name": "Crusoe",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.00000119",
+            "completion": "0.00000374",
+            "input_cache_read": "0.000000221",
+            "discount": 0.15
+          },
+          "context_length": 786432
         },
         {
           "provider_name": "Friendli",
@@ -3981,17 +4446,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Doubleword",
-          "quantization": "nvfp4",
-          "pricing": {
-            "prompt": "0.00000136",
-            "completion": "0.00000544",
-            "input_cache_read": "0.000000136",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Nebius",
           "quantization": "fp4",
           "pricing": {
@@ -4001,6 +4455,17 @@
             "discount": 0
           },
           "context_length": 1048576
+        },
+        {
+          "provider_name": "Featherless",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000014",
+            "completion": "0.0000044",
+            "input_cache_read": "0.00000026",
+            "discount": 0
+          },
+          "context_length": 262144
         },
         {
           "provider_name": "SambaNova",
@@ -4025,34 +4490,12 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Baidu",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.0000014",
-            "completion": "0.0000044",
-            "input_cache_read": "0.00000026",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "BaseTen",
           "quantization": "fp4",
           "pricing": {
             "prompt": "0.0000014",
             "completion": "0.0000044",
             "input_cache_read": "0.00000014",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Crusoe",
-          "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.0000014",
-            "completion": "0.0000044",
-            "input_cache_read": "0.00000026",
             "discount": 0
           },
           "context_length": 1048576
@@ -4124,17 +4567,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "AtlasCloud",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.0000014",
-            "completion": "0.0000044",
-            "input_cache_read": "0.00000026",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Z.AI",
           "quantization": "fp8",
           "pricing": {
@@ -4189,6 +4621,17 @@
             "discount": 0
           },
           "context_length": 1000000
+        },
+        {
+          "provider_name": "Together",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.00000175",
+            "completion": "0.0000055",
+            "input_cache_read": "0.000000325",
+            "discount": 0
+          },
+          "context_length": 1048575
         },
         {
           "provider_name": "Parasail",
@@ -4248,7 +4691,7 @@
       ]
     },
     "moonshotai/kimi-k3.1-pro": {
-      "snapshot_hash": "06743ea05f3388d46768e8adffb53c99c1f106f0bd1e748dd4e8e8e5410ca65c",
+      "snapshot_hash": "4e8355b40e4c8da5b9254c8c6528a5f5173a5d8a7ffdb974475acc6f914b6d80",
       "endpoints": [
         {
           "provider_name": "Relace",
@@ -4273,17 +4716,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Morph",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.000000932",
-            "completion": "0.000013979",
-            "input_cache_read": "0.000000296",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Sail Research",
           "quantization": "fp4",
           "pricing": {
@@ -4298,10 +4730,32 @@
           "provider_name": "Decart",
           "quantization": "mxfp4",
           "pricing": {
-            "prompt": "0.0000012",
-            "completion": "0.000006",
-            "input_cache_read": "0.00000012",
-            "discount": 0.4
+            "prompt": "0.00000124",
+            "completion": "0.0000062",
+            "input_cache_read": "0.000000124",
+            "discount": 0.38
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Morph",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.000001306",
+            "completion": "0.00000855",
+            "input_cache_read": "0.000000163",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Pareto Inference",
+          "quantization": "mxfp4",
+          "pricing": {
+            "prompt": "0.0000014",
+            "completion": "0.000007",
+            "input_cache_read": "0.00000014",
+            "discount": 0
           },
           "context_length": 1048576
         },
@@ -4344,7 +4798,7 @@
           "pricing": {
             "prompt": "0.0000018",
             "completion": "0.000009",
-            "input_cache_read": "0.000000182",
+            "input_cache_read": "0.000000217",
             "discount": 0
           },
           "context_length": 1048576
@@ -4355,7 +4809,7 @@
           "pricing": {
             "prompt": "0.0000018",
             "completion": "0.000009",
-            "input_cache_read": "0.000000182",
+            "input_cache_read": "0.000000217",
             "discount": 0
           },
           "context_length": 1048576
@@ -4372,6 +4826,17 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "DigitalOcean",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000019",
+            "completion": "0.0000095",
+            "input_cache_read": "0.00000019",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Makora",
           "quantization": "unknown",
           "pricing": {
@@ -4383,8 +4848,30 @@
           "context_length": 1048576
         },
         {
+          "provider_name": "Reka",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "input_cache_read": "0.0000002",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
           "provider_name": "Nebius",
           "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.000002",
+            "completion": "0.00001",
+            "input_cache_read": "0.0000002",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Doubleword",
+          "quantization": "mxfp4",
           "pricing": {
             "prompt": "0.000002",
             "completion": "0.00001",
@@ -4427,30 +4914,8 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "DigitalOcean",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.000002",
-            "completion": "0.00001",
-            "input_cache_read": "0.0000002",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
           "provider_name": "Parasail",
           "quantization": "fp4",
-          "pricing": {
-            "prompt": "0.000002",
-            "completion": "0.00001",
-            "input_cache_read": "0.0000002",
-            "discount": 0
-          },
-          "context_length": 1048576
-        },
-        {
-          "provider_name": "Alibaba",
-          "quantization": "unknown",
           "pricing": {
             "prompt": "0.000002",
             "completion": "0.00001",
@@ -4488,6 +4953,39 @@
             "prompt": "0.000002",
             "completion": "0.00001",
             "input_cache_read": "0.0000002",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Io Net",
+          "quantization": "fp4",
+          "pricing": {
+            "prompt": "0.0000022",
+            "completion": "0.000012",
+            "input_cache_read": "0.00000028",
+            "discount": 0
+          },
+          "context_length": 1048320
+        },
+        {
+          "provider_name": "Alibaba",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000023",
+            "completion": "0.0000115",
+            "input_cache_read": "0.00000023",
+            "discount": 0
+          },
+          "context_length": 1048576
+        },
+        {
+          "provider_name": "Fireworks",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000025",
+            "completion": "0.0000125",
+            "input_cache_read": "0.00000025",
             "discount": 0
           },
           "context_length": 1048576
@@ -4548,11 +5046,22 @@
             "discount": 0
           },
           "context_length": 1048576
+        },
+        {
+          "provider_name": "Alibaba",
+          "quantization": "unknown",
+          "pricing": {
+            "prompt": "0.0000046",
+            "completion": "0.000023",
+            "input_cache_read": "0.00000023",
+            "discount": 0
+          },
+          "context_length": 1048576
         }
       ]
     },
     "minimax/minimax-m3": {
-      "snapshot_hash": "135aa8da7ca0f14afe422e924a4210180af4989e31901396062a246b71b4717a",
+      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
       "endpoints": [
         {
           "provider_name": "DeepInfra",
@@ -4575,17 +5084,6 @@
             "discount": 0
           },
           "context_length": 262144
-        },
-        {
-          "provider_name": "GMICloud",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000024",
-            "completion": "0.00000096",
-            "input_cache_read": "0.000000048",
-            "discount": 0.2
-          },
-          "context_length": 1048576
         },
         {
           "provider_name": "DeepInfra",
@@ -4621,17 +5119,6 @@
           "context_length": 1048576
         },
         {
-          "provider_name": "Minimax",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.0000003",
-            "completion": "0.0000012",
-            "input_cache_read": "0.00000006",
-            "discount": 0
-          },
-          "context_length": 524288
-        },
-        {
           "provider_name": "Parasail",
           "quantization": "fp8",
           "pricing": {
@@ -4641,22 +5128,11 @@
             "discount": 0
           },
           "context_length": 1048576
-        },
-        {
-          "provider_name": "Featherless",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000055",
-            "completion": "0.0000022",
-            "input_cache_read": "0.00000006",
-            "discount": 0
-          },
-          "context_length": 262144
         }
       ]
     },
     "qwen/qwen3.8-27b": {
-      "snapshot_hash": "eba1ae9afd8e47dd05c7b5078fdd11858304204978fa0ed34300f850cccd7bd4",
+      "snapshot_hash": "cf714cd207f73a05ee805a68a4409f32501283d20446091d831ade13e50c1e9e",
       "endpoints": [
         {
           "provider_name": "Darkbloom",
@@ -4714,12 +5190,12 @@
           "context_length": 262144
         },
         {
-          "provider_name": "DekaLLM",
-          "quantization": "unknown",
+          "provider_name": "PrimeIntellect",
+          "quantization": "fp8",
           "pricing": {
-            "prompt": "0.00000004",
-            "completion": "0.0000025",
-            "input_cache_read": "0.00000002",
+            "prompt": "0.00000006",
+            "completion": "0.00000195",
+            "input_cache_read": "0.00000005",
             "discount": 0
           },
           "context_length": 262144
@@ -4729,8 +5205,19 @@
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.00000006",
-            "completion": "0.0000022",
+            "completion": "0.00000196",
             "input_cache_read": "0.000000059",
+            "discount": 0
+          },
+          "context_length": 262144
+        },
+        {
+          "provider_name": "Pearl Research",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.0000001",
+            "completion": "0.000002",
+            "input_cache_read": "0.00000002",
             "discount": 0
           },
           "context_length": 262144
@@ -4750,9 +5237,9 @@
           "provider_name": "Tenstorrent",
           "quantization": "fp8",
           "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000016",
-            "input_cache_read": "0.00000005",
+            "prompt": "0.00000013",
+            "completion": "0.0000014",
+            "input_cache_read": "0.000000044",
             "discount": 0
           },
           "context_length": 262144
@@ -4765,17 +5252,6 @@
             "completion": "0.000001875",
             "input_cache_read": "0.0000000375",
             "discount": 0.25
-          },
-          "context_length": 262144
-        },
-        {
-          "provider_name": "Reka",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000015",
-            "completion": "0.0000025",
-            "input_cache_read": "0.00000005",
-            "discount": 0
           },
           "context_length": 262144
         },
@@ -4813,12 +5289,34 @@
           "context_length": 262144
         },
         {
+          "provider_name": "PrimeIntellect",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.00000024",
+            "completion": "0.000002196",
+            "input_cache_read": "0.00000005",
+            "discount": 0
+          },
+          "context_length": 262144
+        },
+        {
           "provider_name": "Parasail",
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.00000024",
             "completion": "0.0000022",
             "input_cache_read": "0.00000005",
+            "discount": 0
+          },
+          "context_length": 262144
+        },
+        {
+          "provider_name": "Tenstorrent",
+          "quantization": "fp8",
+          "pricing": {
+            "prompt": "0.0000003",
+            "completion": "0.000002",
+            "input_cache_read": "0.0000001",
             "discount": 0
           },
           "context_length": 262144
@@ -4833,17 +5331,6 @@
             "discount": 0
           },
           "context_length": 262144
-        },
-        {
-          "provider_name": "Novita",
-          "quantization": "unknown",
-          "pricing": {
-            "prompt": "0.00000042",
-            "completion": "0.000003",
-            "input_cache_read": "0.000000085",
-            "discount": 0
-          },
-          "context_length": 1000000
         },
         {
           "provider_name": "SiliconFlow",
@@ -4880,17 +5367,6 @@
           "context_length": 1000000
         },
         {
-          "provider_name": "GMICloud",
-          "quantization": "fp8",
-          "pricing": {
-            "prompt": "0.00000045",
-            "completion": "0.0000032",
-            "input_cache_read": "0.00000025",
-            "discount": 0
-          },
-          "context_length": 1000000
-        },
-        {
           "provider_name": "PrimeIntellect",
           "quantization": "fp8",
           "pricing": {
@@ -4913,11 +5389,12 @@
           "context_length": 262144
         },
         {
-          "provider_name": "Venice",
+          "provider_name": "Reka",
           "quantization": "fp8",
           "pricing": {
             "prompt": "0.00000045",
             "completion": "0.0000032",
+            "input_cache_read": "0.00000005",
             "discount": 0
           },
           "context_length": 262144

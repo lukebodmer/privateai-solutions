@@ -382,66 +382,66 @@
       "snapshot_ext": "json"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 18.9,
+      "value": 19,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-11-08",
+      "fetched": "2026-11-26",
       "verified_by": "auto",
-      "verified_at": "2026-11-08",
-      "snapshot_hash": "452cb17ff0d2bd866af438d14a68120f18a1a257f75da1b58f76e533a7901305",
+      "verified_at": "2026-11-26",
+      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.3,
+      "value": 0.29,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "ba8be122a337c9cf3f3fec3b37ed0fc154abedbba8ffc9f37d4fb81f220a995d",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 1.2,
+      "value": 1.15,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "ba8be122a337c9cf3f3fec3b37ed0fc154abedbba8ffc9f37d4fb81f220a995d",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.525,
+      "value": 0.505,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "ba8be122a337c9cf3f3fec3b37ed0fc154abedbba8ffc9f37d4fb81f220a995d",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 87.15,
+      "value": 101.35,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "2ecc214d3233635f940fefac989ecb1d79a18282bd856fed364e12e1b19765e7",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 0.76,
+      "value": 1.7,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "96ac6b94310077209a45be91767586c523ba491107b0b2091d0ee56862e63457",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.06,
+      "value": 0.058,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "ba8be122a337c9cf3f3fec3b37ed0fc154abedbba8ffc9f37d4fb81f220a995d",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -453,12 +453,12 @@
       "quote": "MiniMax-M3"
     },
     "benchmark.arena_text_coding": {
-      "value": 1492,
+      "value": 1491,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
@@ -489,27 +489,11 @@
           "context_length": 262144
         },
         {
-          "provider": "GMICloud",
-          "quantization": "fp8",
-          "input": 0.24,
-          "output": 0.96,
-          "cached_input": 0.048,
-          "context_length": 1048576
-        },
-        {
           "provider": "DeepInfra",
           "quantization": "fp8",
           "input": 0.28,
           "output": 1.1,
           "cached_input": 0.056,
-          "context_length": 524288
-        },
-        {
-          "provider": "Minimax",
-          "quantization": "unknown",
-          "input": 0.3,
-          "output": 1.2,
-          "cached_input": 0.06,
           "context_length": 524288
         },
         {
@@ -535,21 +519,13 @@
           "output": 1.8,
           "cached_input": 0.09,
           "context_length": 1048576
-        },
-        {
-          "provider": "Featherless",
-          "quantization": "fp8",
-          "input": 0.55,
-          "output": 2.2,
-          "cached_input": 0.06,
-          "context_length": 262144
         }
       ],
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-19",
+      "fetched": "2026-11-27",
       "verified_by": "auto",
-      "verified_at": "2026-11-19",
-      "snapshot_hash": "ba8be122a337c9cf3f3fec3b37ed0fc154abedbba8ffc9f37d4fb81f220a995d",
+      "verified_at": "2026-11-27",
+      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
       "snapshot_ext": "json"
     },
     "architecture.experts": {
@@ -578,21 +554,21 @@
       "verified_at": "2026-11-13"
     },
     "benchmark.arena_text_legal": {
-      "value": 1432,
+      "value": 1431,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {
-      "value": 1458,
+      "value": 1457,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
       "snapshot_ext": "parquet"
     },
     "kv_cache_bytes_per_token": {

@@ -36,18 +36,22 @@ programs.neuman-client = {
   server = "https://neuman.example.com";   # your appliance
 };`;
 
-// The Ubuntu packages are versioned with Neuman; one place so the panels cannot
-// link a file whose name they do not know.
+// The packages are versioned with Neuman; one place so the panels cannot link
+// a file whose name they do not know. The macOS artifact is named by
+// `deploy/macos/build.sh` in the Neuman tree (`Neuman-<version>.pkg`).
 const debVersion = '0.1.0';
 const debFile = `neuman_${debVersion}_amd64.deb`;
 const debUrl = `/neuman/${debFile}`;
 const clientDebFile = `neuman-client_${debVersion}_amd64.deb`;
 const clientDebUrl = `/neuman/${clientDebFile}`;
+const macVersion = '0.1.1';
+const macFile = `Neuman-${macVersion}.pkg`;
+const macUrl = `/neuman/${macFile}`;
 ---
 
 <Base
   title="Download — Private AI Solutions"
-  description="Install Neuman on NixOS from its flake, or on Ubuntu 24.04 from a package: the server as a NixOS module or a .deb, the client through home-manager or a .deb."
+  description="Install Neuman on NixOS from its flake, on Ubuntu 24.04 from a package, or the client on an Apple-silicon Mac from a signed .pkg: the server as a NixOS module or a .deb, the client through home-manager, a .deb or the macOS package."
 >
   <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-16">
 
@@ -63,8 +67,9 @@ const clientDebUrl = `/neuman/${clientDebFile}`;
         Neuman is two programs. The <span class="text-nord-100">server</span>
         runs the models and keeps the record, on the appliance you own; the
         <span class="text-nord-100">client</span> runs on each machine a person works
-        at. Both are a flake on NixOS and a package on Ubuntu 24.04. Pick a platform
-        to see its install.
+        at. The server is a flake on NixOS or a package on Ubuntu 24.04; the client
+        also installs on an Apple-silicon Mac from a signed <code class={ic}>.pkg</code>.
+        Pick a platform to see its install.
       </p>
     </PageHeader>
 
@@ -231,7 +236,7 @@ neuman-admin bootstrap --name you`}</code></pre>
             installs={[
               { id: 'client-nix', name: 'Nix', detail: 'home-manager', icon: 'NixOS' },
               { id: 'client-ubuntu', name: 'Ubuntu', detail: '24.04 · .deb', icon: 'Linux' },
-              { id: 'client-macos', name: 'macOS', detail: 'Coming soon', icon: 'macOS', soon: true },
+              { id: 'client-macos', name: 'macOS', detail: 'Apple silicon · .pkg', icon: 'macOS' },
             ]}
           />
 
@@ -352,18 +357,92 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
           </div>
 
           <div id="client-macos-panel" role="tabpanel" aria-labelledby="client-macos-tab" tabindex="0" class="mt-7" hidden>
-            <div class="rounded-lg border border-dashed border-nord-700 bg-nord-950/50 p-6">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-frost-400">Coming soon</p>
-              <h3 class="mt-2 text-base font-medium text-nord-100">There is no macOS client to install yet.</h3>
-              <p class="mt-2 text-sm font-light leading-relaxed text-nord-400">
-                When it ships it will be a signed and notarised <code class={ic}>.pkg</code> with a user
-                LaunchAgent, for Apple silicon on macOS 14 or later &mdash; no Nix on the Mac.
-              </p>
-              <p class="mt-3 text-sm font-light leading-relaxed text-nord-400">
-                Until then the client runs on Linux. What differs between the two hosts is on
-                <a href="/docs/platforms" class="text-frost-400 hover:text-frost-300 transition-colors">platforms</a>.
-              </p>
-            </div>
+            <p class="text-sm font-light text-nord-400">On a person's Mac: Apple silicon, macOS 14 or later.</p>
+
+            <ol class="mt-5 space-y-5">
+              <li>
+                <p class={stepLabel}>1 &middot; Download the package</p>
+                <pre class={code}><code>{`curl -fLO https://privateai.solutions${macUrl}`}</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>The published artifact is <code class={ic}>{macFile}</code>, signed and notarised. Until the first signed release is published, the same file is built on the Mac from the Neuman tree with <code class={ic}>./deploy/macos/build.sh</code>; the install steps below are identical, but a local build is for testing, not distribution.</span>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <p class={stepLabel}>2 &middot; Check the signature before installing</p>
+                <pre class={code}><code>{`pkgutil --check-signature ${macFile}
+spctl -a -vvv -t install ${macFile}`}</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>Both should name Private AI Solutions' Developer ID. A package that does not is not one to install, whatever it is called.</span>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <p class={stepLabel}>3 &middot; Install it</p>
+                <pre class={code}><code>{`sudo installer -pkg ${macFile} -target /`}</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>Double-clicking the package works too. It puts <code class={ic}>Neuman.app</code> in <code class={ic}>/Applications</code>, two LaunchAgents in <code class={ic}>/Library/LaunchAgents</code>, and <code class={ic}>neuman-client</code> and <code class={ic}>neuman-browser</code> in <code class={ic}>/usr/local/bin</code>.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>There is no Python, Nix or terminal to install on the Mac. Chrome or Chromium must already be in <code class={ic}>/Applications</code> or <code class={ic}>~/Applications</code>; the package does not bundle a browser.</span>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <p class={stepLabel}>4 &middot; Open Neuman and sign in</p>
+                <p class="mt-3 text-sm font-light leading-relaxed text-nord-400">
+                  The installer starts the client and the browser for the person at the console, and Neuman's Chrome opens the sign-in card. If no window appears, ask for it:
+                </p>
+                <pre class={`${code} mt-3`}><code>open -a Neuman</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>The login card asks for the appliance address, then your Neuman account and password. The address is stored only after the sign-in succeeds; nothing needs to be configured in a terminal.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>Neuman opens its own Chrome profile, not your everyday one, so a page that injects the model acts with none of your logins unless you ask for the copy profile.</span>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <p class={stepLabel}>5 &middot; Check what the Mac can see</p>
+                <pre class={code}><code>neuman-client doctor</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>It reports the interpreter, the state, the machine, the session, the appliance, Chrome, the browser profile, the browse socket and macOS TCC. A clean exit is the acceptance check.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>macOS withholds Desktop, Documents and Downloads until the asking process has consent. If <code class={ic}>doctor</code> reports one unreadable, give <code class={ic}>Neuman.app</code> Full Disk Access in System Settings &rarr; Privacy &amp; Security; it prints the interpreter path if macOS attributes the prompt to that instead.</span>
+                  </li>
+                </ul>
+              </li>
+            </ol>
+
+            <ul class={`mt-6 ${noteList}`}>
+              <li class="flex gap-3">
+                <span class={noteDot}>&middot;</span>
+                <span>Updating is a newer <code class={ic}>.pkg</code>. The running client notices the build id changed and restarts into the new code at its next idle moment, so an install does not kill a job. There is no auto-update.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class={noteDot}>&middot;</span>
+                <span>The client runs as you; its tools reach what you reach. <code class={ic}>shell</code> and <code class={ic}>python</code> are not confined by Neuman, which is the same trade as on Linux.</span>
+              </li>
+            </ul>
           </div>
         </div>
 

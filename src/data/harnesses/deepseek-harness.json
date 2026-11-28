@@ -29,18 +29,18 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 95.4
+          "percent": 95.2
         },
         {
           "name": "Other",
-          "percent": 4.6
+          "percent": 4.8
         }
       ],
       "source": "https://github.com/deepseek-ai/deepseek-harness",
-      "fetched": "2026-11-17",
+      "fetched": "2026-11-23",
       "verified_by": "auto",
-      "verified_at": "2026-11-17",
-      "snapshot_hash": "e212361db40eae10a918923b228109bb4d73f76b5c293d1a104f02ab6f3e432d",
+      "verified_at": "2026-11-23",
+      "snapshot_hash": "8a09ff64f6e14b09b78d1a7047f464a301c18f42a3252f4906999692a3a4f8bb",
       "snapshot_ext": "json"
     },
     "my_take": {

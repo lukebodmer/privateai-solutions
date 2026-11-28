@@ -63,14 +63,14 @@
       "snapshot_ext": "html"
     },
     "price.new_usd": {
-      "value": null,
-      "source": "https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/overview.html",
-      "fetched": "2026-11-19",
-      "verified_by": "luke",
-      "verified_at": "2026-11-19",
-      "quote": "Hardware support is available through the fulfillment system and channel partners.",
-      "snapshot_hash": "98009795fbcf0ee5399a3675b522245065610058509e7465ffa98c6af621753e",
-      "snapshot_ext": "html"
+      "value": 544731,
+      "source": "https://www.exxactcorp.com/api/configurations/find?site=exx&filters=%7B%22mpn%22%3A%22TS4-131188947%22%7D&replaceRef=true",
+      "fetched": "2026-11-25",
+      "verified_by": "neuman",
+      "verified_at": "2026-11-25",
+      "quote": "\"mpn\":\"TS4-131188947\",\"site\":\"exx\",\"status\":\"live\",\"isActive\":true,\"optimizedConfigurations\":{\"good\":{\"priceTotal\":\"$544,731.00\"}}",
+      "snapshot_hash": "b5d5e3bc531fea878531f3eefd49ba8b1b7c8a750167253f8c753839d6e6a6a1",
+      "snapshot_ext": "json"
     },
     "price.swept": {
       "value": true,
