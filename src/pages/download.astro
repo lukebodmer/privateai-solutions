@@ -46,7 +46,9 @@ const clientDebFile = `neuman-client_${debVersion}_amd64.deb`;
 const clientDebUrl = `/neuman/${clientDebFile}`;
 const macVersion = '0.1.1';
 const macFile = `Neuman-${macVersion}.pkg`;
-const macUrl = `/neuman/${macFile}`;
+// The signed package is larger than a Workers static asset may be, so it lives
+// as a release asset in Neuman's public repository (D117).
+const macUrl = `https://github.com/lukebodmer/neuman/releases/download/v${macVersion}/${macFile}`;
 ---
 
 <Base
@@ -362,12 +364,12 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
             <ol class="mt-5 space-y-5">
               <li>
                 <p class={stepLabel}>1 &middot; Download the package</p>
-                <pre class={code}><code>{`curl -fLO https://privateai.solutions${macUrl}`}</code></pre>
+                <pre class={code}><code>{`curl -fLO ${macUrl}`}</code></pre>
 
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>The published artifact is <code class={ic}>{macFile}</code>, signed and notarised. <code class={ic}>./deploy/macos/build.sh</code> in the Neuman tree builds the same package for a local test; a package downloaded from here is the distributable one.</span>
+                    <span>The published artifact is <code class={ic}>{macFile}</code> in the Neuman GitHub release, signed and notarised. <code class={ic}>./deploy/macos/build.sh</code> in the Neuman tree builds the same package for a local test; the release asset is the distributable one.</span>
                   </li>
                 </ul>
               </li>
