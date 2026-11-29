@@ -7,8 +7,7 @@
  * here on the next build without a change to this repository and its place
  * in the sidebar comes from src/lib/docs.ts. The exceptions are the two in
  * NOT_PUBLISHED below — the decision log and the failure log, working
- * material for Neuman's contributors — and docs/plans/, none of which
- * reaches this site.
+ * material for Neuman's contributors.
  *
  * Each file is rewritten for the site: frontmatter (title from its H1,
  * description from its first paragraph), the H1 stripped because the layout
