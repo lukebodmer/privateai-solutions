@@ -367,7 +367,7 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>The published artifact is <code class={ic}>{macFile}</code>, signed and notarised. Until the first signed release is published, the same file is built on the Mac from the Neuman tree with <code class={ic}>./deploy/macos/build.sh</code>; the install steps below are identical, but a local build is for testing, not distribution.</span>
+                    <span>The published artifact is <code class={ic}>{macFile}</code>, signed and notarised. <code class={ic}>./deploy/macos/build.sh</code> in the Neuman tree builds the same package for a local test; a package downloaded from here is the distributable one.</span>
                   </li>
                 </ul>
               </li>
@@ -379,7 +379,7 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>Both should name Private AI Solutions' Developer ID. A package that does not is not one to install, whatever it is called.</span>
+                    <span><code class={ic}>spctl</code> should say <code class={ic}>accepted</code> with <code class={ic}>source=Notarized Developer ID</code>, and both commands should name <code class={ic}>Developer ID Installer: Luke Bodmer (HC5Y5X3DUA)</code>. A package that does not is not one to install, whatever it is called.</span>
                   </li>
                 </ul>
               </li>
@@ -412,6 +412,10 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
                   </li>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
+                    <span>If the appliance uses a self-signed certificate, the card shows its subject and SHA-256 fingerprint and asks before trusting it. Compare the fingerprint with the one your administrator published; nothing is trusted silently.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
                     <span>Neuman opens its own Chrome profile, not your everyday one, so a page that injects the model acts with none of your logins unless you ask for the copy profile.</span>
                   </li>
                 </ul>
@@ -427,7 +431,7 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
                   </li>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>macOS withholds Desktop, Documents and Downloads until the asking process has consent. If <code class={ic}>doctor</code> reports one unreadable, give <code class={ic}>Neuman.app</code> Full Disk Access in System Settings &rarr; Privacy &amp; Security; it prints the interpreter path if macOS attributes the prompt to that instead.</span>
+                    <span>macOS withholds Desktop, Documents and Downloads until the asking process has consent. If <code class={ic}>doctor</code> reports one unreadable, give <code class={ic}>Neuman.app</code> Full Disk Access in System Settings &rarr; Privacy &amp; Security; it prints the interpreter path if macOS attributes the prompt to that instead. The same reading is in <strong class="font-normal text-nord-200">Settings &rsaquo; This Mac</strong>.</span>
                   </li>
                 </ul>
               </li>
