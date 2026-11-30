@@ -37,12 +37,16 @@ programs.neuman-client = {
 };`;
 
 // The packages are versioned with Neuman; one place so the panels cannot link
-// a file whose name they do not know. The macOS artifact is named by
-// `deploy/macos/build.sh` in the Neuman tree (`Neuman-<version>.pkg`).
-const debVersion = '0.1.0';
-const debFile = `neuman_${debVersion}_amd64.deb`;
+// a file whose name they do not know. The server and the client release
+// independently — the server on the operator's schedule, the client through
+// unattended upgrades (D111) — so their versions are separate values. The
+// macOS artifact is named by `deploy/macos/build.sh` in the Neuman tree
+// (`Neuman-<version>.pkg`).
+const serverDebVersion = '0.1.1';
+const clientDebVersion = '0.1.2';
+const debFile = `neuman_${serverDebVersion}_amd64.deb`;
 const debUrl = `/neuman/${debFile}`;
-const clientDebFile = `neuman-client_${debVersion}_amd64.deb`;
+const clientDebFile = `neuman-client_${clientDebVersion}_amd64.deb`;
 const clientDebUrl = `/neuman/${clientDebFile}`;
 const macVersion = '0.1.2';
 const macFile = `Neuman-${macVersion}.pkg`;
