@@ -44,7 +44,7 @@ const debFile = `neuman_${debVersion}_amd64.deb`;
 const debUrl = `/neuman/${debFile}`;
 const clientDebFile = `neuman-client_${debVersion}_amd64.deb`;
 const clientDebUrl = `/neuman/${clientDebFile}`;
-const macVersion = '0.1.1';
+const macVersion = '0.1.2';
 const macFile = `Neuman-${macVersion}.pkg`;
 // The signed package is larger than a Workers static asset may be, so it lives
 // as a release asset in Neuman's public repository (D117).
@@ -433,7 +433,7 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
                   </li>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>macOS withholds Desktop, Documents and Downloads until the asking process has consent. If <code class={ic}>doctor</code> reports one unreadable, give <code class={ic}>Neuman.app</code> Full Disk Access in System Settings &rarr; Privacy &amp; Security; it prints the interpreter path if macOS attributes the prompt to that instead. The same reading is in <strong class="font-normal text-nord-200">Settings &rsaquo; This Mac</strong>.</span>
+                    <span>macOS withholds Desktop, Documents and Downloads until the asking process has consent. If <code class={ic}>doctor</code> reports one unreadable, give <code class={ic}>Neuman.app</code> Full Disk Access in System Settings &rarr; Privacy &amp; Security; it prints the interpreter path if macOS attributes the prompt to that instead.</span>
                   </li>
                 </ul>
               </li>
