@@ -19,7 +19,12 @@ const stepLabel = 'text-xs uppercase tracking-wider text-nord-500';
 const noteList = 'space-y-2 text-sm font-light text-nord-400 leading-relaxed';
 const noteDot = 'text-frost-500 shrink-0';
 
-const flakeInput = `neuman.url = "github:lukebodmer/neuman";
+// One version for the whole appliance (D135): the tag names the server, the
+// client, the macOS package and the contracts. `+deb1` is the Debian revision
+// of the server package, not a second product version.
+const version = '0.2.1';
+
+const flakeInput = `neuman.url = "github:lukebodmer/neuman/v${version}";
 neuman.inputs.nixpkgs.follows = "nixpkgs";`;
 
 const serverConfig = `imports = [ inputs.neuman.nixosModules.neuman ];
@@ -36,19 +41,16 @@ programs.neuman-client = {
   server = "https://neuman.example.com";   # your appliance
 };`;
 
-// The packages are versioned with Neuman; one place so the panels cannot link
-// a file whose name they do not know. The server and the client release
-// independently — the server on the operator's schedule, the client through
-// unattended upgrades (D111) — so their versions are separate values. The
-// macOS artifact is named by `deploy/macos/build.sh` in the Neuman tree
-// (`Neuman-<version>.pkg`).
-const serverDebVersion = '0.1.1';
-const clientDebVersion = '0.1.2';
+// One place for the artifact names, so a panel cannot link a file whose name
+// it does not know. The macOS artifact is named by `deploy/macos/build.sh` in
+// the Neuman tree (`Neuman-<version>.pkg`).
+const serverDebVersion = `${version}+deb1`;
+const clientDebVersion = version;
 const debFile = `neuman_${serverDebVersion}_amd64.deb`;
 const debUrl = `/neuman/${debFile}`;
 const clientDebFile = `neuman-client_${clientDebVersion}_amd64.deb`;
 const clientDebUrl = `/neuman/${clientDebFile}`;
-const macVersion = '0.1.2';
+const macVersion = version;
 const macFile = `Neuman-${macVersion}.pkg`;
 // The signed package is larger than a Workers static asset may be, so it lives
 // as a release asset in Neuman's public repository (D117).
@@ -133,6 +135,10 @@ const macUrl = `https://github.com/lukebodmer/neuman/releases/download/v${macVer
                     <span class={noteDot}>&middot;</span>
                     <span>Every account after it is made in the administration page, with no rebuild.</span>
                   </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span><code class={ic}>neuman-admin doctor</code> is the readiness checklist: the listener and the URL clients should dial, TLS and the certificate's names, the runtime and weights, models and grants, connected clients, and the backup. Run it after the bootstrap to see what remains.</span>
+                  </li>
                 </ul>
               </li>
             </ol>
@@ -215,6 +221,10 @@ neuman-admin bootstrap --name you`}</code></pre>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
                 <span>Local models are not in the package: they need a <code class={ic}>llama-server</code> from somewhere else.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class={noteDot}>&middot;</span>
+                <span><code class={ic}>neuman-admin doctor</code> is the readiness checklist after the bootstrap: the listener and the URL clients should dial, TLS and the certificate's names, the runtime and weights, models and grants, connected clients, and the backup.</span>
               </li>
             </ul>
 
@@ -345,6 +355,10 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
                     <span class={noteDot}>&middot;</span>
                     <span>If no window opens, <code class={ic}>journalctl --user -u neuman-browser -n 20</code> gives one sentence about why — the port from step 3, a profile another window holds, or the browser itself.</span>
                   </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>If the window says “This tab is not signed in to the local client”, it was opened without the per-install token. Run <code class={ic}>neuman-client open</code>; it opens the token URL in your default browser.</span>
+                  </li>
                 </ul>
               </li>
             </ol>
@@ -356,7 +370,7 @@ systemctl --user enable --now neuman-browser.service`}</code></pre>
               </li>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
-                <span><code class={ic}>neuman-client doctor</code> reports the interpreter, session, browser, profile and socket — and fails if the browser it found cannot open the profile it names. The first thing to run when something is wrong.</span>
+                <span><code class={ic}>neuman-client doctor</code> is the checklist: the client process, the session and the account the appliance names, the appliance and the shape it speaks, the live link, the UI token, and the browser and profile <code class={ic}>browse</code> would use. <code class={ic}>--json</code> is the same checks for a script. The first thing to run when something is wrong.</span>
               </li>
             </ul>
 
@@ -433,7 +447,7 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>It reports the interpreter, the state, the machine, the session, the appliance, Chrome, the browser profile, the browse socket and macOS TCC. A clean exit is the acceptance check.</span>
+                    <span>It is the readiness checklist: the client process, the session and the account the appliance names, the appliance and the shape it speaks, the live link, the UI token, Chrome and the browser profile, the browse socket and macOS TCC. A clean exit is the acceptance check.</span>
                   </li>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
@@ -470,7 +484,7 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
         <p class="mt-2 text-sm font-light text-nord-400 leading-relaxed">
           A live image that boots straight into a running appliance, with nothing to install:
         </p>
-        <pre class={code}><code>nix build github:lukebodmer/neuman#iso</code></pre>
+        <pre class={code}><code>{`nix build github:lukebodmer/neuman/v${version}#iso`}</code></pre>
         <p class="mt-3 text-sm font-light text-nord-400 leading-relaxed">
           The ISO lands in <code class={ic}>result/iso/</code>. It is a demonstration, not a
           deployment: everything runs in RAM, there is no TLS, and the password is public.
