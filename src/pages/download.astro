@@ -209,17 +209,17 @@ const macUrl = `${releaseUrl}/${macFile}`;
                 <pre class={code}><code>{`# An NVIDIA card from Volta (V100) through Blackwell 120:
 wget ${llamaCudaUrl}
 sudo apt install ./${llamaCudaFile}
-sudo neuman-setup --local-models
+sudo neuman-setup --local-models=cuda12
 
 # Or a machine with no GPU: the CPU build.
 wget ${llamaCpuUrl}
 sudo apt install ./${llamaCpuFile}
-sudo neuman-setup --local-models`}</code></pre>
+sudo neuman-setup --local-models=cpu`}</code></pre>
 
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>The CUDA package is about 790 MB because it carries the CUDA runtime libraries; the CPU package is about 25 MB. `neuman-setup --local-models` detects the GPU, writes <code class={ic}>NEUMAN_LLAMA_SERVER</code> in <code class={ic}>/etc/neuman/runtime.env</code> and enables <code class={ic}>neuman-runtime</code>; <code class={ic}>--dry-run</code> prints what it would do.</span>
+                    <span>The CUDA package is about 790 MB because it carries the CUDA runtime libraries; the CPU package is about 25 MB. The variant is named because these are downloaded packages, not an apt repository: <code class={ic}>--local-models=cuda12</code> or <code class={ic}>=cpu</code> writes <code class={ic}>NEUMAN_LLAMA_SERVER</code> in <code class={ic}>/etc/neuman/runtime.env</code> and enables <code class={ic}>neuman-runtime</code>; <code class={ic}>--dry-run</code> prints what it would do. On a repository-backed install, plain <code class={ic}>--local-models</code> detects the GPU and chooses the package.</span>
                   </li>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
