@@ -7,7 +7,9 @@ import InstallPicker from '../components/InstallPicker.astro';
 // and a home-manager module for the client, and a .deb of each for Ubuntu
 // 24.04. Every command here is from docs/setup.md and docs/platforms.md,
 // checked against nix/module/, deploy/ubuntu/ and the client package's
-// postinst — change them there first, then here.
+// postinst — change them there first, then here. The Ubuntu artifacts are
+// linked from the GitHub release, not copied into this site, so the bytes a
+// person downloads are the bytes in SHA256SUMS and release.json (D135).
 //
 // Each section is one picker and the panels under it: a square per platform,
 // and the install of the one picked. A new platform is a tile in the list, a
@@ -22,7 +24,7 @@ const noteDot = 'text-frost-500 shrink-0';
 // One version for the whole appliance (D135): the tag names the server, the
 // client, the macOS package and the contracts. `+deb1` is the Debian revision
 // of the server package, not a second product version.
-const version = '0.2.1';
+const version = '0.3.0';
 
 const flakeInput = `neuman.url = "github:lukebodmer/neuman/v${version}";
 neuman.inputs.nixpkgs.follows = "nixpkgs";`;
@@ -47,14 +49,22 @@ programs.neuman-client = {
 const serverDebVersion = `${version}+deb1`;
 const clientDebVersion = version;
 const debFile = `neuman_${serverDebVersion}_amd64.deb`;
-const debUrl = `/neuman/${debFile}`;
 const clientDebFile = `neuman-client_${clientDebVersion}_amd64.deb`;
-const clientDebUrl = `/neuman/${clientDebFile}`;
+// The llama packages carry the pinned upstream build as well as the release
+// version (D137). Install one of them, then let neuman-setup choose the path.
+const llamaBuild = 'b12939';
+const llamaCpuFile = `neuman-llama-cpu_${version}+llama.${llamaBuild}+deb1_amd64.deb`;
+const llamaCudaFile = `neuman-llama-cuda12_${version}+llama.${llamaBuild}+deb1_amd64.deb`;
+const releaseUrl = `https://github.com/lukebodmer/neuman/releases/download/v${version}`;
+const debUrl = `${releaseUrl}/${debFile}`;
+const llamaCpuUrl = `${releaseUrl}/${llamaCpuFile}`;
+const llamaCudaUrl = `${releaseUrl}/${llamaCudaFile}`;
+const clientDebUrl = `${releaseUrl}/${clientDebFile}`;
 const macVersion = version;
 const macFile = `Neuman-${macVersion}.pkg`;
 // The signed package is larger than a Workers static asset may be, so it lives
 // as a release asset in Neuman's public repository (D117).
-const macUrl = `https://github.com/lukebodmer/neuman/releases/download/v${macVersion}/${macFile}`;
+const macUrl = `${releaseUrl}/${macFile}`;
 ---
 
 <Base
@@ -174,7 +184,7 @@ const macUrl = `https://github.com/lukebodmer/neuman/releases/download/v${macVer
             <ol class="mt-5 space-y-5">
               <li>
                 <p class={stepLabel}>1 &middot; Download the package</p>
-                <pre class={code}><code>{`wget https://privateai.solutions${debUrl}`}</code></pre>
+                <pre class={code}><code>{`wget ${debUrl}`}</code></pre>
               </li>
               <li>
                 <p class={stepLabel}>2 &middot; Install it</p>
@@ -192,7 +202,37 @@ const macUrl = `https://github.com/lukebodmer/neuman/releases/download/v${macVer
                 </ul>
               </li>
               <li>
-                <p class={stepLabel}>3 &middot; Make the first administrator &mdash; <span class="normal-case tracking-normal text-nord-600">once, on the server</span></p>
+                <p class={stepLabel}>3 &middot; Local models &mdash; <span class="normal-case tracking-normal text-nord-600">optional</span></p>
+                <p class="mt-3 text-sm font-light leading-relaxed text-nord-400">
+                  Hosted providers need nothing here. A model on this machine's GPU needs one of two packages; install one, not both.
+                </p>
+                <pre class={code}><code>{`# An NVIDIA card from Volta (V100) through Blackwell 120:
+wget ${llamaCudaUrl}
+sudo apt install ./${llamaCudaFile}
+sudo neuman-setup --local-models
+
+# Or a machine with no GPU: the CPU build.
+wget ${llamaCpuUrl}
+sudo apt install ./${llamaCpuFile}
+sudo neuman-setup --local-models`}</code></pre>
+
+                <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>The CUDA package is about 790 MB because it carries the CUDA runtime libraries; the CPU package is about 25 MB. `neuman-setup --local-models` detects the GPU, writes <code class={ic}>NEUMAN_LLAMA_SERVER</code> in <code class={ic}>/etc/neuman/runtime.env</code> and enables <code class={ic}>neuman-runtime</code>; <code class={ic}>--dry-run</code> prints what it would do.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>A card older than Volta, or an unusual one, has the source-build fallback in <code class={ic}>docs/platforms.md</code>. The packages promise Volta through Blackwell 120; Volta runs through PTX, so the first load compiles kernels.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>Weights are not in the packages. Download a model from <span class="text-nord-200">Models &rarr; On this machine</span> in the administration page; it is checked against its hash before it is used.</span>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <p class={stepLabel}>4 &middot; Make the first administrator &mdash; <span class="normal-case tracking-normal text-nord-600">once, on the server</span></p>
                 <pre class={code}><code>{`sudo usermod -aG neuman "$USER"
 neuman-admin bootstrap --name you`}</code></pre>
 
@@ -220,11 +260,11 @@ neuman-admin bootstrap --name you`}</code></pre>
               </li>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
-                <span>Local models are not in the package: they need a <code class={ic}>llama-server</code> from somewhere else.</span>
+                <span>Local models are optional and separate: the server package, the client package and one <code class={ic}>neuman-llama-*</code> package are three downloads. The doctor names the installed engine and warns when a CUDA engine does not match the card.</span>
               </li>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
-                <span><code class={ic}>neuman-admin doctor</code> is the readiness checklist after the bootstrap: the listener and the URL clients should dial, TLS and the certificate's names, the runtime and weights, models and grants, connected clients, and the backup.</span>
+                <span><code class={ic}>neuman-admin doctor</code> is the readiness checklist after the bootstrap: the listener and the URL clients should dial, TLS and the certificate's names, the engine, the runtime and weights, models and grants, connected clients, and the backup.</span>
               </li>
             </ul>
 
@@ -298,7 +338,7 @@ neuman-client login --server https://neuman.example.com --user you</code></pre>
             <ol class="mt-5 space-y-5">
               <li>
                 <p class={stepLabel}>1 &middot; Download the package</p>
-                <pre class={code}><code>{`wget https://privateai.solutions${clientDebUrl}`}</code></pre>
+                <pre class={code}><code>{`wget ${clientDebUrl}`}</code></pre>
               </li>
               <li>
                 <p class={stepLabel}>2 &middot; Install it</p>
