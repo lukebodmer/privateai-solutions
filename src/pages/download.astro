@@ -24,7 +24,7 @@ const noteDot = 'text-frost-500 shrink-0';
 // One version for the whole appliance (D135): the tag names the server, the
 // client, the macOS package and the contracts. `+deb1` is the Debian revision
 // of the server package, not a second product version.
-const version = '0.4.0';
+const version = '0.4.1';
 
 const flakeInput = `neuman.url = "github:lukebodmer/neuman/v${version}";
 neuman.inputs.nixpkgs.follows = "nixpkgs";`;
@@ -199,6 +199,10 @@ const macUrl = `${releaseUrl}/${macFile}`;
                     <span class={noteDot}>&middot;</span>
                     <span>If Postgres was not running at install time, <code class={ic}>sudo dpkg-reconfigure neuman</code> repeats the database provisioning.</span>
                   </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>The package configures Neuman's apt repository and key, so later upgrades are <code class={ic}>sudo apt update &amp;&amp; sudo apt install --only-upgrade neuman</code> rather than another download.</span>
+                  </li>
                 </ul>
               </li>
               <li>
@@ -219,7 +223,7 @@ sudo neuman-setup --local-models=cpu`}</code></pre>
                 <ul class={`mt-3 border-l border-nord-800 pl-4 ${noteList}`}>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
-                    <span>The CUDA package is about 790 MB because it carries the CUDA runtime libraries; the CPU package is about 25 MB. The variant is named because these are downloaded packages, not an apt repository: <code class={ic}>--local-models=cuda12</code> or <code class={ic}>=cpu</code> writes <code class={ic}>NEUMAN_LLAMA_SERVER</code> in <code class={ic}>/etc/neuman/runtime.env</code> and enables <code class={ic}>neuman-runtime</code>; <code class={ic}>--dry-run</code> prints what it would do. On a repository-backed install, plain <code class={ic}>--local-models</code> detects the GPU and chooses the package.</span>
+                    <span>The CUDA package is about 790 MB because it carries the CUDA runtime libraries; the CPU package is about 25 MB. This page links the release assets, so name the variant: <code class={ic}>--local-models=cuda12</code> or <code class={ic}>=cpu</code> writes <code class={ic}>NEUMAN_LLAMA_SERVER</code> in <code class={ic}>/etc/neuman/runtime.env</code> and enables <code class={ic}>neuman-runtime</code>; <code class={ic}>--dry-run</code> prints what it would do. On a repository-backed install, plain <code class={ic}>--local-models</code> detects the GPU and chooses the package.</span>
                   </li>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
@@ -351,6 +355,10 @@ neuman-client login --server https://neuman.example.com --user you</code></pre>
                   <li class="flex gap-3">
                     <span class={noteDot}>&middot;</span>
                     <span>On 24.04 <code class={ic}>chromium</code> is the snap, so a machine with no browser gets one that is confined. The next step is the consequence; Google Chrome's <code class={ic}>.deb</code> needs none of it.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class={noteDot}>&middot;</span>
+                    <span>The package configures Neuman's apt repository and key for the client path, so later upgrades are <code class={ic}>sudo apt update &amp;&amp; sudo apt install --only-upgrade neuman-client</code>.</span>
                   </li>
                 </ul>
               </li>
@@ -500,7 +508,7 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
             <ul class={`mt-6 ${noteList}`}>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
-                <span>Updating is a newer <code class={ic}>.pkg</code>. The running client notices the build id changed and restarts into the new code at its next idle moment, so an install does not kill a job. There is no auto-update.</span>
+                <span>From <code class={ic}>0.4.0</code> onward the client updates itself: a daily LaunchAgent reads the appcast attached to the newest release, and Sparkle offers the signed update. The running client notices the build id changed and restarts into the new code at its next idle moment, so an update does not kill a job. The <code class={ic}>.pkg</code> remains for the first install, an MDM push, or a rollback.</span>
               </li>
               <li class="flex gap-3">
                 <span class={noteDot}>&middot;</span>
