@@ -67,6 +67,8 @@
 }
 .prose-blog table {
   @apply w-full text-sm border-collapse;
+  /* Wide cost tables scroll inside the article rather than widening the page. */
+  @apply block overflow-x-auto;
 }
 .prose-blog th {
   @apply text-left font-semibold text-nord-200 border-b border-nord-700 px-3 py-2;
@@ -82,6 +84,181 @@
 }
 .prose-blog figcaption {
   @apply text-xs text-nord-500 mt-2 text-center;
+}
+
+/* Every table sits in a subtle panel: tinted, bordered, centred, and a little
+   wider than the prose so it reads as data rather than body copy. */
+.table-panel {
+  @apply my-8 overflow-x-auto rounded-lg border border-nord-800/80 bg-nord-900/30 px-2 py-1;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+@media (min-width: 640px) {
+  .table-panel {
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+.table-panel table {
+  @apply my-0 text-[15px];
+  display: table;
+  width: 100%;
+}
+.table-panel--even table {
+  table-layout: fixed;
+}
+.table-panel th,
+.table-panel td {
+  @apply text-center;
+}
+.table-panel th {
+  @apply text-nord-200;
+}
+.table-panel td:first-child {
+  @apply text-nord-200;
+}
+.table-panel tbody tr:last-child td {
+  @apply border-b-0;
+}
+.table-caption {
+  @apply mb-1 mt-3 px-3 text-center text-sm font-medium text-nord-200;
+}
+
+/* Example task cards: a native disclosure so the prose stays short. */
+.task-card {
+  @apply my-4 rounded-lg border border-nord-800/80 bg-nord-900/30 px-4 py-2;
+}
+.task-card summary {
+  @apply cursor-pointer text-sm font-medium text-nord-100;
+  list-style: none;
+}
+.task-card summary::-webkit-details-marker {
+  display: none;
+}
+.task-card summary::before {
+  content: "+";
+  color: #88c0d0;
+  display: inline-block;
+  width: 0.9rem;
+  margin-right: 0.35rem;
+}
+.task-card[open] summary::before {
+  content: "−";
+}
+.task-card p {
+  @apply mt-3 text-sm text-nord-300;
+}
+.task-card ul {
+  @apply mt-2 space-y-1 pl-5 text-sm text-nord-300;
+  list-style: disc;
+}
+
+/* In-text source markers: links, but quieter than body links. */
+.prose-blog a.ref {
+  @apply text-frost-500 no-underline hover:text-frost-300;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Emphasis in the usage paragraph: bold numbers, coloured model names. */
+.prose-blog .stat {
+  @apply font-semibold;
+  font-variant-numeric: tabular-nums;
+}
+.prose-blog .model {
+  @apply font-semibold;
+  color: #b48ead;
+}
+.prose-blog .usage-note {
+  @apply -mt-4 mb-8 text-sm text-nord-500;
+}
+
+/* Per-task token profile: one bar per model, segmented by token category and
+   scaled to DeepSeek's total, so the ratio and its cause sit in one line. */
+.usage-panel {
+  @apply my-8 rounded-lg border border-nord-800/80 bg-nord-900/30 px-5 py-4;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+@media (min-width: 640px) {
+  .usage-panel {
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+  }
+}
+.usage-title {
+  @apply mb-2 text-center text-sm font-medium text-nord-200;
+}
+.usage-legend {
+  @apply mb-4 flex flex-wrap items-center justify-center gap-4 text-[11px] text-nord-500;
+}
+.usage-legend i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  vertical-align: -0.05em;
+}
+.sw-input {
+  background: #616e88;
+}
+.sw-cache {
+  background: #6fa9bb;
+}
+.sw-output {
+  background: #ebcb8b;
+}
+.usage-row {
+  @apply border-t border-nord-800/60 py-3;
+}
+.usage-row:first-of-type {
+  border-top: 0;
+}
+.usage-head {
+  @apply mb-2 flex flex-wrap items-baseline justify-between gap-2;
+}
+.usage-meta {
+  @apply flex items-baseline gap-3;
+}
+.usage-total {
+  @apply text-[11px] text-nord-500 tabular-nums;
+}
+.usage-mult {
+  @apply text-sm font-semibold text-nord-200 tabular-nums;
+}
+.usage-track {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #1e232b;
+  overflow: hidden;
+}
+.usage-fill {
+  display: flex;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.seg {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+}
+.seg-input {
+  background: #616e88;
+}
+.seg-cache {
+  background: #6fa9bb;
+}
+.seg-output {
+  background: #ebcb8b;
+}
+.usage-nums {
+  @apply mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-nord-500 tabular-nums;
 }
 
 /* Neuman's docs: the blog's prose, plus what reference material needs.
