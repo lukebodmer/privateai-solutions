@@ -155,6 +155,71 @@
   list-style: disc;
 }
 
+/* Social screenshots: small, framed, and optional when tall. */
+.post-shot {
+  @apply mx-auto my-6;
+  max-width: 700px;
+}
+.post-shot img {
+  @apply w-full rounded-lg border border-nord-800/80;
+}
+.post-shot figcaption {
+  @apply mt-2 text-center text-[11px] text-nord-500;
+}
+.post-shot--slim {
+  max-width: 420px;
+}
+.post-shot--tall {
+  max-width: 380px;
+}
+.post-shot--build {
+  max-width: 420px;
+}
+
+/* Screenshot disclosures inside the report list: the summary carries the
+   source's colour, the figure opens below it. */
+.shot-details {
+  @apply my-2 rounded-lg border border-nord-800/60;
+}
+.shot-details summary {
+  @apply cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium;
+  list-style: none;
+}
+.shot-details summary::-webkit-details-marker {
+  display: none;
+}
+.shot-details summary::before {
+  content: "+";
+  display: inline-block;
+  width: 0.8rem;
+  margin-right: 0.25rem;
+}
+.shot-details[open] summary::before {
+  content: "−";
+}
+.shot-details .post-shot {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.shot-details--hn summary {
+  background: #eceff4;
+  color: #2e3440;
+}
+.shot-details--twitter summary {
+  background: #2e3440;
+  color: #eceff4;
+}
+.shot-details--linkedin summary {
+  background: #5e81ac;
+  color: #eceff4;
+}
+.shot-details--reddit summary {
+  background: #bf616a;
+  color: #eceff4;
+}
+
 /* In-text source markers: links, but quieter than body links. */
 .prose-blog a.ref {
   @apply text-frost-500 no-underline hover:text-frost-300;
@@ -289,4 +354,44 @@
 }
 .prose-docs a > code {
   @apply border-frost-900 underline decoration-frost-400/30 underline-offset-2 hover:border-frost-600 hover:decoration-frost-400;
+}
+
+/* Sources: a compact, muted appendix, collapsed unless a citation opens it. */
+.prose-blog .sources {
+  @apply mt-12 rounded-lg border border-nord-800/60 bg-nord-900/20 px-4 py-3;
+}
+.prose-blog .sources summary {
+  @apply cursor-pointer text-sm font-medium text-nord-400;
+  list-style: none;
+}
+.prose-blog .sources summary::-webkit-details-marker {
+  display: none;
+}
+.prose-blog .sources summary::before {
+  content: "+";
+  color: #88c0d0;
+  display: inline-block;
+  width: 0.9rem;
+  margin-right: 0.35rem;
+}
+.prose-blog .sources[open] summary::before {
+  content: "−";
+}
+.prose-blog .sources ul {
+  @apply mt-3 space-y-2 pl-0 text-[11px] leading-relaxed text-nord-500;
+  list-style: none;
+}
+.prose-blog .sources li {
+  @apply mb-0 pl-0;
+}
+.prose-blog .sources a {
+  @apply text-nord-400 underline decoration-nord-700 underline-offset-2 hover:text-frost-300;
+}
+.prose-blog .sources strong {
+  @apply font-normal text-nord-300;
+}
+
+/* This post's section headings sit centred over their content. */
+.prose-blog.center-h2 h2 {
+  text-align: center;
 }

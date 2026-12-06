@@ -39,7 +39,7 @@ const fmt = (d: Date) =>
       )}
     </header>
 
-    <article class="prose-blog">
+    <article class:list={["prose-blog", post.slug === "cost-comparison-local-ai-vs-cloud" && "center-h2"]}>
       <Content />
     </article>
 
@@ -47,5 +47,21 @@ const fmt = (d: Date) =>
       <a href="/blog" class="text-sm text-nord-400 hover:text-frost-400 transition-colors">← All writing</a>
       <a href="/contact" class="text-sm text-frost-400 hover:text-frost-300 transition-colors">Get in touch →</a>
     </footer>
+
+    <script>
+      function openSources() {
+        if (!location.hash.startsWith('#ref-')) return;
+        const details = document.querySelector('details.sources');
+        if (!details) return;
+        details.open = true;
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top - 80, behavior: 'instant' });
+        }
+      }
+      window.addEventListener('hashchange', openSources);
+      openSources();
+    </script>
   </main>
 </Base>
