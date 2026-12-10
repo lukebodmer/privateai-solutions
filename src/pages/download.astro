@@ -80,14 +80,14 @@ const macUrl = `${releaseUrl}/${macFile}`;
       <style is:inline>{`[id$="-panel"] { display: block !important; }`}</style>
     </noscript>
 
-    <PageHeader eyebrow="Neuman" title="Download" accent="Neuman" class="mb-10">
+    <PageHeader title="Download" accent="Neuman" class="mb-10">
       <p>
         Neuman is two programs. The <span class="text-nord-100">server</span>
-        runs the models and keeps the record, on the appliance you own; the
-        <span class="text-nord-100">client</span> runs on each machine a person works
-        at. The server is a flake on NixOS or a package on Ubuntu 24.04; the client
-        also installs on an Apple-silicon Mac from a signed <code class={ic}>.pkg</code>.
-        Pick a platform to see its install.
+        should be installed on the machine that will hold the local models. The
+        <span class="text-nord-100">client</span> runs on each machine that wants to
+        connect to the local AI server (like laptops and desktops). The server and
+        client can both be installed on the same machine. Click a platform below to
+        learn more.
       </p>
     </PageHeader>
 
@@ -274,10 +274,6 @@ neuman-admin bootstrap --name you`}</code></pre>
 
           </div>
         </div>
-
-        <p class="mt-6 text-xs leading-relaxed text-nord-500">
-          Linux only, by design. A macOS or Windows host that needs a server runs the Linux service in a container.
-        </p>
       </section>
 
       <!-- The client -->
@@ -517,34 +513,13 @@ spctl -a -vvv -t install ${macFile}`}</code></pre>
             </ul>
           </div>
         </div>
-
-        <p class="mt-6 text-xs leading-relaxed text-nord-500">
-          Windows is not supported, as a client or as a server.
-        </p>
-      </section>
-
-      <!-- Try before installing -->
-      <section class="p-6 sm:p-8 bg-nord-950 border border-nord-800 rounded-xl">
-        <h2 class="text-base font-semibold text-nord-100 flex items-center gap-2">
-          <span class="text-frost-400 text-sm">◆</span>
-          Or see it first
-        </h2>
-        <p class="mt-2 text-sm font-light text-nord-400 leading-relaxed">
-          A live image that boots straight into a running appliance, with nothing to install:
-        </p>
-        <pre class={code}><code>{`nix build github:lukebodmer/neuman/v${version}#iso`}</code></pre>
-        <p class="mt-3 text-sm font-light text-nord-400 leading-relaxed">
-          The ISO lands in <code class={ic}>result/iso/</code>. It is a demonstration, not a
-          deployment: everything runs in RAM, there is no TLS, and the password is public.
-        </p>
       </section>
 
     </div>
 
     <p class="mt-10 text-sm font-light text-nord-400 leading-relaxed">
-      The long version, in the order things go wrong: the
-      <a href="/docs/setup" class="text-frost-400 hover:text-frost-300 transition-colors">setup guide</a>.
-      What runs where: <a href="/docs/platforms" class="text-frost-400 hover:text-frost-300 transition-colors">platforms</a>.
+      For the more detailed explanation, try the
+      <a href="/docs/setup" class="text-frost-400 underline decoration-frost-400/30 underline-offset-2 hover:text-frost-300 hover:decoration-frost-400 transition-colors">setup guide in the docs</a>.
     </p>
 
   </main>

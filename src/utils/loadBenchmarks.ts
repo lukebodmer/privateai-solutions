@@ -60,6 +60,19 @@ export function loadBenchmarks(): BenchmarkTile[] {
   const dir = join(process.cwd(), 'src/data/benchmarks');
   const models = loadEntities('model');
 
+  // The chart label is the family, which is shorter than a model name
+  // ("Kimi K3.1" over "Kimi K3.1 Pro"). A family can hold more than one
+  // model, though — GLM-5.3 and GLM-5.3-Flash are both "GLM 5" — so where
+  // a family label would repeat, the model's own name is used instead and
+  // every column names one model.
+  const familyOf = new Map(models.map(m => [m.slug, factStr(m, 'family') || m.name]));
+  const familyCount = new Map<string, number>();
+  for (const label of familyOf.values()) familyCount.set(label, (familyCount.get(label) ?? 0) + 1);
+  const labelOf = new Map(models.map(m => {
+    const family = familyOf.get(m.slug)!;
+    return [m.slug, (familyCount.get(family) ?? 0) > 1 ? m.name : family];
+  }));
+
   return readdirSync(dir)
     .filter(f => f.endsWith('.yaml'))
     .map(f => {
@@ -72,7 +85,7 @@ export function loadBenchmarks(): BenchmarkTile[] {
           return {
             model_slug: m.slug,
             model_name: m.name,
-            short_label: factStr(m, 'family') || m.name,
+            short_label: labelOf.get(m.slug)!,
             company_slug: factStr(m, 'company_slug'),
             is_open: factStr(m, 'distribution') === 'open',
             score,

@@ -27,7 +27,6 @@ export interface ModelFit {
   neededGb: number | null;
   /** How many sessions at the build's context fit beside the weights. */
   maxSessions: number | null;
-  status: 'fits' | 'short' | 'unknown';
   reasons: string[];
 }
 
@@ -38,7 +37,6 @@ export interface BuildFit {
   /** GPU memory alone, where a system's coherent memory is larger. */
   gpuMemoryGb: number | null;
   usableGb: number | null;
-  usableRule: string;
   sessions: number | null;
   contextTokens: number | null;
   models: ModelFit[];
@@ -93,14 +91,11 @@ export function fitBuild(build: Entity): BuildFit {
 
   // What the runtime leaves usable, by its sourced rule.
   let usable: number | null = null;
-  let usableRule = '';
   const rule = runtime && runtime in RUNTIMES ? RUNTIMES[runtime as Runtime] : null;
   if (!runtime) reasons.push('no runtime set');
   else if (!rule) reasons.push(`no sizing rule for runtime ${runtime}`);
   else {
-    usableRule = rule.rule;
     if (apple) {
-      usableRule = sizing.apple_unified_memory.rule;
       reasons.push('macOS does not publish how much unified memory the GPU may use');
     } else if (total !== null && typeof rule.usable_fraction === 'number') {
       usable = total * rule.usable_fraction;
@@ -119,7 +114,9 @@ export function fitBuild(build: Entity): BuildFit {
     const model = loadEntity('model', row.model);
     const why: string[] = [];
     const weightsGb = model ? weightsSize(model, row.weights) : null;
-    const kv = model ? factNum(model, 'kv_cache_bytes_per_token') : null;
+    const kv = model
+      ? factNum(model, 'kv_cache_bytes_per_token_published') ?? factNum(model, 'kv_cache_bytes_per_token')
+      : null;
     if (!model) why.push(`model ${row.model} is not in the data`);
     else {
       if (weightsGb === null) why.push(`no size on record for ${row.weights} weights`);
@@ -131,8 +128,7 @@ export function fitBuild(build: Entity): BuildFit {
     const sessionGb = kv !== null && contextTokens !== null ? (kv * contextTokens) / 1e9 : null;
     const neededGb = weightsGb !== null && sessionGb !== null && sessions !== null ? weightsGb + sessions * sessionGb : null;
     const maxSessions = usable !== null && weightsGb !== null && sessionGb ? Math.max(0, Math.floor((usable - weightsGb) / sessionGb)) : null;
-    const status: ModelFit['status'] = neededGb !== null && usable !== null ? (neededGb <= usable ? 'fits' : 'short') : 'unknown';
-    return { model, slug: row.model, weights: row.weights, weightsGb, kvBytesPerToken: kv, sessionGb, neededGb, maxSessions, status, reasons: why };
+    return { model, slug: row.model, weights: row.weights, weightsGb, kvBytesPerToken: kv, sessionGb, neededGb, maxSessions, reasons: why };
   });
 
   return {
@@ -140,16 +136,6 @@ export function fitBuild(build: Entity): BuildFit {
     totalMemoryGb: total,
     gpuMemoryGb: gpu !== null && total !== null && gpu < total ? gpu : null,
     usableGb: usable,
-    usableRule,
     sessions, contextTokens, models, reasons,
   };
 }
-
-export interface SizingSource { id: string; title: string; publisher: string; url: string; quotes: string[]; used_for: string; fetched: string | null; snapshot_hash: string | null }
-
-/** The sources behind a rule, in the order sizing.json lists them. */
-export function sourcesFor(ids: string[]): SizingSource[] {
-  return (sizing.sources as SizingSource[]).filter(s => ids.includes(s.id));
-}
-
-export const SIZING = sizing;

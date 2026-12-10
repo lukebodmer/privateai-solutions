@@ -91,11 +91,11 @@
       "verified_at": "2026-11-19"
     },
     "my_take": {
-      "value": null,
+      "value": "The strongest build on this list, with 8 B200 Blackwell-architecture GPUs from NVIDIA and 2.3 TB of GPU memory, is large enough to hold the biggest open-weight models with plenty of room for concurrent sessions. Great for a medium-to-large business.",
       "source": null,
-      "fetched": "2026-11-19",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     }
   },
   "references": []

@@ -211,7 +211,7 @@ and quantity), `components` (the rest of a custom build), `models` (model
 slug and weights variant), team size, `concurrent_sessions`,
 `context_per_session`, a custom build's `price_range`, and the
 `measured.*` values of a deployed build. `/builds` lists them; each build
-page shows what it runs and whether it fits.
+page shows what it runs and how its memory is sized.
 
 **Parts** are what builds are made of and hold the model: a GPU card
 (`class: gpu`) or a machine bought as one (`class: system` — DGX Station,

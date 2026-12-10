@@ -29,38 +29,38 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 74.4
-        },
-        {
-          "name": "Rust",
-          "percent": 13.9
+          "percent": 63.1
         },
         {
           "name": "MDX",
-          "percent": 8.7
+          "percent": 22.7
+        },
+        {
+          "name": "Rust",
+          "percent": 12
         },
         {
           "name": "CSS",
-          "percent": 2.5
+          "percent": 2.1
         },
         {
           "name": "Other",
-          "percent": 0.5
+          "percent": 0.2
         }
       ],
       "source": "https://github.com/anomalyco/opencode",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "037b992dc76e72d936f360858c8a2a1cac82c0812044786c22a94c224bb7c804",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "814151c14b1979e80c6607f3f8c9dbefc50a9bb8670b6907dac254a66745c3b0",
       "snapshot_ext": "json"
     },
     "my_take": {
-      "value": null,
+      "value": "Another great source of information for optimizing and improving Neuman's agentic harness.",
       "source": null,
-      "fetched": null,
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     },
     "developer_company_slug": {
       "value": null,

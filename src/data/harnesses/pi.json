@@ -29,30 +29,30 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 88.3
+          "percent": 92.6
         },
         {
           "name": "HTML",
-          "percent": 9.1
+          "percent": 2.5
         },
         {
           "name": "Other",
-          "percent": 2.6
+          "percent": 4.9
         }
       ],
       "source": "https://github.com/earendil-works/pi",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "1330546cacaeb7980fb239c9be49265151d2c15404e8b49fd3ec2a4acbbb58fd",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "5fa269c8c7158f315c703a9de535b7d8942baafd9159b6d071e204b034792b3a",
       "snapshot_ext": "json"
     },
     "my_take": {
-      "value": "Pi is one of my favorite harnesses. I used it extensively before building Neuman and partially to build Neuman. What I love about Pi is its simplicity. A lot of these harnesses become a mass of code produced by swarms of agents running 24/7, and they become completely incomprehensible and often very buggy. Pi took a very different approach in being a very minimal harness that you can customize. I think it's a great project and it serves as a invaluable source of information for guiding Neuman's harness.",
+      "value": "Pi is one of my favorite harnesses. I used it extensively before building Neuman and partially to build Neuman. What I love about Pi is its simplicity. A lot of these harnesses become a mass of code produced by swarms of agents running 24/7, and they become completely incomprehensible and often very buggy. Pi took a very different approach in being a very minimal harness that you can customize. I think it's a great project and it serves as an invaluable source of information for guiding Neuman's harness.",
       "source": null,
-      "fetched": "2026-11-18",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-10"
     },
     "developer_company_slug": {
       "value": null,

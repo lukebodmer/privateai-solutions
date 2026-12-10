@@ -29,38 +29,38 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 80.2
+          "percent": 79.4
         },
         {
           "name": "Java",
-          "percent": 9.3
+          "percent": 9.6
         },
         {
           "name": "JavaScript",
-          "percent": 4.4
+          "percent": 5.2
         },
         {
           "name": "Rust",
-          "percent": 3.6
+          "percent": 3.4
         },
         {
           "name": "Other",
-          "percent": 2.5
+          "percent": 2.4
         }
       ],
       "source": "https://github.com/QwenLM/qwen-code",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-07",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "61c6123716a6a4151506dfa5815b70627d2462f00c8634ef74ca1471d32b3eae",
+      "verified_at": "2026-12-07",
+      "snapshot_hash": "899420fafadb0505b8c3beefc66287d53fb3c20a8f16e45f3742907a7f05ca8d",
       "snapshot_ext": "json"
     },
     "my_take": {
-      "value": null,
+      "value": "Since the Qwen models play an important part in Private AI Solutions' ecosystem, their open-source Qwen Code harness serves as a great source of information for optimizing for the Qwen family.",
       "source": null,
-      "fetched": null,
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     },
     "developer_company_slug": {
       "value": "alibaba",

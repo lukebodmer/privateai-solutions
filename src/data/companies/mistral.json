@@ -6,22 +6,28 @@
       "value": "https://mistral.ai/",
       "source": "https://mistral.ai/",
       "fetched": "2026-11-19",
-      "verified_by": null,
-      "verified_at": null
+      "verified_by": "luke",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "8b5a9b31bdf2566bdc809fc1652f2383617601644b39ed5067818218bc6dc38f",
+      "snapshot_ext": "html"
     },
     "snapshot.wikipedia": {
       "value": "https://en.wikipedia.org/wiki/Mistral_AI",
       "source": "https://en.wikipedia.org/wiki/Mistral_AI",
       "fetched": "2026-11-19",
-      "verified_by": null,
-      "verified_at": null
+      "verified_by": "luke",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "5f833659d134e745c26d73f1f595d9de1f452036862bac3252b1180f7d7e5e4b",
+      "snapshot_ext": "html"
     },
     "snapshot.huggingface_org": {
       "value": "https://huggingface.co/docs/transformers/model_doc/mistral",
       "source": "https://huggingface.co/docs/transformers/model_doc/mistral",
       "fetched": "2026-11-19",
-      "verified_by": null,
-      "verified_at": null
+      "verified_by": "luke",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "1d97b159f8aa63282a632fa0412b239e2b4de5cc2f54caa72da8cc46c36af74a",
+      "snapshot_ext": "html"
     },
     "country": {
       "value": "France",
@@ -42,6 +48,13 @@
       "quote": "Headquarters Paris, France",
       "snapshot_hash": "fe7909a3f2b0e72e4c1e2ad56d1476d6fd18b5f545c1ad2a4f615c912589e4bb",
       "snapshot_ext": "html"
+    },
+    "my_take": {
+      "value": "Mistral is another company that isn't in Neuman's catalog yet, but we keep our eyes on it because its offering perhaps the strongest models out of Europe. Expect to see some interesting things from them soon.",
+      "source": null,
+      "fetched": "2026-12-10",
+      "verified_by": "luke",
+      "verified_at": "2026-12-10"
     }
   },
   "references": []

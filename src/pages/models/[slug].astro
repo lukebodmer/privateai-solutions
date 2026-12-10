@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import FactLedger from '../../components/FactLedger.astro';
+import MyTake from '../../components/MyTake.astro';
 import BenchmarkGrid from '../../components/BenchmarkGrid.astro';
 import { loadEntities, loadEntity, fact, factStr, factNum, factBool, factValue, relatedEntity } from '../../lib/facts';
 import { resolveModelLogo } from '../../utils/resolveLogo';
@@ -30,10 +31,12 @@ const family = factStr(model, 'family');
 const released = factStr(model, 'released');
 const params = factNum(model, 'parameters_b');
 const paramsActive = factNum(model, 'parameters_active_b');
+const activePrefill = factNum(model, 'parameters_active_prefill_b');
+const activeDecode = factNum(model, 'parameters_active_decode_b');
+const splitActive = activePrefill !== null || activeDecode !== null;
 const archType = factStr(model, 'architecture.type');
 const experts = factNum(model, 'architecture.experts');
 const license = factStr(model, 'license');
-const licenseCommercial = factBool(model, 'license_commercial');
 const contextLength = factNum(model, 'context_length');
 const supportsTools = factBool(model, 'supports_tools');
 const supportsVision = factBool(model, 'supports_vision');
@@ -48,8 +51,6 @@ const runsOn = loadEntities('build')
   .map(({ build, fit }) => ({ build, fit, row: fit.models.find(m => m.slug === slug) }))
   .filter(r => r.row !== undefined)
   .sort((a, b) => (a.fit.totalMemoryGb ?? Infinity) - (b.fit.totalMemoryGb ?? Infinity));
-const kvPerToken = factNum(model, 'kv_cache_bytes_per_token');
-
 function fmtContext(n: number | null): string {
   if (n === null) return '—';
   if (n >= 1_000_000) return (n / 1_000_000).toFixed(0) + 'M';
@@ -67,6 +68,17 @@ function fmtDate(d: string | null): string {
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return `${months[parseInt(m)-1]} ${parseInt(day)}, ${y}`;
 }
+
+/* Capability cards: supported gets a frost icon, unsupported dims, and a
+   fact nobody has filled in reads Unknown rather than pretending the
+   answer is no. */
+const capCard = (on: boolean | null) =>
+  `flex items-center gap-3 p-3 rounded-lg border ${on ? 'bg-nord-900 border-nord-800' : 'bg-nord-950 border-nord-800/60'}`;
+const capIcon = (on: boolean | null) =>
+  `w-9 h-9 shrink-0 rounded-md flex items-center justify-center border ${on ? 'bg-frost-950/60 border-frost-900 text-frost-400' : 'bg-nord-900 border-nord-800 text-nord-600'}`;
+const capValueClass = (on: boolean | null) =>
+  `block text-sm font-medium ${on ? 'text-nord-100' : 'text-nord-600'}`;
+const capValue = (on: boolean | null) => on === null ? 'Unknown' : on ? 'Yes' : 'No';
 
 interface QuantRow {
   name: string;
@@ -162,11 +174,6 @@ function fmtUsd(v: number | null): string {
             Closed
           </span>
         )}
-        {!isClosed && licenseCommercial !== null && (
-          <span class={`px-2 py-1 rounded text-xs border font-medium ${licenseCommercial ? 'bg-frost-900/40 text-frost-400 border-frost-800' : 'bg-nord-800 text-nord-400 border-nord-700'}`}>
-            {licenseCommercial ? 'Commercial OK' : 'Research only'}
-          </span>
-        )}
         {!isClosed && license && (
           <span class="px-2 py-1 rounded text-xs border bg-nord-800 text-nord-400 border-nord-700">
             {license}
@@ -176,15 +183,6 @@ function fmtUsd(v: number | null): string {
           <span class="px-2 py-1 rounded text-xs border bg-nord-800 text-nord-400 border-nord-700">
             {isMoE ? 'MoE' : 'Dense'}
           </span>
-        )}
-        {supportsVision && (
-          <span class="px-2 py-1 rounded text-xs border bg-nord-800 text-nord-400 border-nord-700">Vision</span>
-        )}
-        {supportsTools && (
-          <span class="px-2 py-1 rounded text-xs border bg-nord-800 text-nord-400 border-nord-700">Tool use</span>
-        )}
-        {isClosed && supportsStructured && (
-          <span class="px-2 py-1 rounded text-xs border bg-nord-800 text-nord-400 border-nord-700">Structured output</span>
         )}
         {contextLength && (
           <span class="px-2 py-1 rounded text-xs border bg-nord-800 text-nord-400 border-nord-700">
@@ -218,11 +216,54 @@ function fmtUsd(v: number | null): string {
     <!-- My take -->
     {model.my_take && (
       <section class="mb-8">
-        <div class="p-4 bg-nord-900 border border-nord-800 rounded-lg text-sm text-nord-300 leading-relaxed border-l-2 border-l-frost-700 whitespace-pre-wrap">
-          {model.my_take}
-        </div>
+        <MyTake text={model.my_take} />
       </section>
     )}
+
+    <!-- Capabilities: what the model can do, before any numbers. -->
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-nord-100 mb-3">Capabilities</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class={capCard(supportsVision)}>
+          <span class={capIcon(supportsVision)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="block text-xs text-nord-500">Vision</span>
+            <span class={capValueClass(supportsVision)}>{capValue(supportsVision)}</span>
+          </span>
+        </div>
+        <div class={capCard(supportsTools)}>
+          <span class={capIcon(supportsTools)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="block text-xs text-nord-500">Tool use</span>
+            <span class={capValueClass(supportsTools)}>{capValue(supportsTools)}</span>
+          </span>
+        </div>
+        <div class={capCard(supportsStructured)}>
+          <span class={capIcon(supportsStructured)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+              stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true">
+              <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+              <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+            </svg>
+          </span>
+          <span class="min-w-0">
+            <span class="block text-xs text-nord-500">Structured output</span>
+            <span class={capValueClass(supportsStructured)}>{capValue(supportsStructured)}</span>
+          </span>
+        </div>
+      </div>
+    </section>
 
     <!-- Benchmarks — same grid as the models index, with this model highlighted -->
     <h2 class="text-lg font-semibold text-nord-100 mb-3">Benchmarks</h2>
@@ -234,29 +275,25 @@ function fmtUsd(v: number | null): string {
         <h2 class="text-lg font-semibold text-nord-100 mb-3">Builds that run it</h2>
         <div class="space-y-2">
           {runsOn.map(({ build, fit, row }) => (
-            <a href={`/builds/${build.slug}`} class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-nord-900 border border-nord-800 hover:border-nord-600 transition-colors">
-              <span class="min-w-0">
-                <span class="block text-sm text-nord-100">{build.name}</span>
-                <span class="block text-xs text-nord-500 font-mono mt-0.5">
-                  {[row!.weights === 'native' ? 'native weights' : row!.weights, fit.totalMemoryGb !== null ? `${fmtGb(fit.totalMemoryGb)} memory` : null, row!.maxSessions !== null ? `room for ${row!.maxSessions} sessions` : null].filter(Boolean).join(' · ')}
-                </span>
+            <a href={`/builds/${build.slug}`} class="block px-4 py-3 rounded-lg bg-nord-900 border border-nord-800 hover:border-nord-600 transition-colors">
+              <span class="block text-sm text-nord-100">{build.name}</span>
+              <span class="block text-xs text-nord-500 font-mono mt-0.5">
+                {[row!.weights === 'native' ? 'native weights' : row!.weights, fit.totalMemoryGb !== null ? `${fmtGb(fit.totalMemoryGb)} memory` : null, row!.maxSessions !== null ? `room for ${row!.maxSessions} sessions` : null].filter(Boolean).join(' · ')}
               </span>
-              <span class="text-xs text-nord-400 whitespace-nowrap">{row!.status === 'fits' ? 'Fits' : row!.status === 'short' ? 'Does not fit' : 'Not yet sized'}</span>
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <!-- Sizing / quantizations / architecture / capabilities are open-weight
-         concerns; skip the whole block for closed models. -->
+    <!-- Sizing, quantizations and architecture are open-weight concerns;
+         skip them for closed models. -->
     {!isClosed && (nativeSizeGb !== null || smallestQuant !== null) && (
       <section class="mb-8">
         <h2 class="text-lg font-semibold text-nord-100 mb-3">Deployment Sizing</h2>
         <p class="text-xs text-nord-600 mb-3">
-          The memory the weights need before any conversation. Each session then holds
-          {kvPerToken !== null ? ` ${fmtGb(kvPerToken * 65536 / 1e9)} more at a 64K-token context` : ' more memory as its context grows'};
-          the builds below show the whole sum.
+          The minimum amount of GPU memory the model needs to load. You'll need at least
+          20% more space for the KV cache to run concurrent sessions.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="p-4 rounded bg-nord-900 border border-nord-800">
@@ -291,8 +328,8 @@ function fmtUsd(v: number | null): string {
     <section class="mb-8">
       <h2 class="text-lg font-semibold text-nord-100 mb-3">Available Quantizations</h2>
       <p class="text-xs text-nord-600 mb-3">
-        GGUF file sizes on disk. Add headroom for KV cache and framework
-        overhead — real runtime VRAM varies by inference stack.
+        Compacted GGUF files. Great for smaller teams or personal use. In general,
+        quantization decreases model output quality.
       </p>
       {quantSections.length === 0 ? (
         <p class="text-sm text-nord-500 italic">No GGUF quantizations published by Unsloth or bartowski yet.</p>
@@ -306,19 +343,19 @@ function fmtUsd(v: number | null): string {
             )}
             <span class="text-xs text-nord-600">· {section.rows.length} quant{section.rows.length === 1 ? '' : 's'}</span>
           </div>
-          <div class="overflow-x-auto">
+          <div class="max-h-96 overflow-auto rounded-lg border border-nord-800">
             <table class="w-full text-sm">
               <thead>
                 <tr class="text-nord-500 text-xs text-left">
-                  <th class="pb-2 pr-4">Quant</th>
-                  <th class="pb-2">Size (GB)</th>
+                  <th class="pt-3 pb-2 pr-4 pl-3">Quant</th>
+                  <th class="pt-3 pb-2 pr-3">Size (GB)</th>
                 </tr>
               </thead>
               <tbody class="text-nord-300">
                 {section.rows.map(q => (
                   <tr class="border-t border-nord-800">
-                    <td class="py-2 pr-4 font-mono">{q.name}</td>
-                    <td class="py-2 font-mono">{fmtVram(q.size_gb)}</td>
+                    <td class="py-2 pr-4 pl-3 font-mono">{q.name}</td>
+                    <td class="py-2 pr-3 font-mono">{fmtVram(q.size_gb)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -329,55 +366,86 @@ function fmtUsd(v: number | null): string {
     </section>
     )}
 
-    <!-- Architecture (open weights only) -->
-    {!isClosed && archType && (
+    <!-- Speed (AA) -->
+    {(speedTps !== null || speedTtft !== null) && (
       <section class="mb-8">
-        <h2 class="text-lg font-semibold text-nord-100 mb-3">Architecture</h2>
-        <div class="space-y-3 text-sm">
-          <div>
-            <div class="text-nord-500 text-xs">Type</div>
-            <div class="font-mono text-nord-300">{archType}</div>
-          </div>
-          {isMoE && paramsActive !== null && (
-            <div>
-              <div class="text-nord-500 text-xs">Active params</div>
-              <div class="font-mono text-nord-300">{paramsActive}B</div>
+        <h2 class="text-lg font-semibold text-nord-100 mb-3">Hosted speed</h2>
+        <p class="text-xs text-nord-500 mb-3">
+          Median across the providers <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer"
+            class="text-frost-400 hover:underline">Artificial Analysis</a> measures. Your own GPU will differ.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-sm">
+          {speedTps !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Output speed</div>
+              <div class="font-mono text-nord-100 mt-1">{speedTps.toFixed(0)} tok/s</div>
             </div>
           )}
-          {experts !== null && (
-            <div>
-              <div class="text-nord-500 text-xs">Experts</div>
-              <div class="font-mono text-nord-300">{experts}</div>
-            </div>
-          )}
-          {contextLength !== null && (
-            <div>
-              <div class="text-nord-500 text-xs">Context</div>
-              <div class="font-mono text-nord-300">{fmtContext(contextLength)}</div>
+          {speedTtft !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Time to first token</div>
+              <div class="font-mono text-nord-100 mt-1">{speedTtft.toFixed(2)}s</div>
             </div>
           )}
         </div>
       </section>
     )}
 
-    <!-- Capabilities (full section for open models; closed models get the
-         inline capability chips in the header instead — no need for a
-         dedicated section that just repeats them). -->
-    {!isClosed && (
-    <section class="mb-8">
-      <h2 class="text-lg font-semibold text-nord-100 mb-3">Capabilities</h2>
-      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <span class="text-nord-500">Tools: <span class={supportsTools ? 'text-frost-400' : 'text-nord-600'}>{supportsTools ? 'Yes' : 'No'}</span></span>
-        <span class="text-nord-500">Vision: <span class={supportsVision ? 'text-frost-400' : 'text-nord-600'}>{supportsVision ? 'Yes' : 'No'}</span></span>
-        <span class="text-nord-500">Structured output: <span class={supportsStructured ? 'text-frost-400' : 'text-nord-600'}>{supportsStructured ? 'Yes' : 'No'}</span></span>
-      </div>
-    </section>
+    <!-- Architecture (open weights only) -->
+    {!isClosed && archType && (
+      <section class="mb-8">
+        <h2 class="text-lg font-semibold text-nord-100 mb-3">Architecture</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3 rounded bg-nord-900 border border-nord-800">
+            <div class="text-[10px] text-nord-500 uppercase tracking-wide">Type</div>
+            <div class="font-mono text-nord-100 mt-1">{isMoE ? 'Mixture of experts (MoE)' : 'Dense'}</div>
+          </div>
+          {params !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Total params</div>
+              <div class="font-mono text-nord-100 mt-1">{params}B</div>
+            </div>
+          )}
+          {isMoE && !splitActive && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Active params</div>
+              <div class="font-mono text-nord-100 mt-1">
+                {paramsActive !== null ? `${paramsActive}B` : '—'}
+              </div>
+            </div>
+          )}
+          {activePrefill !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Active params (prefill)</div>
+              <div class="font-mono text-nord-100 mt-1">{activePrefill}B</div>
+            </div>
+          )}
+          {activeDecode !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Active params (decode)</div>
+              <div class="font-mono text-nord-100 mt-1">{activeDecode}B</div>
+            </div>
+          )}
+          {experts !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Experts</div>
+              <div class="font-mono text-nord-100 mt-1">{experts}</div>
+            </div>
+          )}
+          {contextLength !== null && (
+            <div class="p-3 rounded bg-nord-900 border border-nord-800">
+              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Context</div>
+              <div class="font-mono text-nord-100 mt-1">{fmtContext(contextLength)}</div>
+            </div>
+          )}
+        </div>
+      </section>
     )}
 
-    <!-- Pricing across providers (OpenRouter) -->
+    <!-- Cloud pricing across providers (OpenRouter) -->
     {priceBlended !== null && (
       <section class="mb-8">
-        <h2 class="text-lg font-semibold text-nord-100 mb-3">Pricing</h2>
+        <h2 class="text-lg font-semibold text-nord-100 mb-3">Cloud pricing</h2>
         <p class="text-xs text-nord-500 mb-3">
           Per 1M tokens, the median across the {providers.length} {providers.length === 1 ? 'provider' : 'providers'}
           <a href={pricingSource} target="_blank" rel="noopener noreferrer" class="text-frost-400 hover:underline">OpenRouter</a> routes this model to.
@@ -449,31 +517,6 @@ function fmtUsd(v: number | null): string {
             </p>
           </details>
         )}
-      </section>
-    )}
-
-    <!-- Speed (AA) -->
-    {(speedTps !== null || speedTtft !== null) && (
-      <section class="mb-8">
-        <h2 class="text-lg font-semibold text-nord-100 mb-3">Hosted speed</h2>
-        <p class="text-xs text-nord-500 mb-3">
-          Median across the providers <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer"
-            class="text-frost-400 hover:underline">Artificial Analysis</a> measures. Your own GPU will differ.
-        </p>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-sm">
-          {speedTps !== null && (
-            <div class="p-3 rounded bg-nord-900 border border-nord-800">
-              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Output speed</div>
-              <div class="font-mono text-nord-100 mt-1">{speedTps.toFixed(0)} tok/s</div>
-            </div>
-          )}
-          {speedTtft !== null && (
-            <div class="p-3 rounded bg-nord-900 border border-nord-800">
-              <div class="text-[10px] text-nord-500 uppercase tracking-wide">Time to first token</div>
-              <div class="font-mono text-nord-100 mt-1">{speedTtft.toFixed(2)}s</div>
-            </div>
-          )}
-        </div>
       </section>
     )}
 

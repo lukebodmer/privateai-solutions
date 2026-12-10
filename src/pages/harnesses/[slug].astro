@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SourceLinks from '../../components/SourceLinks.astro';
 import FactLedger from '../../components/FactLedger.astro';
+import MyTake from '../../components/MyTake.astro';
 import { loadEntities, loadEntity, factStr, factBool, factValue, relatedEntity } from '../../lib/facts';
 import { resolveLogo } from '../../utils/resolveLogo';
 
@@ -113,9 +114,7 @@ const philosophyClass = philosophy
     <!-- My take -->
     {harness.my_take && (
       <section class="mb-8">
-        <div class="p-4 bg-nord-900 border border-nord-800 rounded-lg text-sm text-nord-300 leading-relaxed border-l-2 border-l-frost-700 whitespace-pre-wrap">
-          {harness.my_take}
-        </div>
+        <MyTake text={harness.my_take} />
       </section>
     )}
 

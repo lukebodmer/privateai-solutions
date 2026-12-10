@@ -1,0 +1,97 @@
+{
+  "name": "Supermicro SYS-821GE-TNHR (8× H200)",
+  "slug": "sys-821ge-tnhr",
+  "facts": {
+    "class": {
+      "value": "system",
+      "source": null,
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09"
+    },
+    "snapshot.maker": {
+      "value": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "source": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "Supermicro SYS-821GE-TNHR | 8U GPU Server"
+    },
+    "maker": {
+      "value": "Supermicro",
+      "source": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "Supermicro SYS-821GE-TNHR | 8U GPU Server"
+    },
+    "gpu_count": {
+      "value": 8,
+      "source": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "Supported GPU: NVIDIA SXM: HGX H200 8-GPU (141GB)"
+    },
+    "memory_gb": {
+      "value": 1128,
+      "source": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "Supported GPU: NVIDIA SXM: HGX H200 8-GPU (141GB)"
+    },
+    "memory_bandwidth_gbps": {
+      "value": 38400,
+      "source": "https://www.nvidia.com/en-us/data-center/h200/",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "the NVIDIA H200 is the first GPU to offer 141 gigabytes (GB) of HBM3e memory at 4.8 terabytes per second (TB/s)"
+    },
+    "power_w": {
+      "value": 10000,
+      "source": null,
+      "fetched": "2026-12-09",
+      "verified_by": "luke",
+      "verified_at": "2026-12-09"
+    },
+    "placement": {
+      "value": "rack",
+      "source": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "Chassis - Form Factor: 8U Rackmount"
+    },
+    "price.new_usd": {
+      "value": 296958,
+      "source": "https://www.newegg.com/p/N82E16816139568",
+      "fetched": "2026-12-09",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-09",
+      "quote": "Supermicro SYS-821GE-TNHR, 8× H200, 2 TB RAM, 960 GB M.2: $296,958"
+    },
+    "price.swept": {
+      "value": false,
+      "source": null,
+      "fetched": "2026-12-09",
+      "verified_by": "luke",
+      "verified_at": "2026-12-09"
+    }
+  },
+  "references": [
+    {
+      "title": "Supermicro SYS-821GE-TNHR 8U GPU Server",
+      "url": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "author": "Supermicro",
+      "date": "2026"
+    },
+    {
+      "title": "Supermicro SYS-821GE-TNHR, 8× H200",
+      "url": "https://www.newegg.com/p/N82E16816139568",
+      "author": "Newegg",
+      "date": "2026"
+    }
+  ]
+}

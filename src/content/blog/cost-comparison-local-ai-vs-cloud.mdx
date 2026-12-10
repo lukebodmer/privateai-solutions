@@ -6,74 +6,134 @@ tags: ["cost", "local AI", "cloud", "hardware"]
 draft: false
 ---
 
+import ServerScaleViewer from '../../components/ServerScaleViewer.astro';
+
 ## The results
 
-<div class="table-panel table-panel--even">
+<div class="table-panel table-panel--even table-panel--glow">
 
 | Option | Three years |
 | --- | --- |
-| Claude Enterprise | $367,200 – $3,412,600 |
-| ChatGPT Enterprise | ? – $1,348,800 |
-| AWS rental, same 8-GPU machine | $632,600 – $1,670,600 |
-| Local, 8× H200 | $332,600 |
+| Claude Enterprise (Sonnet 5.5 - Opus 5.5) | $2,962,700 – $3,417,100 |
+| ChatGPT Enterprise (Sol 6.2 - Astra 6.2) | $334,900 – $1,353,300 |
+| AWS rental (EC2 up front - On demand) | $632,600 – $1,670,600 |
+| Local AI (8xA100 - 8x H200) | $137,700 – $332,600 |
 
 </div>
 
-I realize these ranges are pretty big. Anthropic and OpenAI are not very
-transparent about their prices. So we reached out for an estimate from both
-companies, calculated approximate API usage based on our own token usage on local
-builds, and included reported costs from strangers on the internet. All the
-calculations and reasoning is shown below.
+The goal of this article is to find the estimated cost of AI after three years
+for three different methods: Big tech enterprise contracts
+(<strong>Anthropic, OpenAI</strong>), self hosting a model in the cloud
+(<strong>AWS</strong>), or owning your own local compute (<strong>local AI</strong>), for a
+<strong>team of 30 full time people who code, do research, and perform administrative tasks.</strong> To do that, I reached out to ChatGPT and Claude for estimates, calculated API prices based on published prices, and compared that to renting a GPU server on AWS, and buying a GPU server to host the models yourself. All the calculations and reasoning is shown below.
 
 ## The hypothetical team and token usage
 
-The cost we're modeling is the cost of a team of 30 people who use AI consistently
-throughout the work day, and occasionally run agents overnight. I think this is
-reasonable for something like a small research team, legal firm, or a health care
-clinic.
+To start we'll need to define our average hypothetical team member.
 
-To get the approximate token usage, we took the last few months of our own token
-data from our team and averaged it. Most of the work we do with AI is developing
-Neuman, building solutions for clients, and business admin work.
+<div class="profile-card">
+<p class="profile-title">Average hypothetical team member</p>
+<p class="profile-meta">Per person &middot; 22 working days a month &middot; 12.2 tasks a day</p>
+<p class="profile-desc">Uses AI consistently throughout the day. Codes, does research and administrative tasks. Tasks are defined below.</p>
 
-Our team recently has been using <span class="model">DeepSeek V4.1 Flash</span>, so to translate our token
-usage into Claude and GPT usage we have to look at the Token Usage per Task
-benchmark from Artificial Analysis <a class="ref" href="#ref-15">[15]</a>.
+<div class="period-switch" role="group" aria-label="Token usage period">
+<input type="radio" name="team-period" id="team-period-day" checked />
+<input type="radio" name="team-period" id="team-period-month" />
+<input type="radio" name="team-period" id="team-period-year" />
+
+<div class="period-tabs">
+<label for="team-period-day">Daily</label>
+<label for="team-period-month">Monthly</label>
+<label for="team-period-year">Yearly</label>
+</div>
+
+<div class="period-panels">
+<div class="period-panel period-panel--day">
+<p class="profile-total">204M <span>tokens per day</span></p>
+<dl class="profile-stats">
+<div><dt>input</dt><dd>3.9M</dd></div>
+<div><dt>cached input</dt><dd>198.5M</dd></div>
+<div><dt>output</dt><dd>1.3M</dd></div>
+<div><dt>tasks per day</dt><dd>12.2</dd></div>
+</dl>
+</div>
+
+<div class="period-panel period-panel--month">
+<p class="profile-total">4.49B <span>tokens per month</span></p>
+<dl class="profile-stats">
+<div><dt>input</dt><dd>85.8M</dd></div>
+<div><dt>cached input</dt><dd>4.37B</dd></div>
+<div><dt>output</dt><dd>28.6M</dd></div>
+<div><dt>tasks per month</dt><dd>268</dd></div>
+</dl>
+</div>
+
+<div class="period-panel period-panel--year">
+<p class="profile-total">53.9B <span>tokens per year</span></p>
+<dl class="profile-stats">
+<div><dt>input</dt><dd>1.03B</dd></div>
+<div><dt>cached input</dt><dd>52.4B</dd></div>
+<div><dt>output</dt><dd>343M</dd></div>
+<div><dt>tasks per year</dt><dd>3,221</dd></div>
+</dl>
+</div>
+</div>
+
+</div>
+<p class="profile-foot">Averaged from our own team&rsquo;s token data. The hypothetical team is 30 people.</p>
+</div>
+
+The average team member profile, shown above, was made by averaging our own token
+data from our team. Most of the work we do with AI is developing local AI
+solutions in [Neuman](/), building solutions for clients, and business admin work.
+This should be similar to a start up, research group, law firm, or a health clinic.
+
+Our team has been frequently using <span class="model">DeepSeek V4.1 Flash</span>, a great
+open-weight model. Since models can differ greatly in the amount of tokens they
+use to complete a task, to approximate token usage on Claude and ChatGPT for the
+hypothetical team, we need a way to compare token usage between models. For that
+I'll use the <em>Token Usage per Task</em> benchmark from Artificial Analysis
+<a class="ref" href="#ref-15">[15]</a>.
 
 <div class="usage-panel">
 <p class="usage-title">Token Usage per Task</p>
+<p class="metric-meta">per task, by model &middot; Artificial Analysis <a class="ref" href="#ref-15">[15]</a></p>
 <p class="usage-legend"><span><i class="sw sw-input"></i>input</span><span><i class="sw sw-cache"></i>cached input</span><span><i class="sw sw-output"></i>output</span></p>
 
 <div class="usage-row">
-<div class="usage-head"><span class="model">DeepSeek V4.1 Flash 1017</span><span class="usage-meta"><span class="usage-total">16.7M tokens</span><span class="usage-mult">1.00×</span></span></div>
-<div class="usage-track"><span class="usage-fill" style="width: 100%"><span class="seg seg-input" style="width: 1.9%"></span><span class="seg seg-cache" style="width: 97.5%"></span><span class="seg seg-output" style="width: 0.6%"></span></span></div>
+<div class="usage-head"><span class="model">DeepSeek V4.1 Flash 1017</span><span class="usage-meta"><span class="usage-total">16.7M tokens</span><span class="usage-mult">1.00&times;</span></span></div>
+<div class="usage-track"><span class="usage-fill" style="width: 63.3%"><span class="seg seg-input" style="width: 1.9%"></span><span class="seg seg-cache" style="width: 97.5%"></span><span class="seg seg-output" style="width: 0.6%"></span></span></div>
 <p class="usage-nums"><span>317,082 input</span><span>16,263,191 cached</span><span>106,878 output</span></p>
 </div>
 
 <div class="usage-row">
-<div class="usage-head"><span class="model">Claude Opus 5.5</span><span class="usage-meta"><span class="usage-total">15.9M tokens</span><span class="usage-mult">0.95×</span></span></div>
-<div class="usage-track"><span class="usage-fill" style="width: 95.2%"><span class="seg seg-input" style="width: 3.9%"></span><span class="seg seg-cache" style="width: 94.1%"></span><span class="seg seg-output" style="width: 2.0%"></span></span></div>
+<div class="usage-head"><span class="model">Claude Opus 5.5</span><span class="usage-meta"><span class="usage-total">15.9M tokens</span><span class="usage-mult">0.95&times;</span></span></div>
+<div class="usage-track"><span class="usage-fill" style="width: 60.2%"><span class="seg seg-input" style="width: 3.9%"></span><span class="seg seg-cache" style="width: 94.1%"></span><span class="seg seg-output" style="width: 2.0%"></span></span></div>
 <p class="usage-nums"><span>624,622 input</span><span>14,950,378 cached</span><span>310,266 output</span></p>
 </div>
 
 <div class="usage-row">
-<div class="usage-head"><span class="model">GPT-6.2 Astra</span><span class="usage-meta"><span class="usage-total">4.7M tokens</span><span class="usage-mult">0.28×</span></span></div>
-<div class="usage-track"><span class="usage-fill" style="width: 28%"><span class="seg seg-input" style="width: 2.8%"></span><span class="seg seg-cache" style="width: 96.2%"></span><span class="seg seg-output" style="width: 0.9%"></span></span></div>
+<div class="usage-head"><span class="model">Claude Sonnet 5.5</span><span class="usage-meta"><span class="usage-total">26.4M tokens</span><span class="usage-mult">1.58&times;</span></span></div>
+<div class="usage-track"><span class="usage-fill" style="width: 100%"><span class="seg seg-input" style="width: 4.0%"></span><span class="seg seg-cache" style="width: 93.9%"></span><span class="seg seg-output" style="width: 2.1%"></span></span></div>
+<p class="usage-nums"><span>1,059,708 input</span><span>24,752,278 cached</span><span>553,839 output</span></p>
+</div>
+
+<div class="usage-row">
+<div class="usage-head"><span class="model">GPT-6.2 Astra</span><span class="usage-meta"><span class="usage-total">4.7M tokens</span><span class="usage-mult">0.28&times;</span></span></div>
+<div class="usage-track"><span class="usage-fill" style="width: 17.7%"><span class="seg seg-input" style="width: 2.8%"></span><span class="seg seg-cache" style="width: 96.2%"></span><span class="seg seg-output" style="width: 0.9%"></span></span></div>
 <p class="usage-nums"><span>132,479 input</span><span>4,489,946 cached</span><span>43,025 output</span></p>
 </div>
 
+<div class="usage-row">
+<div class="usage-head"><span class="model">GPT-6.2 Sol (Max Reasoning on Codex)</span><span class="usage-meta"><span class="usage-total">4.25M tokens</span><span class="usage-mult">0.25&times;</span></span></div>
+<div class="usage-track"><span class="usage-fill" style="width: 16.1%"><span class="seg seg-input" style="width: 3.2%"></span><span class="seg seg-cache" style="width: 95.9%"></span><span class="seg seg-output" style="width: 0.9%"></span></span></div>
+<p class="usage-nums"><span>136,087 input</span><span>4,078,420 cached</span><span>40,415 output</span></p>
 </div>
 
-<p class="usage-note">Token usage per task according to Artificial Analysis benchmarks. This is how we can translate the team's hypothetical token use from one model to another.</p>
+</div>
 
-Our own usage averages about <span class="stat">204 million</span> tokens a day
-per person (<span class="stat">3.9 million</span> input,
-<span class="stat">198.5 million</span> cached input and
-<span class="stat">1.3 million</span> output). That means each day a team of 30
-people would use <span class="stat">6.1 billion</span> <span class="model">DeepSeek</span>
-tokens, or <span class="stat">5.8 billion</span> <span class="model">Claude Opus 5.5</span>
-tokens, or <span class="stat">1.7 billion</span> <span class="model">GPT-6.2 Astra</span>
-tokens.
+<div class="explainer">
+<p class="explainer-title">The more you know: What is a task?</p>
 
 Artificial Analysis defines the token usage per task as the estimated
 weighted-average token usage to complete one Artificial Analysis Intelligence
@@ -115,14 +175,35 @@ and it does not report DOE-2025-003 as over budget.
 
 </details>
 
-So in our hypothetical team everyone is using AI for 12.2 tasks a day. Based
-on these estimations we can try to calculate the cost for Claude, ChatGPT, hosting
-models on AWS, and local, in-house builds.
+The point of the benchmark is to be able to compare token usage across models,
+and that's what we'll be using it for.
+
+</div>
+
+At 12.2 tasks per person per day, 22 working days a month and 30 people, the team
+runs 8,050 tasks a month. Using the tokens per task metric, we estimate our
+hypothetical team will have the following token usage:
+
+<div class="table-panel">
+<p class="table-caption">Hypothetical monthly token usage, team of 30</p>
+
+| Model | Input | Cached | Output | Total |
+| --- | --- | --- | --- | --- |
+| <span class="model">DeepSeek V4.1 Flash 1017</span> | 2.55B | 130.9B | 860M | 134.3B |
+| <span class="model">Claude Opus 5.5</span> | 5.03B | 120.4B | 2.50B | 127.9B |
+| <span class="model">Claude Sonnet 5.5</span> | 8.53B | 199.3B | 4.46B | 212.2B |
+| <span class="model">GPT-6.2 Astra</span> | 1.07B | 36.1B | 346M | 37.6B |
+| <span class="model">GPT-6.2 Sol</span> | 1.10B | 32.8B | 325M | 34.3B |
+
+</div>
+
+That gives us the monthly totals to price Claude, ChatGPT, hosting models on AWS,
+and local, in-house builds.
 
 ## Option 1: Cloud APIs
 
 The following prices come directly from the companies' websites
-(<a class="ref" href="#ref-2">[2]</a>, <a class="ref" href="#ref-1">[1]</a>), checked on 5 December 2026.
+(<a class="ref" href="#ref-2">[2]</a>, <a class="ref" href="#ref-1">[1]</a>, <a class="ref" href="#ref-27">[27]</a>), checked 8 December 2026.
 
 <div class="table-panel">
 <p class="table-caption">Cloud API prices</p>
@@ -130,62 +211,73 @@ The following prices come directly from the companies' websites
 | Vendor | Model | Input | Cache read | Cache write | Output |
 | --- | --- | --- | --- | --- | --- |
 | Anthropic | <span class="model">Claude Opus 5.5</span> | $4.00/M | $0.20/M | $5.00/M (5 min), $8.00/M (1 hour) | $20.00/M |
+| Anthropic | <span class="model">Claude Sonnet 5.5</span> | $2.00/M | $0.10/M | $2.50/M (5 min), $4.00/M (1 hour) | $10.00/M |
+| OpenAI | <span class="model">GPT-6.2 Sol</span> | $2.00/M | $0.10/M | $2.50/M (30 min), $5.00/M (12 hours) | $10.00/M |
 | OpenAI | <span class="model">GPT-6.2 Astra</span> | $8.00/M | $0.40/M | $10.00/M (30 min), $20.00/M (12 hours) | $40.00/M |
 
 </div>
 
-At 12.2 tasks per person per day × 22 working days × 30 people we get 8,050
-tasks a month, which gives the total tokens per month for each model:
-<span class="model">DeepSeek V4.1 Flash</span> 2.55 billion input, 130.9 billion cached,
-860 million output; <span class="model">Claude Opus 5.5</span> 5.03 billion input, 120.4
-billion cached, 2.50 billion output; <span class="model">GPT-6.2 Astra</span> 1.07
-billion input, 36.1 billion cached, 346 million output. According to the
-companies' websites, the price for that token usage is:
+It's easy enough to use these rates, plus the token usage that we calculated for
+the hypothetical team, to estimate a total cost over three years.
+
+### Things that cost extra
+
+- **Cache duration.** New input written to cache is charged at the cache-write rate, and that rate rises with how long the cache lives. We'll assume normal cache writing for this article, but expect to pay more to write cache that sticks around.
+- **Search.** Anthropic charges $10 per 1,000 searches <a class="ref" href="#ref-5">[5]</a>. OpenAI charges $10 per 1,000 web search calls plus the search-content tokens at model rates. It goes without saying, but local AI can search as much as you want for free.
+- **File search.** OpenAI charges $0.10 per GB per day for storage, with the first GB free, and $2.50 per 1,000 tool calls <a class="ref" href="#ref-3">[3]</a>.
+- **Speed modes.** <span class="model">GPT-6.2</span>, <span class="model">Claude Sonnet 5.5</span> and <span class="model">Claude Opus 5.5</span> charge double for "fast mode" <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a>. For this article we'll assume "normal" speeds.
+- **Context.** If a conversation has more than 272K input tokens in context, OpenAI prices the whole request at double its input and cache rates and 1.5× its output rate: $16/M input and $60/M output for <span class="model">Astra</span>, $4/M and $15/M for <span class="model">Sol</span> <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-26">[26]</a>. Anthropic's 1M context window is standard pricing <a class="ref" href="#ref-2">[2]</a>. Our conversations generally stay below 272K input tokens, so I won't adjust the price. At the long rate, <span class="model">GPT-6.2 Astra</span>'s three years would be about $2,431,000 instead of $1,353,300.
+
+If we add just the search, based on our own internal average search amount for
+browsers and file systems, we get the following estimates.
 
 <div class="table-panel">
-<p class="table-caption">Cost for team of 30</p>
+<p class="table-caption">Estimated total cost for a hypothetical team of 30</p>
 
-| Model | Input | Cached | Output | Usage | 30 seats | Per month | Three years |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| <span class="model">Claude Opus 5.5</span> | $20,125 | $24,085 | $49,983 | $94,193 | $600 | $94,793 | $3,412,600 |
-| <span class="model">GPT-6.2 Astra</span> | $8,537 | $14,466 | $13,863 | $36,866 | $600 | $37,466 | $1,348,800 |
+| Model | Input | Cached | Output | Usage | 30 seats | Search | Per month | Three years |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <span class="model">Claude Opus 5.5</span> | $20,125 | $24,085 | $49,983 | $94,193 | $600 | $126 | $94,919 | $3,417,100 |
+| <span class="model">Claude Sonnet 5.5</span> | $17,061 | $19,926 | $44,584 | $81,571 | $600 | $126 | $82,297 | $2,962,700 |
+| <span class="model">GPT-6.2 Astra</span> | $8,537 | $14,466 | $13,863 | $36,866 | $600 | $126 | $37,592 | $1,353,300 |
+| <span class="model">GPT-6.2 Sol</span> | $2,191 | $3,283 | $3,253 | $8,727 | $450 | $126 | $9,304 | $334,900 |
 
 </div>
 
-Based on that calculation, a task costs $11.69 on
-<span class="model">Claude Opus 5.5</span> and $4.58 on
-<span class="model">GPT-6.2 Astra</span>. Artificial Analysis's models page puts
-the weighted-average cost of an Intelligence Index task at $10.04 and $4.00
-<a class="ref" href="#ref-19">[19]</a>. Those figures average nine different
-evaluations, each with its own token count; our figures use a single workload,
-the coding-agent runs. The prices are the same in both cases; the task mix is
-not.
-
-The table bills every uncached token at the normal input rate. Tokens written to
-the prompt cache cost 1.25× that rate, so both totals are about 5% low.
-
-The $600 seats line is for the chat apps, not the API: Claude's Team plan
-<a class="ref" href="#ref-4">[4]</a> and ChatGPT Business <a class="ref" href="#ref-3">[3]</a> are
-$20 a seat billed annually ($25 monthly), so 30 seats is $600 a month.
-Enterprise adds a 20-seat minimum and API-rate usage. Both plans include up to
-$500 a month of API credits, with conditions; those credits are not counted in
-the table.
-
 ### What Anthropic quoted
 
-Anthropic's sales chat, asked for 30 heavy users, produced this: $600 a month in
-seats plus an estimated $1,200–$9,600 a month of usage, or $1,800–$10,200 a
-month in total. The high end is $320 a seat and $367,200 over three years. The
-advisor was clear the range is generic — every company sees the same per-seat
-bands — and that our profile, with Claude Code and overnight agents, is on the
-heavier side. Usage is bought up front as credits from one shared balance; when
-it runs out, usage stops for the whole organisation until someone tops it up,
-which one runaway overnight agent can cause.
+As might be expected, Anthropic had a "sales chat" model help me with the
+pricing. I told it the numbers above (<span class="model">Opus 5.5</span>: 5.03B input, 120.4B cached input
+and 2.50B output, 127.9B tokens in total) and was quoted about $94,200 a month
+for the Opus 5.5 profile <a class="ref" href="#ref-15">[15]</a><a class="ref" href="#ref-2">[2]</a>.
+That agrees with what I already calculated. I'll use that as the top of the Claude Enterprise price range.
 
-### What heavy users report
+The bottom of that range is <span class="model">Sonnet 5.5</span>, the budget model. Its rates are half of
+Opus 5.5 on every line, but it uses more tokens per task: 1.06M input, 24.75M
+cached input and 553,839 output <a class="ref" href="#ref-15">[15]</a>. Across
+8,050 tasks a month that is 8.53B input, 199.3B cached and 4.46B output. At
+$2.00, $0.10 and $10.00 per million <a class="ref" href="#ref-27">[27]</a>, the
+usage is $81,571 a month; with seats and search, $82,297 a month, or $2,962,700
+over three years.
 
-The vendor's band stops at $320 a seat. People running Claude Code every day
-report several times that:
+### What OpenAI quoted
+
+OpenAI actually scheduled a video call with one of their sales guys. He
+clarified that there is a **minimum annual commitment of $50,000** and that the
+seat cost is $15/user/month, and then he pointed me towards the API pricing for
+“usage-based” spending <a class="ref" href="#ref-3">[3]</a>, which is what I calculated
+above.
+
+For a lower bound, I priced the same 8,050 tasks a month on
+<span class="model">GPT-6.2 Sol</span>: 136,087 input,
+4,078,420 cached and 40,415 output tokens a task <a class="ref" href="#ref-15">[15]</a>,
+at $2.00, $0.10 and $10.00 per million <a class="ref" href="#ref-3">[3]</a>. That
+came out to $334,900 over 3 years after search was added.
+
+The upper bound was set by <span class="model">GPT-6.2 Astra</span> in the same
+way, which came out to $1,353,300.
+
+<div class="explainer explainer--blue">
+<p class="explainer-title">What internet strangers report</p>
 
 <ul>
 <li>
@@ -199,7 +291,7 @@ report several times that:
 </details>
 </li>
 <li>
-<strong>Reddit:</strong> one team moved everyone to Claude Enterprise and is “now spending $2.5k PER DAY”; another saw its Vertex bill “trending towards $1.8m/yr” before finance cut it; one user’s $125 allocation lost $50 in a single session, with normal use “close to $1000” a month <a class="ref" href="#ref-17">[17]</a>.
+<strong>Reddit:</strong> one team moved everyone to Claude Enterprise and is “now spending $2.5k PER DAY” at a company with “about 60 people using ClaudeCode” <a class="ref" href="#ref-17">[17]</a>.
 <details class="shot-details shot-details--reddit">
 <summary>Screenshot</summary>
 <figure class="post-shot post-shot--tall">
@@ -209,7 +301,7 @@ report several times that:
 </details>
 </li>
 <li>
-<strong>Twitter:</strong> Theo ran three Claude accounts to 0% and measured $2,086, $2,442 and $2,182 a week each — about $2,200 a week, or roughly $9,000 a month per account, against a $200 subscription <a class="ref" href="#ref-20">[20]</a>.
+<strong>Twitter:</strong> Claude tells users what their subscription plan would cost if it were billed in API cost (like enterprise). For what it’s worth, people are claiming they use thousands of dollars a month <a class="ref" href="#ref-19">[19]</a>.
 <details class="shot-details shot-details--twitter">
 <summary>Screenshot</summary>
 <figure class="post-shot post-shot--slim">
@@ -218,46 +310,36 @@ report several times that:
 </figure>
 </details>
 </li>
-<li>
-<strong>LinkedIn:</strong> Tanmai Sharma, founder of Collation.AI, reports about $3,000 a month on Anthropic’s Claude Team subscription; Claude Code still told him a document extraction needed a separate API key <a class="ref" href="#ref-21">[21]</a>.
-<details class="shot-details shot-details--linkedin">
-<summary>Screenshot</summary>
-<figure class="post-shot post-shot--tall">
-<img src="/blog/cost-comparison-local-ai-vs-cloud/tanmai-linkedin.webp" alt="Tanmai Sharma's LinkedIn post: about $3,000 a month on Anthropic's Claude Team subscription" />
-<figcaption>Tanmai Sharma on LinkedIn, November 2026</figcaption>
-</figure>
-</details>
-</li>
 </ul>
 
-At the per-seat rates in those two reports, 30 people is roughly $30,000–$60,000 a
-month, with $1,000 a seat — $30,000 — the low end. Theo's three accounts
-mark the ceiling: about $9,000 a month each. Our own average sits between the
-band and that ceiling: at 204 million tokens a person a day,
-<span class="model">Claude Opus 5.5</span> is $94,793 a month, about $3,160 a
-person, above the band. The vendor's $10,200 is far below all of it.
+<p>I’m not including these numbers in the final estimates for Anthropic, but they
+certainly suggest that the higher end of our range is common among internet
+folks.</p>
+</div>
 
+### Option 1 result
 
-### Things that cost extra
+<div class="table-panel">
+<p class="table-caption">Cloud API range, three years, team of 30</p>
 
-- **Cache duration.** <span class="model">Claude Opus 5.5</span>'s 1-hour writes cost 2× the 5-minute rate; <span class="model">GPT-6.2 Astra</span>'s 12-hour writes 2× the 30-minute one <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a>. Only the long caches survive an overnight gap.
-- **Search.** $10 per 1,000 searches <a class="ref" href="#ref-3">[3]</a><a class="ref" href="#ref-5">[5]</a>. It goes without saying, but local AI can search as much as you want for free.
-- **Speed modes.** <span class="model">Claude Opus 5.5</span> fast mode is $8/$40 <a class="ref" href="#ref-2">[2]</a>; <span class="model">GPT-6.2 Astra</span> fast is 2× ($16/$80), ultrafast 3×, rising to 6× in March 2027 <a class="ref" href="#ref-1">[1]</a>.
-- **Context.** Above 272K input tokens <span class="model">GPT-6.2 Astra</span> doubles input and cache rates and charges 1.5× output — $16 and $60 — for the whole request; Anthropic's 1M window is standard pricing <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a>. Our calls sit around 90–125K, below that line. At the long rate, <span class="model">GPT-6.2 Astra</span>'s three years would be $1,006,800 instead of $565,300.
+| Provider | Lower bound | Upper bound |
+| --- | --- | --- |
+| Anthropic | <span class="model">Sonnet 5.5</span>: $2,962,700 | <span class="model">Opus 5.5</span>: $3,417,100 |
+| OpenAI | <span class="model">GPT-6.2 Sol</span>: $334,900 | <span class="model">GPT-6.2 Astra</span>: $1,353,300 |
+
+</div>
+
 ## Option 2: AWS GPU instance
 
-### The instance
+Pricing out an AWS instance to host a local model is pretty straight forward too.
+We'll calculate how much it costs to rent the higher end local AI setup we
+discuss below and that will be sufficient to show this is the worst option of
+the three.
 
-A `p5e.48xlarge` uses the same GPUs as the build in Option 3: eight H200 GPUs,
-141 GB each and 1,128 GB together, with 192 vCPUs, 2 TiB of RAM and 3.2 Tbps of
-network <a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-7">[7]</a>. AWS sells hours, not hardware: the up-front figures
-below are prepayments for a one- or three-year commitment, not a purchase, and at
-the end of the term the instance is still AWS's.
+### What it costs
 
-### What an hour costs
-
-Linux, `us-east-2`, checked 5 December 2026 <a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-8">[8]</a>; 730 hours a month plus $200
-for storage and egress.
+Amazon's website, checked December 8, 2026, gives the following prices to rent an
+8× H200 GPU server on AWS in us-east-2 <a class="ref" href="#ref-6">[6]</a><a class="ref" href="#ref-7">[7]</a><a class="ref" href="#ref-8">[8]</a>.
 
 <div class="table-panel">
 
@@ -266,35 +348,32 @@ for storage and egress.
 | On demand | $0 | $63.30 | $200 | $46,406 | $1,670,600 |
 | 3-year EC2 Instance plan, no up front | $0 | $27.34 | $200 | $20,161 | $725,800 |
 | 3-year EC2 Instance plan, all up front | $625,400 | $0 | $200 | $200 | $632,600 |
-| 3-year Compute plan, all up front | $1,109,500 | $0 | $200 | $200 | $1,116,700 |
 
 </div>
 
-On the all-up-front rows the compute is prepaid, so the hourly charge is $0 and
-the only monthly cash is the $200 for storage and egress; that $200 × 36 is the
-$7,200 difference between the cheque and the three-year total.
-
-A one-year EC2 plan, all up front, prepays about $326,000; its effective rate is
-$37.22 an hour, 41% off, or $27,369 a month including storage.
-
-A Savings Plan is a spending commitment, not a reservation — AWS's FAQ says it
-"does not provide a capacity reservation" <a class="ref" href="#ref-9">[9]</a> — so the price is locked and the
-capacity is not.
+Since the low end is almost twice the cost of just buying the GPU server, this is
+unlikely to be a good option for many people.
 
 ## Option 3: Local AI build
+
+<ServerScaleViewer
+  class="my-8"
+  caption="A scale model of the Option 3 machine, 17.2 in wide, 14 in tall and 33.2 in deep, with a banana for scale. Drag to orbit; scroll or pinch to zoom."
+/>
+
+### The machine
+
+8-GPU server configured with NVIDIA H200 141GB GPUs (each with 141 GB of memory,
+1,128 GB total) <a class="ref" href="#ref-10">[10]</a><a class="ref" href="#ref-11">[11]</a><a class="ref" href="#ref-12">[12]</a>. This follows the vLLM recipe for
+serving <span class="model">DeepSeek V4.1 Flash 1017</span> <a class="ref" href="#ref-14">[14]</a> with native FP8 weights
+<a class="ref" href="#ref-24">[24]</a>. The chassis is 17.2 inches wide, 14 inches tall (8U) and 33.2 inches
+deep (43.7 × 35.6 × 84.3 cm), about the size of a small mini fridge (see 3D
+model above for scale).
 
 <figure class="post-shot post-shot--build">
 <img src="/blog/cost-comparison-local-ai-vs-cloud/sys-821ge-tnhr.webp" alt="Supermicro SYS-821GE-TNHR 8U server, angled view" />
 <figcaption>Supermicro SYS-821GE-TNHR, 8U, 8× H200. Image: Newegg <a class="ref" href="#ref-10">[10]</a></figcaption>
 </figure>
-
-### The machine
-
-Eight H200 GPUs, 141 GB each and 1,128 GB together, in an 8U HGX H200 server
-on a dual-socket Xeon platform <a class="ref" href="#ref-10">[10]</a><a class="ref" href="#ref-11">[11]</a><a class="ref" href="#ref-12">[12]</a>. <span class="model">DeepSeek V4.1 Flash 1017</span>
-<a class="ref" href="#ref-14">[14]</a> is 763B parameters, MIT, 1M context and a 510 GB checkpoint; the vLLM
-recipe sizes it at about 614 GB of GPU memory, leaving roughly 500 GB for KV
-cache and runtime.
 
 ### Parts
 
@@ -316,36 +395,61 @@ Newegg configuration is the lower end of that spread.
 
 <div class="table-panel">
 
-| Power | 7 kW average × 730 hours × $0.15 | $767/mo |
-| --- | --- | --- |
-| Support, included for three years | | $0/mo |
-| Running cost | | $767/mo |
+| Item | Cost |
+| --- | --- |
+| Power, 7 kW average × 730 hours × $0.15 | $767/mo |
+| Support, included for three years | $0/mo |
+| Running cost | $767/mo |
 
 </div>
 
-Eight H200s draw 700 W each, about 5.6 kW, plus CPUs, memory and fans; the node
+Eight H200s draw 700 W each, about 5.6 kW, plus CPUs, memory and fans. The node
 is rated to about 10 kW at the wall. We assume 7 kW average at 15¢ a kWh, a
 little above the EIA's 14.5¢ commercial average <a class="ref" href="#ref-13">[13]</a>. Three years:
 $305,000 + $767 × 36 = $332,600. The server carries a
-three-year warranty; after that, budget 5% of parts a year for support.
+three-year warranty. After that, budget 5% of parts a year for support.
 
-### What it serves
+### What it can do
 
-8,050 tasks a month is 861M output tokens on <span class="model">DeepSeek V4.1 Flash 1017</span> — about
-332 a second around the clock, or 1,360 through an eight-hour day. The 1.1 TB
-of HBM clears the 614 GB serving floor with about 500 GB to spare, and at 50
-tokens/s per user an H200 sustains 59,630 tokens/s per GPU <a class="ref" href="#ref-22">[22]</a>; an 8-GPU
-1P1D deployment holds concurrency 32 on 65k-token inputs <a class="ref" href="#ref-23">[23]</a>. For 30 people,
-throughput is not the constraint; memory is. Over three years the build is 1.1×
-cheaper than the low Claude Enterprise quote, 10.3× than the high one, 4.1× than
-<span class="model">GPT-6.2 Astra</span>, 1.9× than the cheapest AWS line and 5.0× than AWS on demand. After
-year three the machine runs for about $24,500 a year.
+This setup is plenty to support all team members working at the same time
+<a class="ref" href="#ref-20">[20]</a><a class="ref" href="#ref-21">[21]</a>. Owning the hardware means no usage limits. The team can run
+agents all night and not have to worry about hidden costs at the end of the
+month.
 
 ### What it does not include
 
-- **Cooling.** The 7 kW becomes heat; air conditioning adds roughly a third to the power bill.
+- **Room Cooling.** The 7 kW becomes heat; air conditioning adds roughly a third to the power bill.
 - **Your time**, and spare parts beyond the three-year warranty.
 - **Redundancy.** One machine is one failure; a second is redundancy and throughput.
+
+### The budget pick: 8x A100s
+
+The machine above is a no-compromise option. As a more affordable pick, a server
+with 8 A100 GPUs (80 GB memory each) should be able to serve the model for a
+30-person team at 3-bit quantization (a slight decrease in performance). The
+Server Store lists a 4U ZT Systems HGX server: eight A100 80GB SXM4 GPUs on
+NVLink, two 64-core EPYC 7V12s, 2 TB of DDR4-2933, four 1 TB NVMe drives, a
+200 GbE ConnectX-6 and six 3000 W titanium supplies, at $103,734 configured
+<a class="ref" href="#ref-25">[25]</a>.
+
+<div class="table-panel">
+
+| Item | Cost |
+| --- | --- |
+| ZT-A100-GPU base system, 8× A100 80GB SXM4, 6× 3000 W PSUs, rails | $95,000 |
+| 2× AMD EPYC 7V12 64-core | included |
+| 2 TB DDR4-2933 (32× 64 GB) | +$7,618 |
+| 4× 1 TB NVMe | +$1,116 |
+| 200 GbE ConnectX-6 | included |
+| Parts total | $103,734 |
+| Power, 5 kW average × 730 hours × $0.15 | $19,700 |
+| Support, 5% of parts a year for the remaining 33 months | $14,300 |
+| Three years all in | $137,700 |
+
+</div>
+
+The 90-day warranty is the catch. After that, budget 5% of parts a year for
+support.
 
 ## Conclusion
 
@@ -365,44 +469,41 @@ big tech companies. Pairing it with an open source harness that you control and
 can fit to exactly your business needs creates an extremely powerful tool that
 can rival any AI setup.
 
-The great irony here is that Anthropic and OpenAI produced tools that helped the
-open source community turn their products obsolete. On top of that, Anthropic
-and OpenAI don't actually own compute; they rent it <a class="ref" href="#ref-24">[24]</a><a class="ref" href="#ref-25">[25]</a>.
-
 If you own the model and you own the local AI setup, you control your data, you
 don't rely on any of these companies that are in constant flux and crisis, you
 can use AI even with no internet connection, and no one can steal your ideas and
-your customers' data.
+your customers' data, and you can keep using the machine well after the 3 years
+I calculated above.
 
 <details class="sources">
 <summary>Sources</summary>
 
 - <a id="ref-1"></a>**[1]** OpenAI, <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" target="_blank" rel="noopener noreferrer"><span class="model">GPT-6.2 Astra</span></a>: cache writes, the 272K break, fast and ultrafast, no reasoning off.
 - <a id="ref-2"></a>**[2]** Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">model pricing</a>: rates, cache multipliers, batch, fast mode, context.
-- <a id="ref-3"></a>**[3]** OpenAI, <a href="https://openai.com/business/pricing/#api" target="_blank" rel="noopener noreferrer">API pricing</a> and <a href="https://openai.com/business/pricing/" target="_blank" rel="noopener noreferrer">business plans</a>: rates, batch, residency, seats, credits.
+- <a id="ref-3"></a>**[3]** OpenAI, <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">API pricing</a> and <a href="https://openai.com/business/pricing/" target="_blank" rel="noopener noreferrer">business plans</a>: rates, tools, batch, residency, seats, credits.
 - <a id="ref-4"></a>**[4]** Anthropic, <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">plans</a>: seats and API credits.
 - <a id="ref-5"></a>**[5]** Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool" target="_blank" rel="noopener noreferrer">web search tool</a>: $10 per 1,000 searches.
 - <a id="ref-6"></a>**[6]** AWS, <a href="https://aws.amazon.com/ec2/instance-types/p5/" target="_blank" rel="noopener noreferrer">P5e instances</a>: 8× H200, CPU, memory and network spec.
-- <a id="ref-7"></a>**[7]** AWS, <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener noreferrer">EC2 On-Demand Pricing</a>: p5e.48xlarge hourly rate, 5 December 2026.
-- <a id="ref-8"></a>**[8]** AWS, <a href="https://aws.amazon.com/savingsplans/pricing/" target="_blank" rel="noopener noreferrer">Savings Plans pricing</a> and <a href="https://aws.amazon.com/ec2/pricing/reserved-instances/pricing/" target="_blank" rel="noopener noreferrer">Reserved Instances pricing</a>: 1- and 3-year rates.
+- <a id="ref-7"></a>**[7]** AWS, <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener noreferrer">EC2 On-Demand Pricing</a>: p5e.48xlarge hourly rate, 8 December 2026.
+- <a id="ref-8"></a>**[8]** AWS, <a href="https://aws.amazon.com/savingsplans/pricing/" target="_blank" rel="noopener noreferrer">Savings Plans pricing</a> and <a href="https://aws.amazon.com/ec2/pricing/reserved-instances/pricing/" target="_blank" rel="noopener noreferrer">Reserved Instances pricing</a>: 1- and 3-year rates, 8 December 2026.
 - <a id="ref-9"></a>**[9]** AWS, <a href="https://aws.amazon.com/savingsplans/faqs/" target="_blank" rel="noopener noreferrer">Savings Plans FAQ</a>: no capacity reservation.
 - <a id="ref-10"></a>**[10]** Newegg, <a href="https://www.newegg.com/p/N82E16816139568" target="_blank" rel="noopener noreferrer">Supermicro SYS-821GE-TNHR, 8× H200</a>: $296,958, 2 TB RAM, 960 GB M.2.
 - <a id="ref-11"></a>**[11]** Mercatus, <a href="https://www.mercatus-ai.com/blog/h200-server-price" target="_blank" rel="noopener noreferrer">H200 server price</a> and Enzu, <a href="https://enzu.com/nvidia-h200.php" target="_blank" rel="noopener noreferrer">H200 price</a>: $320,000–$420,000 and ~$370,000.
 - <a id="ref-12"></a>**[12]** Supermicro, <a href="https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr" target="_blank" rel="noopener noreferrer">SYS-821GE-TNHR</a>: 8U HGX H200, 8-GPU specs.
 - <a id="ref-13"></a>**[13]** EIA, <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" target="_blank" rel="noopener noreferrer">table 5.6.A</a>: commercial electricity prices.
 - <a id="ref-14"></a>**[14]** This site, [<span class="model">DeepSeek V4.1 Flash 1017</span>](/models/deepseek-v4.1-flash-1017): 763B, 1M context, 510 GB checkpoint.
-- <a id="ref-15"></a>**[15]** Artificial Analysis, <a href="https://artificialanalysis.ai/agents/coding-agents#token-usage" target="_blank" rel="noopener noreferrer">coding agents</a>: token usage per task at maximum reasoning, checked 5 December 2026.
+- <a id="ref-15"></a>**[15]** Artificial Analysis, <a href="https://artificialanalysis.ai/agents/coding-agents?agents=devin-fusion-cli-claude-opus-5-5-max-gpt-6-luna-high%2Cgithub-copilot-copilot-fusion-max%2Cdeepseek-harness-deepseek-v4-1-flash-1017-max%2Cclaude-code-claude-opus-5-5-max-default-fallback%2Ccodex-gpt-6-2-sol-max%2Ccodex-gpt-6-2-astra-max%2Cclaude-code-claude-sonnet-5-5-max-default-fallback" target="_blank" rel="noopener noreferrer">coding agents</a>: token usage per task for the models shown, checked 5–8 December 2026.
 - <a id="ref-16"></a>**[16]** Hacker News, <a href="https://news.ycombinator.com/item?id=48280906" target="_blank" rel="noopener noreferrer">Anthropic Enterprise billed at API token rates</a>: user reports of $300 a week, $1,000 a month and $300 a day.
 - <a id="ref-17"></a>**[17]** Reddit, <a href="https://www.reddit.com/r/ClaudeCode/comments/1tox05y/my_company_moved_to_claude_enterprise_now_its/" target="_blank" rel="noopener noreferrer">Claude Enterprise billing</a>: $2.5k a day, $1.8m a year, and a $125 allocation losing $50 in one session.
 - <a id="ref-18"></a>**[18]** Artificial Analysis, <a href="https://artificialanalysis.ai/methodology" target="_blank" rel="noopener noreferrer">methodology</a> and <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index#example-tasks" target="_blank" rel="noopener noreferrer">example tasks</a>: the definition of a task and the two examples above.
-- <a id="ref-19"></a>**[19]** Artificial Analysis, <a href="https://artificialanalysis.ai/models#price-cost" target="_blank" rel="noopener noreferrer">models</a>: weighted-average cost per Intelligence Index task, $10.04 for Claude Opus 5.5 and $4.00 for GPT-6.2 Astra.
-- <a id="ref-20"></a>**[20]** Theo, Twitter, <a href="https://x.com/theo/status/2104683186215363058" target="_blank" rel="noopener noreferrer">three accounts run to zero</a>: $2,086, $2,442 and $2,182 a week each, ~$9,000 a month, against a $200 subscription.
-- <a id="ref-21"></a>**[21]** Tanmai Sharma, LinkedIn, <a href="https://www.linkedin.com/posts/tanmai-sharma-9b1777_ai-anthropic-claudecode-activity-7531523921255337984-2Usr" target="_blank" rel="noopener noreferrer">Claude Code upsell</a>: ~$3,000 a month on Claude Team.
-- <a id="ref-22"></a>**[22]** InferenceX, <a href="https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-h200" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash on H200</a>: 59,630 tokens/s per GPU at 50 tokens/s per user.
-- <a id="ref-23"></a>**[23]** LMSYS, <a href="https://www.lmsys.org/blog/2026-11-05-deepseek-v41-h200-pd-optimization" target="_blank" rel="noopener noreferrer">H200 1P1D</a>: eight-H200 deployment, concurrency 32 on 65k-token inputs.
-- <a id="ref-24"></a>**[24]** Yahoo Finance, <a href="https://finance.yahoo.com/technology/ai/articles/anthropic-reduplicating-aws-rents-own-074652977.html" target="_blank" rel="noopener noreferrer">Anthropic's S-1</a>: leases its own data centers and chips, alongside renting from AWS and Google.
-- <a id="ref-25"></a>**[25]** Tom's Hardware, <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-has-effectively-abandoned-first-party-stargate-data-centers-in-favor-of-more-flexible-deals-company-now-prefers-to-lease-compute-and-says-stargate-is-an-umbrella-term" target="_blank" rel="noopener noreferrer">OpenAI leases compute</a>: first-party Stargate campuses abandoned in favour of leasing capacity.
+- <a id="ref-19"></a>**[19]** Theo, Twitter, <a href="https://x.com/theo/status/2104683186215363058" target="_blank" rel="noopener noreferrer">three accounts run to zero</a>: $2,086, $2,442 and $2,182 a week each, ~$9,000 a month, against a $200 subscription.
+- <a id="ref-20"></a>**[20]** InferenceX, <a href="https://inferencex.semianalysis.com/run/deepseek-v41-flash-on-h200" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash on H200</a>: 59,630 tokens/s per GPU at 50 tokens/s per user.
+- <a id="ref-21"></a>**[21]** LMSYS, <a href="https://www.lmsys.org/blog/2026-11-05-deepseek-v41-h200-pd-optimization" target="_blank" rel="noopener noreferrer">H200 1P1D</a>: eight-H200 deployment, concurrency 32 on 65k-token inputs.
+- <a id="ref-24"></a>**[24]** vLLM Recipes, <a href="https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 Flash 1017 on vLLM</a>: eight H200s, native FP8 weights; the reference configuration used to size the build; checked 8 December 2026.
+- <a id="ref-25"></a>**[25]** The Server Store, <a href="https://www.theserverstore.com/nvidia-hgx-8x-a100-80gb-sxm4-nvlink-gpu-server-zt-systems" target="_blank" rel="noopener noreferrer">NVIDIA HGX 8x A100 80GB SXM4 4U Server (ZT Systems)</a>: $103,734 as configured, 90-day warranty; checked 8 December 2026.
+- <a id="ref-26"></a>**[26]** OpenAI, <a href="https://developers.openai.com/api/docs/pricing?context-length=long" target="_blank" rel="noopener noreferrer">API pricing at long context</a>: rates above 272K input tokens; checked 8 December 2026.
+- <a id="ref-27"></a>**[27]** Anthropic, <a href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview" target="_blank" rel="noopener noreferrer">Claude Sonnet 5.5</a>: $2/M input, $10/M output, $2.50/M (5 min) and $4/M (1 hour) cache writes, $0.10/M cache reads; checked 8 December 2026.
 
-All checked 5 December 2026.
+All checked 5–8 December 2026.
 
 </details>

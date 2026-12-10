@@ -97,11 +97,11 @@
       "na": true
     },
     "my_take": {
-      "value": "The DGX Sparks is a great machine for a research lab or a small team. With 748GB of memory, it's an extremely powerful machine. The footprint is not too big either and looks like a large desktop computer.",
+      "value": "The DGX Station is a great machine for a research lab or a small team. With 748 GB of memory, it's an extremely powerful machine. The footprint is not too big either, and it looks like a large desktop computer. Not quite big enough to host GLM 5.3 or DeepSeek V4.1 Flash in their native weights, it's still a very powerful machine.",
       "source": null,
-      "fetched": "2026-11-18",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-10"
     }
   },
   "references": []

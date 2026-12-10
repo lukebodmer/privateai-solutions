@@ -106,11 +106,11 @@
       "verified_at": "2026-09-07"
     },
     "my_take": {
-      "value": null,
+      "value": "GLM 5.3 Flash is an extremely capable model in a small 328 GB size. That makes it ideal for self hosting because the hardware requirements are less than similar models, without sacrificing performance. ",
       "source": null,
-      "fetched": null,
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     },
     "quantizations_unsloth": {
       "value": [
@@ -194,57 +194,57 @@
       "verified_at": "2026-09-08"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 27.7,
+      "value": 28,
       "source": "https://artificialanalysis.ai/models/glm-5-3-flash",
-      "fetched": "2026-11-26",
+      "fetched": "2026-12-02",
       "verified_by": "auto",
-      "verified_at": "2026-11-26",
-      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
+      "verified_at": "2026-12-02",
+      "snapshot_hash": "a32c4133ff12027a31b2762f13dce6387d6203f99cbbe7f3ca0d712d21b236c9",
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.12,
+      "value": 0.15,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "2be699d49a8c42d28c1d8e2e2faa6a8a18b1676a0e490cfd149fdffce88f42b1",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "e1a8fc0e048e901ca8be413a71a0f94fc51deea6aba8bc52f56a9a18546f0e4c",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 0.4,
+      "value": 0.5,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-02",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "2be699d49a8c42d28c1d8e2e2faa6a8a18b1676a0e490cfd149fdffce88f42b1",
+      "verified_at": "2026-12-02",
+      "snapshot_hash": "5fbbc59b4fcfe5adf9ffa694dfc2e7fac782e8f7878ebafca78f3396170eacb9",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.1863,
+      "value": 0.2375,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "2be699d49a8c42d28c1d8e2e2faa6a8a18b1676a0e490cfd149fdffce88f42b1",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "e1a8fc0e048e901ca8be413a71a0f94fc51deea6aba8bc52f56a9a18546f0e4c",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 58.48,
+      "value": 63,
       "source": "https://artificialanalysis.ai/models/glm-5-3-flash",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-05",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
+      "verified_at": "2026-12-05",
+      "snapshot_hash": "835076cb9f5f8ee550f706e3eaf6e988445be63ef2edb34dc37e3afc930d6f55",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 1.6,
+      "value": 1.74,
       "source": "https://artificialanalysis.ai/models/glm-5-3-flash",
-      "fetched": "2026-11-20",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "2ecc214d3233635f940fefac989ecb1d79a18282bd856fed364e12e1b19765e7",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "c371912f80dc04210c729aaa665a95042f49212358767381d176c37518fa8075",
       "snapshot_ext": "json"
     },
     "snapshot.huggingface_card": {
@@ -318,12 +318,12 @@
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 0.0471,
+      "value": 0.0495,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-11-24",
+      "fetched": "2026-12-07",
       "verified_by": "auto",
-      "verified_at": "2026-11-24",
-      "snapshot_hash": "0fd50ec2482269cdae018eedf91507b8896c4022bc357da44049961ead7831e8",
+      "verified_at": "2026-12-07",
+      "snapshot_hash": "6f7b9ec216ccece71d2feb1728dcb8273bfcbd923c396d99a64a4c37f8950570",
       "snapshot_ext": "json"
     },
     "providers": {
@@ -331,17 +331,9 @@
         {
           "provider": "Relace",
           "quantization": "fp4",
-          "input": 0.0356,
-          "output": 0.0815,
+          "input": 0.0399,
+          "output": 0.0784,
           "cached_input": 0.03,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Pareto Inference",
-          "quantization": "nvfp4",
-          "input": 0.0375,
-          "output": 0.125,
-          "cached_input": 0.0075,
           "context_length": 1048576
         },
         {
@@ -350,6 +342,14 @@
           "input": 0.042,
           "output": 0.184,
           "cached_input": 0.041,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Pareto Inference",
+          "quantization": "nvfp4",
+          "input": 0.045,
+          "output": 0.18,
+          "cached_input": 0.012,
           "context_length": 1048576
         },
         {
@@ -377,83 +377,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "Tenstorrent",
-          "quantization": "fp8",
-          "input": 0.075,
-          "output": 0.25,
-          "cached_input": 0.015,
-          "context_length": 262000
-        },
-        {
-          "provider": "OpenInference",
-          "quantization": "fp4",
-          "input": 0.04,
-          "output": 0.4,
-          "cached_input": 0.033,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Novita",
-          "quantization": "fp8",
-          "input": 0.084,
-          "output": 0.28,
-          "cached_input": 0.0168,
-          "context_length": 1048576
-        },
-        {
-          "provider": "StreamLake",
-          "quantization": "fp8",
-          "input": 0.0885,
-          "output": 0.295,
-          "cached_input": 0.0177,
-          "context_length": 1024000
-        },
-        {
-          "provider": "DeepInfra",
-          "quantization": "fp4",
-          "input": 0.09,
-          "output": 0.3,
-          "cached_input": 0.018,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Morph",
-          "quantization": "fp8",
-          "input": 0.111,
-          "output": 0.321,
-          "cached_input": 0.056,
-          "context_length": 1048576
-        },
-        {
           "provider": "Cohere",
           "quantization": "nvfp4",
           "input": 0.105,
           "output": 0.34,
           "cached_input": 0.02,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Reka",
-          "quantization": "unknown",
-          "input": 0.12,
-          "output": 0.3,
-          "cached_input": 0.03,
-          "context_length": 1048576
-        },
-        {
-          "provider": "InferenceNet",
-          "quantization": "fp4",
-          "input": 0.108,
-          "output": 0.35,
-          "cached_input": 0.035,
-          "context_length": 1048576
-        },
-        {
-          "provider": "InferenceNet",
-          "quantization": "fp4",
-          "input": 0.108,
-          "output": 0.35,
-          "cached_input": 0.035,
           "context_length": 1048576
         },
         {
@@ -469,7 +397,7 @@
           "quantization": "fp4",
           "input": 0.14,
           "output": 0.29,
-          "cached_input": 0.03,
+          "cached_input": 0.024,
           "context_length": 1048576
         },
         {
@@ -489,19 +417,19 @@
           "context_length": 1048576
         },
         {
+          "provider": "KT",
+          "quantization": "unknown",
+          "input": 0.12,
+          "output": 0.38,
+          "cached_input": 0.02,
+          "context_length": 1048576
+        },
+        {
           "provider": "Near AI",
           "quantization": "fp8",
           "input": 0.08,
           "output": 0.5,
           "cached_input": 0.012,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Inceptron",
-          "quantization": "fp8",
-          "input": 0.15,
-          "output": 0.3,
-          "cached_input": 0.03,
           "context_length": 1048576
         },
         {
@@ -521,6 +449,30 @@
           "context_length": 1048576
         },
         {
+          "provider": "InferenceNet",
+          "quantization": "fp4",
+          "input": 0.145,
+          "output": 0.35,
+          "cached_input": 0.029,
+          "context_length": 1048576
+        },
+        {
+          "provider": "InferenceNet",
+          "quantization": "fp4",
+          "input": 0.145,
+          "output": 0.35,
+          "cached_input": 0.029,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Particle AI",
+          "quantization": "nvfp4",
+          "input": 0.11,
+          "output": 0.6,
+          "cached_input": 0.02,
+          "context_length": 1048576
+        },
+        {
           "provider": "Baidu",
           "quantization": "fp8",
           "input": 0.15,
@@ -531,6 +483,14 @@
         {
           "provider": "BaseTen",
           "quantization": "fp8",
+          "input": 0.15,
+          "output": 0.5,
+          "cached_input": 0.03,
+          "context_length": 1048576
+        },
+        {
+          "provider": "DeepInfra",
+          "quantization": "fp4",
           "input": 0.15,
           "output": 0.5,
           "cached_input": 0.03,
@@ -553,16 +513,16 @@
           "context_length": 1048576
         },
         {
-          "provider": "KT",
-          "quantization": "unknown",
+          "provider": "Inceptron",
+          "quantization": "fp8",
           "input": 0.15,
           "output": 0.5,
-          "cached_input": 0.03,
+          "cached_input": 0.045,
           "context_length": 1048576
         },
         {
           "provider": "Mistral",
-          "quantization": "unknown",
+          "quantization": "fp8",
           "input": 0.15,
           "output": 0.5,
           "cached_input": 0.03,
@@ -575,6 +535,14 @@
           "output": 0.5,
           "cached_input": 0.03,
           "context_length": 1048576
+        },
+        {
+          "provider": "ModelRun",
+          "quantization": "fp4",
+          "input": 0.15,
+          "output": 0.5,
+          "cached_input": 0.03,
+          "context_length": 393216
         },
         {
           "provider": "Nebius",
@@ -617,14 +585,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "Particle AI",
-          "quantization": "nvfp4",
-          "input": 0.13,
-          "output": 0.65,
-          "cached_input": 0.04,
-          "context_length": 1048576
-        },
-        {
           "provider": "Sail Research",
           "quantization": "fp4",
           "input": 0.175,
@@ -663,13 +623,29 @@
           "output": 0.75,
           "cached_input": 0.045,
           "context_length": 1048576
+        },
+        {
+          "provider": "Reka",
+          "quantization": "unknown",
+          "input": 0.225,
+          "output": 0.75,
+          "cached_input": 0.045,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Particle AI",
+          "quantization": "nvfp4",
+          "input": 0.275,
+          "output": 0.9,
+          "cached_input": 0.055,
+          "context_length": 1048576
         }
       ],
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "2be699d49a8c42d28c1d8e2e2faa6a8a18b1676a0e490cfd149fdffce88f42b1",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "e1a8fc0e048e901ca8be413a71a0f94fc51deea6aba8bc52f56a9a18546f0e4c",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {

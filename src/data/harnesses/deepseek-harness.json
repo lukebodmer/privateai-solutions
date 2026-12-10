@@ -29,26 +29,26 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 95.2
+          "percent": 94.9
         },
         {
           "name": "Other",
-          "percent": 4.8
+          "percent": 5.1
         }
       ],
       "source": "https://github.com/deepseek-ai/deepseek-harness",
-      "fetched": "2026-11-23",
+      "fetched": "2026-11-29",
       "verified_by": "auto",
-      "verified_at": "2026-11-23",
-      "snapshot_hash": "8a09ff64f6e14b09b78d1a7047f464a301c18f42a3252f4906999692a3a4f8bb",
+      "verified_at": "2026-11-29",
+      "snapshot_hash": "0710db14306684cc874748757f9347a644c70e14d08805a6d2331ea6b64f6638",
       "snapshot_ext": "json"
     },
     "my_take": {
-      "value": "This is a solid harness From Deep Seek. It's tuned to be most useful with Deep Seek models, but it serves as a great source of information for Neuman as Deep Seek tends to innovate and share their progress.",
+      "value": "This is a solid harness from DeepSeek. It's tuned to be most useful with DeepSeek models, which means it serves as a great source of information for Neuman with regard to strategies for optimizing for specific model quirks.",
       "source": null,
-      "fetched": "2026-11-18",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-10"
     },
     "developer_company_slug": {
       "value": "deepseek",

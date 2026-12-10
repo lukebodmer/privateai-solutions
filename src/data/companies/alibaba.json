@@ -24,11 +24,11 @@
       "verified_at": "2026-09-06"
     },
     "my_take": {
-      "value": "Alibaba is a company out of China. Its market cap is about 250 billion, making it roughly the size of Toyota. A division of that company called Alibaba Cloud is responsible for making the Qwen models. The US government has accused Alibaba of distilling models proprietary models from the US to create this model. It's hard to have a problem with that when companies like Anthropic and OpenAI have stolen the corpus of all human produced text and video to train their models. \n\nAs far as the Qwen models, they are some of the best models you can run on limited hardware. For example, Qwen 3.8 27B takes up just 56 gigabytes of room in memory, making it a game changer for local LLM setups on a budget.",
+      "value": "Alibaba is a company out of China. Its market cap is about 250 billion, making it roughly the size of Toyota. A division of that company called Alibaba Cloud is responsible for making the Qwen models.\n\nThe Qwen models are some of the best models you can run on limited hardware. For example, Qwen 3.8 27B takes up just 56 gigabytes of room in memory, making it a game changer for local LLM setups on a budget.",
       "source": null,
-      "fetched": "2026-11-18",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-10"
     },
     "hq_city": {
       "value": "Hangzhou",

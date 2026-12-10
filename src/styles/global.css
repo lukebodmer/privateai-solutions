@@ -109,6 +109,10 @@
 .table-panel--even table {
   table-layout: fixed;
 }
+.table-panel--glow {
+  border-color: rgba(136, 192, 208, 0.35);
+  box-shadow: 0 0 30px rgba(136, 192, 208, 0.10);
+}
 .table-panel th,
 .table-panel td {
   @apply text-center;
@@ -238,6 +242,145 @@
 }
 .prose-blog .usage-note {
   @apply -mt-4 mb-8 text-sm text-nord-500;
+}
+
+/* One big number above the same segmented bar, for the per-person average. */
+.usage-big {
+  @apply mb-3 mt-1 text-center text-2xl font-semibold text-nord-100 tabular-nums;
+}
+.usage-big span {
+  @apply text-sm font-normal text-nord-500;
+}
+
+/* Shared data cards: the average team member and the per-task comparison. */
+.profile-card,
+.metric-card {
+  @apply my-8 rounded-xl border border-nord-800/80 bg-nord-900/40 px-5 py-5;
+}
+.profile-title,
+.metric-title {
+  @apply text-center text-sm font-semibold text-nord-100;
+}
+.profile-meta,
+.metric-meta {
+  @apply mt-1 text-center text-[11px] text-nord-500;
+}
+.profile-desc {
+  @apply mx-auto mt-2 max-w-lg text-center text-[11px] leading-relaxed text-nord-500;
+}
+
+/* Radio tabs: no script, keyboard-native, and the panels follow the checked
+   input with sibling selectors. */
+.period-switch {
+  @apply mt-4;
+}
+.period-switch > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.period-tabs {
+  @apply mx-auto flex w-fit gap-1 rounded-lg border border-nord-800 bg-nord-950/60 p-1;
+}
+.period-tabs label {
+  @apply cursor-pointer rounded-md px-3 py-1 text-[11px] font-medium text-nord-400 transition-colors;
+}
+.period-tabs label:hover {
+  @apply text-nord-200;
+}
+#team-period-day:checked ~ .period-tabs label[for="team-period-day"],
+#team-period-month:checked ~ .period-tabs label[for="team-period-month"],
+#team-period-year:checked ~ .period-tabs label[for="team-period-year"] {
+  background: #383f4c;
+  color: #eceff4;
+}
+#team-period-day:focus-visible ~ .period-tabs label[for="team-period-day"],
+#team-period-month:focus-visible ~ .period-tabs label[for="team-period-month"],
+#team-period-year:focus-visible ~ .period-tabs label[for="team-period-year"] {
+  outline: 2px solid #88c0d0;
+  outline-offset: 2px;
+}
+.period-panel {
+  display: none;
+}
+#team-period-day:checked ~ .period-panels .period-panel--day,
+#team-period-month:checked ~ .period-panels .period-panel--month,
+#team-period-year:checked ~ .period-panels .period-panel--year {
+  display: block;
+}
+
+.profile-total {
+  @apply mb-1 mt-5 text-center text-3xl font-semibold text-nord-50 tabular-nums;
+}
+.profile-total span {
+  @apply text-sm font-normal text-nord-500;
+}
+.profile-stats {
+  @apply mt-4 grid grid-cols-2 gap-3 border-t border-nord-800/60 pt-4 sm:grid-cols-4;
+}
+.profile-stats div {
+  @apply text-center;
+}
+.profile-stats dt {
+  @apply text-[10px] uppercase tracking-wider text-nord-500;
+}
+.profile-stats dd {
+  @apply mt-0.5 text-sm font-semibold text-nord-200 tabular-nums;
+}
+.profile-foot {
+  @apply mt-4 border-t border-nord-800/60 pt-3 text-center text-[11px] leading-relaxed text-nord-500;
+}
+
+.metric-rows {
+  @apply mt-4 border-t border-nord-800/60;
+}
+.metric-row {
+  @apply py-3;
+}
+.metric-row + .metric-row {
+  border-top: 1px solid rgba(56, 63, 76, 0.6);
+}
+.metric-row-head {
+  @apply flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1;
+}
+.metric-total {
+  @apply text-sm font-semibold text-nord-200 tabular-nums;
+}
+.metric-mult {
+  @apply ml-1 text-[11px] font-normal text-nord-500;
+}
+.metric-breakdown {
+  @apply mt-1 text-[11px] leading-relaxed text-nord-500 tabular-nums;
+}
+
+/* A boxed aside for background explanation, so it reads as optional context
+   rather than as part of the main argument. */
+.explainer {
+  @apply my-8 rounded-xl border border-dashed px-5 py-4;
+  background: rgba(163, 190, 140, 0.08);
+  border-color: rgba(163, 190, 140, 0.35);
+}
+.explainer-title {
+  @apply mb-3 text-[11px] font-semibold uppercase tracking-[0.18em];
+  color: #a3be8c;
+}
+.prose-blog .explainer-title {
+  color: #a3be8c;
+}
+.explainer p {
+  @apply text-sm text-nord-300;
+}
+.explainer .task-card {
+  @apply my-3;
+}
+.explainer.explainer--blue {
+  background: rgba(136, 192, 208, 0.08);
+  border-color: rgba(136, 192, 208, 0.35);
+}
+.explainer.explainer--blue .explainer-title {
+  color: #88c0d0;
 }
 
 /* Per-task token profile: one bar per model, segmented by token category and

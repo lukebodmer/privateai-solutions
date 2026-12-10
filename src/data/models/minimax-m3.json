@@ -393,55 +393,55 @@
     "pricing.input_per_m_usd": {
       "value": 0.29,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
       "value": 1.15,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
       "value": 0.505,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 101.35,
+      "value": 122,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-07",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
+      "verified_at": "2026-12-07",
+      "snapshot_hash": "db4f86cb64bb8fad1a18023ed7c287c20065c6b8628405cec660e1928eb87090",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 1.7,
+      "value": 1.36,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "c371912f80dc04210c729aaa665a95042f49212358767381d176c37518fa8075",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
       "value": 0.058,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -497,20 +497,20 @@
           "context_length": 524288
         },
         {
+          "provider": "Minimax",
+          "quantization": "unknown",
+          "input": 0.3,
+          "output": 1.2,
+          "cached_input": 0.06,
+          "context_length": 524288
+        },
+        {
           "provider": "Parasail",
           "quantization": "fp8",
           "input": 0.3,
           "output": 1.2,
           "cached_input": 0.06,
           "context_length": 1048576
-        },
-        {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "input": 0.3,
-          "output": 1.2,
-          "cached_input": 0.06,
-          "context_length": 524288
         },
         {
           "provider": "Parasail",
@@ -522,10 +522,10 @@
         }
       ],
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "81fabf4fe030535a5540ed0efcbd6f30f4cb5c1957bab78305395c5f6a0c8faa",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
       "snapshot_ext": "json"
     },
     "architecture.experts": {

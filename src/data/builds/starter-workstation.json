@@ -100,11 +100,11 @@
       "verified_at": "2026-11-19"
     },
     "my_take": {
-      "value": null,
+      "value": "A desktop setup with a 5090 GPU (or 4090, or 3090) is a great way to get started hosting local models. At this level, you can already run a quantized version of Qwen 3.8 27B and solve real problems (see [Solving a Research Problem with a Local LLM on a 3090 GPU](/blog/solving-a-research-problem-with-a-local-llm)). If you size the power supply correctly, you could get another two 5090s in a machine like the one shown above, bringing your total GPU memory to 96 GB.",
       "source": null,
-      "fetched": "2026-11-19",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     },
     "measured.max_concurrency": {
       "value": null,

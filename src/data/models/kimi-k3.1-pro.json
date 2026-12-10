@@ -156,30 +156,30 @@
       "quote": "Kimi K3.1 Pro (Max)"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 46.6,
+      "value": 47,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "fetched": "2026-11-26",
+      "fetched": "2026-12-02",
       "verified_by": "auto",
-      "verified_at": "2026-11-26",
-      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
+      "verified_at": "2026-12-02",
+      "snapshot_hash": "a32c4133ff12027a31b2762f13dce6387d6203f99cbbe7f3ca0d712d21b236c9",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 32.92,
+      "value": 33,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "fetched": "2026-11-24",
+      "fetched": "2026-12-07",
       "verified_by": "auto",
-      "verified_at": "2026-11-24",
-      "snapshot_hash": "937f916f3d5ec1392a598060d13affb660d634cf8b4c5d840120566b9aa25c87",
+      "verified_at": "2026-12-07",
+      "snapshot_hash": "db4f86cb64bb8fad1a18023ed7c287c20065c6b8628405cec660e1928eb87090",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 2.89,
+      "value": 2.71,
       "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "544a094e0b28a05864fc3bd82a004447fe9925ab5d36688154b7cd0e3435176d",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "c371912f80dc04210c729aaa665a95042f49212358767381d176c37518fa8075",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_coding": {
@@ -260,38 +260,38 @@
       "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 2.2808,
+      "value": 2.2148,
       "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-05",
       "verified_by": "auto",
-      "verified_at": "2026-11-15",
-      "snapshot_hash": "6f98b7b2c495691edb64d6bf03c0d74b92caaf6a3ac4eec5d1059431040fd37d",
+      "verified_at": "2026-12-05",
+      "snapshot_hash": "030b3d47473a4b696d0a99a6d5a2039ef4467e0cea279dda3a0c68bcc4b53e6f",
       "snapshot_ext": "json"
     },
     "providers": {
       "value": [
         {
+          "provider": "Wafer",
+          "quantization": "mxfp4",
+          "input": 0.253,
+          "output": 8.1,
+          "cached_input": 0.18,
+          "context_length": 770000
+        },
+        {
           "provider": "Relace",
           "quantization": "fp4",
           "input": 0.2403,
-          "output": 8.4023,
+          "output": 8.1523,
           "cached_input": 0.2,
           "context_length": 1048576
         },
         {
-          "provider": "Wafer",
+          "provider": "Nex AGI",
           "quantization": "mxfp4",
-          "input": 0.253,
-          "output": 8.8,
-          "cached_input": 0.18,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Decart",
-          "quantization": "mxfp4",
-          "input": 1.24,
-          "output": 6.2,
-          "cached_input": 0.124,
+          "input": 1.4,
+          "output": 7,
+          "cached_input": 0.14,
           "context_length": 1048576
         },
         {
@@ -313,17 +313,25 @@
         {
           "provider": "Sail Research",
           "quantization": "fp4",
-          "input": 1.0425,
+          "input": 1.2,
           "output": 9.35,
-          "cached_input": 0.187,
+          "cached_input": 0.1,
           "context_length": 1048576
         },
         {
           "provider": "Sail Research",
           "quantization": "fp4",
-          "input": 1.4025,
+          "input": 1.2,
           "output": 9.35,
-          "cached_input": 0.187,
+          "cached_input": 0.1,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Doubleword",
+          "quantization": "mxfp4",
+          "input": 1.8,
+          "output": 9,
+          "cached_input": 0.2,
           "context_length": 1048576
         },
         {
@@ -331,7 +339,7 @@
           "quantization": "mxfp4",
           "input": 1.8,
           "output": 9,
-          "cached_input": 0.217,
+          "cached_input": 0.198,
           "context_length": 1048576
         },
         {
@@ -339,7 +347,7 @@
           "quantization": "mxfp4",
           "input": 1.8,
           "output": 9,
-          "cached_input": 0.217,
+          "cached_input": 0.198,
           "context_length": 1048576
         },
         {
@@ -348,7 +356,7 @@
           "input": 1.8,
           "output": 9,
           "cached_input": 0.18,
-          "context_length": 1048576
+          "context_length": 770000
         },
         {
           "provider": "DeepInfra",
@@ -383,8 +391,8 @@
           "context_length": 1048576
         },
         {
-          "provider": "Doubleword",
-          "quantization": "mxfp4",
+          "provider": "BaseTen",
+          "quantization": "fp8",
           "input": 2,
           "output": 10,
           "cached_input": 0.2,
@@ -463,20 +471,20 @@
           "context_length": 1048576
         },
         {
+          "provider": "Particle AI",
+          "quantization": "mxfp4",
+          "input": 2.28,
+          "output": 11.39,
+          "cached_input": 0.23,
+          "context_length": 1048576
+        },
+        {
           "provider": "Alibaba",
           "quantization": "unknown",
           "input": 2.3,
           "output": 11.5,
           "cached_input": 0.23,
           "context_length": 1048576
-        },
-        {
-          "provider": "Io Net",
-          "quantization": "fp4",
-          "input": 2.2,
-          "output": 12,
-          "cached_input": 0.28,
-          "context_length": 1048320
         },
         {
           "provider": "Fireworks",
@@ -500,6 +508,14 @@
           "input": 2.7,
           "output": 13.5,
           "cached_input": 0.27,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Particle AI",
+          "quantization": "mxfp4",
+          "input": 3.24,
+          "output": 16.2,
+          "cached_input": 0.32,
           "context_length": 1048576
         },
         {
@@ -536,10 +552,10 @@
         }
       ],
       "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "fetched": "2026-11-27",
+      "fetched": "2026-12-09",
       "verified_by": "auto",
-      "verified_at": "2026-11-27",
-      "snapshot_hash": "4e8355b40e4c8da5b9254c8c6528a5f5173a5d8a7ffdb974475acc6f914b6d80",
+      "verified_at": "2026-12-09",
+      "snapshot_hash": "3d4da15b48c7e0cb16620e425aca71a159e9cd946661b971abb2636306d39ae0",
       "snapshot_ext": "json"
     },
     "architecture.experts": {
@@ -613,11 +629,11 @@
       "na": true
     },
     "my_take": {
-      "value": null,
+      "value": "This massive 1.56 TB model is largely considered the strongest open weight model. It's huge footprint means high hardware costs to host it. However, its breadth and depth of knowledge is astounding. ",
       "source": null,
-      "fetched": "2026-11-19",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     }
   },
   "references": []

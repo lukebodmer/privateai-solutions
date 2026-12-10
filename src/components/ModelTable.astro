@@ -47,6 +47,7 @@ function fmtDate(d: string | null): string {
       <tr class="border-b border-nord-700 bg-nord-900">
         <th class="px-4 py-3 text-left font-medium text-nord-300 whitespace-nowrap">Model</th>
         <th class="px-3 py-3 text-right font-medium text-nord-300 whitespace-nowrap">Params</th>
+        <th class="px-3 py-3 text-right font-medium text-nord-300 whitespace-nowrap" title="Native-precision weights, not quantized: the memory floor before any KV cache">Size</th>
         <th class="px-3 py-3 text-center font-medium text-nord-300 whitespace-nowrap">Type</th>
         <th class="px-3 py-3 text-right font-medium text-nord-300 whitespace-nowrap">Context</th>
         <th class="px-3 py-3 text-center font-medium text-nord-300 whitespace-nowrap">License</th>
@@ -58,6 +59,7 @@ function fmtDate(d: string | null): string {
         const rowBg = i % 2 === 0 ? 'bg-nord-950' : 'bg-nord-900/50';
         const params = factNum(model, 'parameters_b');
         const paramsActive = factNum(model, 'parameters_active_b');
+        const nativeSizeGb = factNum(model, 'native_size_gb');
         const archType = factStr(model, 'architecture.type');
         const ctx = factNum(model, 'context_length');
         const license = factStr(model, 'license');
@@ -86,6 +88,9 @@ function fmtDate(d: string | null): string {
             </td>
             <td class="px-3 py-3 text-right font-mono tabular-nums text-nord-300 whitespace-nowrap">
               {fmtParam(params)}
+            </td>
+            <td class="px-3 py-3 text-right font-mono tabular-nums text-nord-300 whitespace-nowrap">
+              {nativeSizeGb !== null ? `${Math.round(nativeSizeGb)} GB` : '—'}
             </td>
             <td class="px-3 py-3 text-center whitespace-nowrap">
               <span class="text-xs px-1.5 py-0.5 rounded bg-nord-800 text-nord-400 border border-nord-700">

@@ -1,0 +1,19 @@
+---
+/**
+ * The `my_take` block: Luke's prose as written, at the top of an entity page.
+ * `[label](/path)` in the value renders as a link (see src/lib/text.ts);
+ * everything else stays plain text, with line breaks preserved.
+ */
+import { linkify } from '../lib/text';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div
+  class="p-4 bg-nord-900 border border-nord-800 rounded-lg text-sm text-nord-300 leading-relaxed border-l-2 border-l-frost-700 whitespace-pre-wrap"
+  set:html={linkify(text)}
+/>

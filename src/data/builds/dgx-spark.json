@@ -96,11 +96,11 @@
       "verified_at": "2026-11-18"
     },
     "my_take": {
-      "value": "The DGX Spark is an interesting machine from Nvidia. It reminds me of the Mac Studio in its footprint and its power. You can also combine up to eight of these to run massive models with a whopping 1024GB of memory.",
+      "value": "The DGX Spark is an interesting machine from NVIDIA. It reminds me of the Mac Studio in its footprint and its power. You can also combine up to eight of these to run massive models with a whopping 1,024 GB of memory.",
       "source": null,
-      "fetched": "2026-11-18",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-18"
+      "verified_at": "2026-12-10"
     }
   },
   "references": []

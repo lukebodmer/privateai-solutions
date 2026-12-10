@@ -99,11 +99,11 @@
       "verified_at": "2026-11-19"
     },
     "my_take": {
-      "value": null,
+      "value": "I first came across a machine like this in a cancer research lab. The team was hosting models to help them run studies on their massive datasets. Good enough to run a quantized version of GLM 5.3 Flash, this can be a very powerful setup for a small team.",
       "source": null,
-      "fetched": "2026-11-19",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     },
     "measured.output_tokens_per_second": {
       "value": null,

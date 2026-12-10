@@ -105,11 +105,11 @@
       "snapshot_ext": "html"
     },
     "my_take": {
-      "value": null,
+      "value": "We haven't included any MiniMax models in Neuman's catalog yet (although they can always be added as a custom model). However, they are interesting to watch because their models are getting better rapidly. I expect them to join the ranks of DeepSeek or Z.ai if they keep this up.",
       "source": null,
-      "fetched": "2026-11-19",
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     }
   },
   "references": []

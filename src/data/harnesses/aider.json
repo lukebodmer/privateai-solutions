@@ -68,11 +68,11 @@
       "snapshot_ext": "json"
     },
     "my_take": {
-      "value": null,
+      "value": "A really nice UI for a terminal-based application.",
       "source": null,
-      "fetched": null,
+      "fetched": "2026-12-10",
       "verified_by": "luke",
-      "verified_at": "2026-11-19"
+      "verified_at": "2026-12-10"
     },
     "developer_company_slug": {
       "value": null,

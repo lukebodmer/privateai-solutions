@@ -2,8 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Provenance from '../../components/Provenance.astro';
 import FactLedger from '../../components/FactLedger.astro';
+import MyTake from '../../components/MyTake.astro';
+import ServerScaleViewer from '../../components/ServerScaleViewer.astro';
 import { loadEntities, loadEntity, fact, factStr, factNum, factValue } from '../../lib/facts';
-import { fitBuild, sourcesFor, SIZING } from '../../lib/sizing';
+import { fitBuild } from '../../lib/sizing';
 import { buildImage, buildPrice, fmtGb, fmtUsd, partImage, teamLabel } from '../../lib/builds';
 
 export async function getStaticPaths() {
@@ -39,10 +41,7 @@ const credit = fact(build, 'photo_credit');
 const totalPower = parts.every(p => p.power !== null) ? parts.reduce((a, p) => a + p.quantity * p.power!, 0) : null;
 const placement = parts.map(p => p.placement).find(Boolean) ?? null;
 
-const runtimeRule = fit.runtime ? (SIZING.runtimes as Record<string, { sources: string[] }>)[fit.runtime] : null;
-const ruleSources = sourcesFor([...(SIZING.kv_cache.sources), ...(runtimeRule?.sources ?? []), ...SIZING.measured.sources]);
 const fmtCtx = (n: number | null) => n === null ? '—' : n >= 1024 ? `${Math.round(n / 1024)}K tokens` : `${n} tokens`;
-const fmtDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : null;
 ---
 
 <Base
@@ -79,7 +78,7 @@ const fmtDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-US'
 
     {build.my_take && (
       <section class="mb-8">
-        <div class="p-4 bg-nord-900 border border-nord-800 rounded-lg text-sm text-nord-300 leading-relaxed border-l-2 border-l-frost-700 whitespace-pre-wrap">{build.my_take}</div>
+        <MyTake text={build.my_take} />
       </section>
     )}
 
@@ -106,6 +105,13 @@ const fmtDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-US'
       {placement && <p class="text-xs text-nord-500 mt-2">{PLACEMENT[placement] ?? placement}.</p>}
     </section>
 
+    {build.slug === 'deepseek-server-8x-h200' && (
+      <section class="mb-8">
+        <h2 class="text-lg font-semibold text-nord-100 mb-3">3D model</h2>
+        <ServerScaleViewer caption="A scale model of the DeepSeek server, 17.2 in wide, 14 in tall and 33.2 in deep, with a banana for scale. Drag to orbit; scroll or pinch to zoom." />
+      </section>
+    )}
+
     <!-- What it runs -->
     <section class="mb-8">
       <h2 class="text-lg font-semibold text-nord-100 mb-1">What it runs</h2>
@@ -115,19 +121,11 @@ const fmtDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-US'
       <div class="space-y-3">
         {fit.models.map(m => (
           <div class="p-4 rounded-lg bg-nord-900 border border-nord-800">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                {m.model
-                  ? <a href={`/models/${m.slug}`} class="font-medium text-nord-100 hover:text-frost-300">{m.model.name}</a>
-                  : <span class="font-medium text-nord-100">{m.slug}</span>}
-                <span class="block text-xs text-nord-500 font-mono mt-0.5">{m.weights === 'native' ? 'native weights' : m.weights} · {fmtGb(m.weightsGb)}</span>
-              </div>
-              <span class={`text-xs px-2 py-0.5 rounded border whitespace-nowrap ${
-                m.status === 'fits' ? 'bg-frost-400/10 text-frost-300 border-frost-700'
-                : m.status === 'short' ? 'bg-red-400/10 text-red-300 border-red-800'
-                : 'bg-nord-800 text-nord-400 border-nord-700'}`}>
-                {m.status === 'fits' ? 'Fits' : m.status === 'short' ? 'Does not fit' : 'Not yet sized'}
-              </span>
+            <div class="min-w-0">
+              {m.model
+                ? <a href={`/models/${m.slug}`} class="font-medium text-nord-100 hover:text-frost-300">{m.model.name}</a>
+                : <span class="font-medium text-nord-100">{m.slug}</span>}
+              <span class="block text-xs text-nord-500 font-mono mt-0.5">{m.weights === 'native' ? 'native weights' : m.weights} · {fmtGb(m.weightsGb)}</span>
             </div>
             <dl class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 mt-3 text-xs">
               <div><dt class="text-nord-500">Per session</dt><dd class="font-mono text-nord-300">{fmtGb(m.sessionGb)}</dd></div>
@@ -207,32 +205,6 @@ const fmtDate = (d: string | null) => d ? new Date(d).toLocaleDateString('en-US'
           A custom build's price depends on the parts market and the setup it needs, so we quote it per customer{price.label ? `. Today that is ${price.label}, before assembly and setup` : ''}.
         </p>
       )}
-    </section>
-
-    <!-- How it is sized -->
-    <section class="mb-8">
-      <h2 class="text-lg font-semibold text-nord-100 mb-1">How it is sized</h2>
-      <ul class="text-sm text-nord-400 leading-relaxed list-disc pl-5 space-y-1.5 mb-4">
-        <li>{SIZING.kv_cache.rule}</li>
-        {fit.usableRule && <li>{fit.usableRule}</li>}
-        <li>{SIZING.measured.rule}</li>
-      </ul>
-      <details class="rounded-lg border border-nord-800 bg-nord-900/50">
-        <summary class="cursor-pointer px-4 py-2.5 text-xs text-nord-400 hover:text-nord-200">The {ruleSources.length} documents these rules come from</summary>
-        <ul class="px-4 pb-3 space-y-3">
-          {ruleSources.map(s => (
-            <li class="text-xs leading-relaxed">
-              <a href={s.url} target="_blank" rel="noopener noreferrer" class="text-frost-400 hover:text-frost-300 hover:underline">{s.title}</a>
-              <span class="text-nord-500"> — {s.publisher}</span>
-              <span class="block text-nord-400 mt-0.5">{s.used_for}</span>
-              {s.quotes.map(q => <span class="block font-mono text-nord-500 mt-0.5">“{q}”</span>)}
-              <span class="block text-nord-600 mt-0.5">
-                {s.snapshot_hash ? `Archived ${fmtDate(s.fetched)}` : 'Not yet archived'}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </details>
     </section>
 
     <FactLedger entity={build} />
