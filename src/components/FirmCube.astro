@@ -1,0 +1,574 @@
+---
+// Four faces of the hero cube: one example per kind of work. The cube turns
+// itself; the dots let a reader stop it on the one they care about.
+const review = [
+  { time: '09:41', action: 'read', detail: 'share/contracts/msa-vendor.docx', note: 'as the associate' },
+  { time: '09:43', action: 'draft', detail: '3 proposed changes', note: 'preview shown' },
+  { time: '09:44', action: 'approval', detail: 'associate', note: '2 accepted, 1 rejected' },
+  { time: '09:44', action: 'write', detail: 'share/contracts/msa-vendor.redline.docx', note: 'hash 9f3c…a1' },
+];
+---
+
+<div
+  class="firm-cube"
+  data-firm-cube
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Examples of what Neuman does"
+>
+  <div class="firm-cube__stage" data-firm-cube-stage>
+    <div class="firm-cube__box" data-firm-cube-box>
+      <!-- 1. Document review -->
+      <article
+        class="firm-cube__face border border-nord-800 bg-nord-900 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.85)]"
+        data-firm-cube-face
+        aria-roledescription="slide"
+        aria-label="1 of 4: document review"
+      >
+        <div class="flex items-center gap-2.5 border-b border-nord-800 px-4 py-3 text-[11px] uppercase tracking-wider text-nord-500">
+          <span class="h-1.5 w-1.5 rounded-full bg-frost-400 shadow-[0_0_8px_rgba(136,192,208,0.8)]"></span>
+          <span>Neuman &middot; document review</span>
+          <span class="ml-auto text-nord-600">example</span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <p class="text-sm font-medium text-nord-100">A contract review, on the record.</p>
+          <p class="mt-1 text-xs leading-relaxed text-nord-500">
+            Neuman read the vendor agreement and proposed three changes. Nothing was written
+            until the associate approved.
+          </p>
+
+          <div class="mt-4 overflow-hidden rounded-lg border border-nord-800 bg-nord-950/50">
+            <div class="border-b border-nord-800/70 px-3 py-2 font-mono text-[10px] text-nord-600">
+              <div class="flex items-center justify-between gap-3">
+                <span class="truncate text-nord-400">share/contracts/msa-vendor.docx</span>
+                <span class="shrink-0">14 pages</span>
+              </div>
+              <div class="mt-0.5">matter 4821 &middot; the associate's permissions</div>
+            </div>
+            <div class="px-3 py-3 font-mono text-[11px]">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-[10px] uppercase tracking-wider text-nord-500">&sect; 8.2 &middot; limitation of liability</p>
+                <span class="shrink-0 text-[9px] uppercase tracking-wider text-teal-400">accepted</span>
+              </div>
+              <p class="mt-2 flex gap-2 text-red-400">
+                <span class="select-none">&minus;</span>
+                <span>Vendor liability is unlimited.</span>
+              </p>
+              <p class="mt-1 flex gap-2 text-teal-400">
+                <span class="select-none">+</span>
+                <span>Capped at the fees paid in the prior 12 months.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 border-t border-nord-800/60 pt-3">
+            <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-nord-500">
+              <span>record</span>
+              <span class="normal-case tracking-normal text-teal-400">&#10003; chain verified</span>
+            </div>
+            <div class="mt-2 divide-y divide-nord-800/50 font-mono text-[10px]">
+              {review.map(entry => (
+                <div class="grid grid-cols-[32px_50px_1fr] gap-2 py-1.5">
+                  <span class="text-nord-600">{entry.time}</span>
+                  <span class="text-frost-500">{entry.action}</span>
+                  <span class="min-w-0">
+                    <span class="block break-words text-nord-300">{entry.detail}</span>
+                    <span class="mt-0.5 block text-[9.5px] text-nord-600">{entry.note}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-nord-800 bg-nord-950/40 px-4 py-3 font-mono text-[10px] text-nord-600">
+          <span>entry 12,481 &middot; chained from 12,480</span>
+          <span>held by your firm</span>
+        </div>
+      </article>
+
+      <!-- 2. Scheduled task -->
+      <article
+        class="firm-cube__face border border-nord-800 bg-nord-900 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.85)]"
+        data-firm-cube-face
+        aria-roledescription="slide"
+        aria-label="2 of 4: scheduled task"
+        aria-hidden="true"
+      >
+        <div class="flex items-center gap-2.5 border-b border-nord-800 px-4 py-3 text-[11px] uppercase tracking-wider text-nord-500">
+          <span class="h-1.5 w-1.5 rounded-full bg-frost-400 shadow-[0_0_8px_rgba(136,192,208,0.8)]"></span>
+          <span>Neuman &middot; scheduled task</span>
+          <span class="ml-auto text-nord-600">example</span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <p class="text-sm font-medium text-nord-100">The 6 a.m. docket review.</p>
+          <p class="mt-1 text-xs leading-relaxed text-nord-500">
+            A task runs before the office opens: read the court list, summarize new filings, post
+            to the matter channel.
+          </p>
+
+          <div class="mt-4 rounded-lg border border-nord-800 bg-nord-950/50 px-3 py-2 font-mono text-[10px]">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-nord-400">docket-review</span>
+              <span class="inline-flex items-center gap-1.5 text-teal-400">
+                <span class="h-1 w-1 rounded-full bg-teal-400"></span>
+                enabled
+              </span>
+            </div>
+            <div class="mt-1 text-nord-600">every weekday &middot; 06:00 &middot; as the litigation group</div>
+          </div>
+
+          <div class="mt-3 divide-y divide-nord-800/50 font-mono text-[10px]">
+            <div class="grid grid-cols-[38px_1fr] gap-2 py-2">
+              <span class="text-nord-600">06:00</span>
+              <span class="text-nord-300">read <span class="text-nord-500">courtlist &middot; 3 new filings</span></span>
+            </div>
+            <div class="grid grid-cols-[38px_1fr] gap-2 py-2">
+              <span class="text-nord-600">06:01</span>
+              <span class="text-nord-300">draft <span class="text-nord-500">3 summaries &middot; 1 response</span></span>
+            </div>
+            <div class="grid grid-cols-[38px_1fr] gap-2 py-2">
+              <span class="text-nord-600">06:03</span>
+              <span class="text-nord-300">post <span class="text-nord-500">#litigation &middot; summary</span></span>
+            </div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 gap-2 font-mono text-[9.5px]">
+            <div class="rounded-md border border-nord-800/60 px-2 py-1.5">
+              <span class="text-nord-600">reads</span>
+              <span class="ml-1 text-nord-400">courtlist &middot; DMS</span>
+            </div>
+            <div class="rounded-md border border-nord-800/60 px-2 py-1.5">
+              <span class="text-nord-600">posts</span>
+              <span class="ml-1 text-nord-400">#litigation</span>
+            </div>
+          </div>
+
+          <div class="mt-3 rounded-md border border-nord-800/60 px-2.5 py-1.5 font-mono text-[9.5px]">
+            <span class="text-nord-600">does not</span>
+            <span class="ml-1 text-nord-400">file, serve or email without a person's yes.</span>
+          </div>
+
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-nord-800/60 px-2.5 py-2 font-mono text-[9px]">
+            <div><span class="block text-nord-600">runs</span><span class="text-nord-300">21</span></div>
+            <div><span class="block text-nord-600">filings</span><span class="text-nord-300">47</span></div>
+            <div><span class="block text-nord-600">hours saved</span><span class="text-nord-300">6.5</span></div>
+          </div>
+
+          <div class="mt-4">
+            <div class="flex items-center justify-between gap-3 rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-2 font-mono text-[10px]">
+              <span class="text-amber-300">1 response drafted</span>
+              <span class="text-nord-500">waiting for approval</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-nord-800 bg-nord-950/40 px-4 py-3 font-mono text-[10px] text-nord-600">
+          <span>next run &middot; tomorrow 06:00</span>
+          <span>chain verified</span>
+        </div>
+      </article>
+
+      <!-- 3. Clinical chart -->
+      <article
+        class="firm-cube__face border border-nord-800 bg-nord-900 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.85)]"
+        data-firm-cube-face
+        aria-roledescription="slide"
+        aria-label="3 of 4: clinical chart"
+        aria-hidden="true"
+      >
+        <div class="flex items-center gap-2.5 border-b border-nord-800 px-4 py-3 text-[11px] uppercase tracking-wider text-nord-500">
+          <span class="h-1.5 w-1.5 rounded-full bg-frost-400 shadow-[0_0_8px_rgba(136,192,208,0.8)]"></span>
+          <span>Neuman &middot; clinical chart</span>
+          <span class="ml-auto text-nord-600">example</span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <p class="text-sm font-medium text-nord-100">Ask the chart.</p>
+          <p class="mt-1 text-xs leading-relaxed text-nord-500">
+            Neuman reads the notes and encounters on the machine. Answers cite the visit they came
+            from.
+          </p>
+
+          <div class="mt-4 flex items-start gap-2 rounded-lg border border-nord-800 bg-nord-950/60 px-3 py-2 font-mono text-[10px]">
+            <span class="text-frost-500" aria-hidden="true">&gt;</span>
+            <span class="text-nord-300">What ICD-10 code did we use last visit, and why did it change?</span>
+          </div>
+
+          <div class="mt-3 rounded-lg border border-nord-800 bg-nord-950/40 p-3">
+            <p class="text-[11px] leading-relaxed text-nord-300">
+              E11.9 — type 2 diabetes without complications. It changed from E11.65 at the prior
+              visit because glucose normalized.
+            </p>
+          </div>
+
+          <div class="mt-3">
+            <p class="text-[9px] uppercase tracking-wider text-nord-600">Sources</p>
+            <div class="mt-1 divide-y divide-nord-800/50 font-mono text-[9.5px]">
+              <div class="flex items-center justify-between gap-2 py-1.5">
+                <span class="truncate text-nord-400">progress_note_14mar.pdf</span>
+                <span class="text-nord-600">0.93</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-1.5">
+                <span class="truncate text-nord-400">encounter_summary_02feb.pdf</span>
+                <span class="text-nord-600">0.88</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-nord-800/60 px-2.5 py-2 font-mono text-[9px]">
+            <div><span class="block text-nord-600">chart</span><span class="text-nord-300">4821</span></div>
+            <div><span class="block text-nord-600">notes</span><span class="text-nord-300">38</span></div>
+            <div><span class="block text-nord-600">retrieval</span><span class="text-nord-300">14 ms</span></div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-2 rounded-md border border-nord-800/60 px-2.5 py-1.5 font-mono text-[9px]">
+            <span class="text-nord-600">scope</span>
+            <span class="text-nord-400">chart 4821 &middot; Dr. Chen</span>
+          </div>
+          <p class="mt-2 font-mono text-[9px] text-nord-600">
+            1 behavioral-health note outside your role was not opened.
+          </p>
+
+          <div class="mt-3 flex items-start gap-2 rounded-lg border border-dashed border-nord-800/70 px-3 py-2 font-mono text-[9.5px] text-nord-500">
+            <span class="text-frost-500" aria-hidden="true">&gt;</span>
+            <span>Show me the note that changed the code.</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-nord-800 bg-nord-950/40 px-4 py-3 font-mono text-[10px] text-nord-600">
+          <span>chart indexed locally</span>
+          <span>PHI never left the practice</span>
+        </div>
+      </article>
+
+      <!-- 4. Research data -->
+      <article
+        class="firm-cube__face border border-nord-800 bg-nord-900 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.85)]"
+        data-firm-cube-face
+        aria-roledescription="slide"
+        aria-label="4 of 4: research data"
+        aria-hidden="true"
+      >
+        <div class="flex items-center gap-2.5 border-b border-nord-800 px-4 py-3 text-[11px] uppercase tracking-wider text-nord-500">
+          <span class="h-1.5 w-1.5 rounded-full bg-frost-400 shadow-[0_0_8px_rgba(136,192,208,0.8)]"></span>
+          <span>Neuman &middot; research data</span>
+          <span class="ml-auto text-nord-600">example</span>
+        </div>
+        <div class="flex flex-1 flex-col p-5">
+          <p class="text-sm font-medium text-nord-100">Find the cohort.</p>
+          <p class="mt-1 text-xs leading-relaxed text-nord-500">
+            Neuman writes the query, runs it with the reader's role, and shows the rows it used.
+          </p>
+
+          <div class="mt-4 flex items-start gap-2 rounded-lg border border-nord-800 bg-nord-950/60 px-3 py-2 font-mono text-[10px]">
+            <span class="text-frost-500" aria-hidden="true">&gt;</span>
+            <span class="text-nord-300">Find every participant whose 24-month score dropped more than 10% and who carries APOE &epsilon;4.</span>
+          </div>
+
+          <div class="mt-3 rounded-lg border border-nord-800 bg-nord-950/40 px-2.5 py-2 font-mono text-[8.5px] leading-relaxed text-nord-500">
+            SELECT participant, baseline, month_24 FROM visits WHERE month_24 &lt; baseline * 0.9 AND apoe = 'e4';
+          </div>
+
+          <div class="mt-3 overflow-hidden rounded-lg border border-nord-800 font-mono text-[10px]">
+            <div class="grid grid-cols-[1fr_70px_44px] gap-2 border-b border-nord-800 bg-nord-950/60 px-2.5 py-1.5 text-nord-600">
+              <span>participant</span>
+              <span>score</span>
+              <span class="text-right">APOE</span>
+            </div>
+            <div class="grid grid-cols-[1fr_70px_44px] gap-2 border-b border-nord-800/50 px-2.5 py-1.5 text-nord-300">
+              <span class="truncate">P-014</span>
+              <span class="text-nord-500">28 &rarr; 24</span>
+              <span class="text-right">&epsilon;4</span>
+            </div>
+            <div class="grid grid-cols-[1fr_70px_44px] gap-2 border-b border-nord-800/50 px-2.5 py-1.5 text-nord-300">
+              <span class="truncate">P-027</span>
+              <span class="text-nord-500">31 &rarr; 26</span>
+              <span class="text-right">&epsilon;4</span>
+            </div>
+            <div class="grid grid-cols-[1fr_70px_44px] gap-2 px-2.5 py-1.5 text-nord-300">
+              <span class="truncate">P-041</span>
+              <span class="text-nord-500">29 &rarr; 25</span>
+              <span class="text-right">&epsilon;4</span>
+            </div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-2 rounded-md border border-nord-800/60 px-2.5 py-1.5 font-mono text-[9px]">
+            <span class="text-nord-600">query plan</span>
+            <span class="text-nord-400">index scan &middot; 3 rows &middot; 18 ms</span>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-2 rounded-md border border-nord-800/60 px-2.5 py-1.5 font-mono text-[9px]">
+            <span class="text-nord-600">role</span>
+            <span class="text-nord-400">study-reader &middot; read only</span>
+          </div>
+          <p class="mt-2 font-mono text-[9px] text-nord-600">
+            2 participants outside your role were not returned.
+          </p>
+
+          <p class="mt-4 font-mono text-[9.5px] text-nord-600">
+            read-only role &middot; query logged &middot; 0 rows changed
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-nord-800 bg-nord-950/40 px-4 py-3 font-mono text-[10px] text-nord-600">
+          <span>study 14 &middot; cohort B</span>
+          <span>unpublished data stayed local</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="firm-cube__floor" aria-hidden="true"></div>
+
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Choose an example">
+    <button type="button" class="firm-cube__dot is-active" data-firm-cube-dot="0" aria-label="Show document review" aria-current="true">Review</button>
+    <button type="button" class="firm-cube__dot" data-firm-cube-dot="1" aria-label="Show scheduled task">Task</button>
+    <button type="button" class="firm-cube__dot" data-firm-cube-dot="2" aria-label="Show clinical chart">Clinical</button>
+    <button type="button" class="firm-cube__dot" data-firm-cube-dot="3" aria-label="Show research data">Research</button>
+    <button type="button" class="firm-cube__pause" data-firm-cube-pause aria-label="Pause the examples">Pause</button>
+  </div>
+</div>
+
+<style>
+  .firm-cube {
+    --cube-depth: 220px;
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    isolation: isolate;
+  }
+
+  .firm-cube__stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 625px;
+    perspective: 1500px;
+    perspective-origin: 50% 45%;
+  }
+
+  .firm-cube__box {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(-1 * var(--cube-depth))) rotateY(0deg);
+    transition: transform 950ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+
+  .firm-cube__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .firm-cube__face:nth-child(1) {
+    transform: rotateY(0deg) translateZ(var(--cube-depth));
+  }
+
+  .firm-cube__face:nth-child(2) {
+    transform: rotateY(90deg) translateZ(var(--cube-depth));
+  }
+
+  .firm-cube__face:nth-child(3) {
+    transform: rotateY(180deg) translateZ(var(--cube-depth));
+  }
+
+  .firm-cube__face:nth-child(4) {
+    transform: rotateY(270deg) translateZ(var(--cube-depth));
+  }
+
+  .firm-cube__floor {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    bottom: 42px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
+    filter: blur(10px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .firm-cube__dot {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #616e88;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .firm-cube__dot:hover {
+    color: #c0c8d6;
+  }
+
+  .firm-cube__dot.is-active {
+    border-color: rgba(136, 192, 208, 0.25);
+    background: rgba(136, 192, 208, 0.08);
+    color: #88c0d0;
+  }
+
+  .firm-cube__pause {
+    margin-left: 4px;
+    border-left: 1px solid #383f4c;
+    padding-left: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #616e88;
+    transition: color 180ms ease;
+  }
+
+  .firm-cube__pause:hover {
+    color: #c0c8d6;
+  }
+
+  @media (min-width: 640px) {
+    .firm-cube__stage {
+      height: 590px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .firm-cube__stage {
+      height: 605px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .firm-cube__stage {
+      height: 590px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .firm-cube__box {
+      transition-duration: 1ms;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-firm-cube]');
+
+  if (root) {
+    const stage = root.querySelector<HTMLElement>('[data-firm-cube-stage]') ?? root.querySelector<HTMLElement>('.firm-cube__stage');
+    const box = root.querySelector<HTMLElement>('[data-firm-cube-box]');
+    const faces = [...root.querySelectorAll<HTMLElement>('[data-firm-cube-face]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-firm-cube-dot]')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-firm-cube-pause]');
+    let index = 0;
+    let turn = 0;
+    let depth = 220;
+    let timer: number | undefined;
+    let paused = false;
+    let userPaused = false;
+
+    const syncPause = () => {
+      if (!pauseBtn) return;
+      pauseBtn.hidden = reduce.matches;
+      pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Play the examples' : 'Pause the examples');
+    };
+
+    const apply = (animate = true) => {
+      if (!box) return;
+      if (!animate) box.style.transition = 'none';
+      box.style.transform = `translateZ(${-depth}px) rotateY(${-turn * 90}deg)`;
+      if (!animate) {
+        void box.offsetWidth;
+        box.style.transition = '';
+      }
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+      faces.forEach((face, i) => {
+        face.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+    };
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (paused || userPaused || reduce.matches) return;
+      timer = window.setTimeout(() => {
+        turn += 1;
+        index = (index + 1) % faces.length;
+        apply();
+        schedule();
+      }, 8000);
+    };
+
+    const setDepth = () => {
+      if (!stage) return;
+      depth = stage.clientWidth / 2;
+      root.style.setProperty('--cube-depth', `${depth}px`);
+      apply(false);
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const current = ((turn % faces.length) + faces.length) % faces.length;
+        let delta = i - current;
+        if (delta > 2) delta -= faces.length;
+        if (delta < -2) delta += faces.length;
+        turn += delta;
+        index = i;
+        apply();
+        schedule();
+      });
+    });
+
+    pauseBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncPause();
+      if (userPaused) window.clearTimeout(timer);
+      else schedule();
+    });
+
+    root.addEventListener('mouseenter', () => {
+      paused = true;
+      window.clearTimeout(timer);
+    });
+    root.addEventListener('mouseleave', () => {
+      paused = false;
+      schedule();
+    });
+    root.addEventListener('focusin', () => {
+      paused = true;
+      window.clearTimeout(timer);
+    });
+    root.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (!next || !root.contains(next)) {
+        paused = false;
+        schedule();
+      }
+    });
+    reduce.addEventListener('change', () => {
+      syncPause();
+      schedule();
+    });
+
+    syncPause();
+
+    window.addEventListener('resize', setDepth);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearTimeout(timer);
+      else schedule();
+    });
+
+    setDepth();
+    apply(false);
+    schedule();
+  }
+</script>

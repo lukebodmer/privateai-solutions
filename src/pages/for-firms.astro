@@ -1,79 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
+import FirmCube from '../components/FirmCube.astro';
 
-const principles = [
+type Principle = {
+  title: string;
+  body: string;
+  link?: { href: string; label: string };
+};
+
+const principles: Principle[] = [
   {
-    title: 'On their machine, as them',
-    body: "The agent executes on the employee's own computer, under their own login. The operating system is the ceiling: it cannot open a file that person couldn't open.",
+    title: 'Takes up little space.',
+    body: 'A machine the size of a mini fridge can run Neuman for a few hundred people. It sits in the office, on your power and your network.',
   },
   {
-    title: 'A role narrows, never widens',
-    body: "Each account's role names the folders, tools and models it may use. A new hire's agent does not inherit the owner's access because the model was helpful once.",
+    title: 'The cost is comparable to cloud.',
+    body: 'The machine costs about what a cloud contract costs over the same period, and after three years it is lower. You buy it once and keep it; the marginal cost is electricity.',
+    link: {
+      href: '/blog/cost-comparison-local-ai-vs-cloud',
+      label: 'Read the cost comparison',
+    },
   },
   {
-    title: 'Approval before consequence',
-    body: 'Writes, sends, deletes and spend stop for a human yes. A preview shows the exact change before it lands, and a critical action stops even when everything else is pre-approved.',
+    title: "Don't sacrifice on performance.",
+    body: 'The open-weight models we run are extremely good. Performance is on par with the cloud for the work a firm actually does — reading, drafting, summarizing, searching — and the work never leaves your machine.',
   },
   {
-    title: 'The server never touches the file',
-    body: 'The appliance holds policy, identity, approval and the record. It has no route into your files. Not a restricted route. None.',
+    title: 'Own the data. Administer the tool.',
+    body: 'Your data stays on your machine, and you administer the tool however you want: roles, approvals, models and tools are yours to set. There is no vendor console in the middle.',
   },
   {
-    title: 'The record is a chain',
-    body: "Every login, approval, dispatch and result is appended with the previous entry's hash. An edit shows. An administrator reading someone's session is itself recorded.",
+    title: 'Your tools. Your workflows.',
+    body: 'Write a tool for your document system, a scheduled task for the docket, or a workflow for intake. Custom work runs on the same governed agent, under the same record.',
   },
   {
-    title: 'It runs with the network unplugged',
-    body: "Open-weight models on the machine's own GPUs. Nothing to send, because there is nowhere it needs to go.",
+    title: 'Completely open source and transparent.',
+    body: 'The code is open, the models are open-weight, and the record is yours. Read the policy, inspect the chain, and see exactly what the agent did. No black box.',
   },
 ];
 
 const verticals = [
   {
     name: 'Law firms',
-    work: "Redline a contract, build a chronology, draft from the firm's own precedents.",
-    stays: 'Privilege stays with the file.',
+    points: [
+      'Case review: read the matter file, summarize the record, flag the issues; privilege stays in the office.',
+      'Literature and precedent review: pull the authority and background into one brief; the matter stays on your machine.',
+      'Contract review: flag the clauses that expose the client and draft the redline; the documents stay put.',
+    ],
   },
   {
     name: 'Healthcare',
-    work: 'Summarize a chart, draft a prior authorization, prepare a referral letter.',
-    stays: 'Patient data stays in the practice.',
+    points: [
+      'Chart review: read the chart, summarize the history, flag what changed; patient data stays in the practice.',
+      'Literature review: bring the current evidence for a diagnosis or treatment; the patient record stays local.',
+      'Prior authorization: draft the letter from the chart; PHI never leaves the practice.',
+    ],
   },
   {
     name: 'Construction & engineering',
-    work: 'Answer a question across the spec set, draft an RFI, review a submittal.',
-    stays: 'Plans and bids stay on your network.',
+    points: [
+      'Case review: read the project record and build the chronology for a dispute; the claim file stays on your network.',
+      'Schedule review: compare the program to progress and flag where the job is slipping; the job data stays local.',
+      'Project management assistant: track RFIs, submittals and open items; the project record stays with you.',
+    ],
   },
   {
     name: 'Research',
-    work: 'Synthesize the literature, draft a protocol, analyze an image set.',
-    stays: 'Unpublished data stays unpublished.',
+    points: [
+      'Literature review: go through the papers and get up to date on a subject; the search stays on your machine.',
+      'Dataset review: work through the data or image set and pull the measurements; the dataset never leaves.',
+      'Protocol drafting: draft the protocol from the methods and prior work; the study data stays with the study.',
+    ],
   },
   {
-    name: 'Accounting & wealth',
-    work: "Review a tax file, summarize a client's position, draft an engagement letter.",
-    stays: 'Client finances stay with the firm.',
-  },
-];
-
-const steps = [
-  {
-    n: '01',
-    when: 'Half a day',
-    title: 'Map',
-    body: 'We sit with the person who owns the risk and the person who owns IT, map where AI is already being used, which data cannot leave, and which workflow costs the most hours.',
-  },
-  {
-    n: '02',
-    when: 'One week',
-    title: 'Install',
-    body: 'One machine in your office. Roles mapped to your existing groups. One workflow wired to where the files already live. Your people keep their logins.',
-  },
-  {
-    n: '03',
-    when: 'Thirty days',
-    title: 'Prove',
-    body: "A named person uses it on real work. We measure hours and corrections, and hand you the record. If it doesn't earn its place, it comes out.",
+    name: 'Accounting',
+    points: [
+      'Tax file review: read the return and workpapers, summarize the position, flag what is missing; client finances stay in the office.',
+      'Workpaper review: tie the schedules to the return and flag the differences; the file stays with the firm.',
+      'Engagement letters: draft the letter from the client file; the client data never leaves.',
+    ],
   },
 ];
 
@@ -88,11 +93,11 @@ const faqs = [
   },
   {
     q: 'Can it see every file in the firm?',
-    a: "No. It sees what the person it acts for can see, and that person's role narrows it further. A junior's agent does not inherit a partner's matters.",
+    a: "No. It sees what the person it acts for can see, and that person's role narrows it further. An AI's reach can be scoped for each individual at the company.",
   },
   {
     q: 'Who can read the record?',
-    a: "Your administrators. Reading another person's session is itself recorded. The chain can be verified at any time, and any later edit shows.",
+    a: 'Your administrators. And the act of reading a record is itself recorded in the record.',
   },
   {
     q: 'Do we have to replace our document management system?',
@@ -100,50 +105,24 @@ const faqs = [
   },
   {
     q: 'Which firms do you work with?',
-    a: 'Law firms, healthcare practices, construction and engineering teams, research groups, and accounting and wealth firms, anywhere client data cannot leave the building. If that is you, the consultation starts with your workflow.',
+    a: 'Law firms, healthcare practices, construction and engineering teams, research groups, and accounting firms, anywhere client data cannot leave the building.',
   },
   {
     q: 'What models does it run?',
-    a: "Open-weight models on the machine's own GPUs, chosen from a reviewed catalog. A hosted provider can sit beside them for work that is already public, with role-level control over who may use it.",
+    a: "Open-weight models on the machine's own GPUs. We offer a curated catalog of suggested models, but you're free to use anything you like.",
   },
 ];
 
-const record = [
-  {
-    time: '09:41',
-    action: 'read',
-    detail: 'share/contracts/msa-vendor.docx',
-    note: 'as the associate',
-  },
-  {
-    time: '09:43',
-    action: 'draft',
-    detail: '3 proposed changes',
-    note: 'preview shown',
-  },
-  {
-    time: '09:44',
-    action: 'approval',
-    detail: 'associate',
-    note: '2 accepted, 1 rejected',
-  },
-  {
-    time: '09:44',
-    action: 'write',
-    detail: 'share/contracts/msa-vendor.redline.docx',
-    note: 'hash 9f3c…a1',
-  },
-];
 ---
 
 <Base
-  title="Neuman for firms: own your data, own your AI"
-  description="Neuman is an AI agent you own and run: on your hardware, under your people's own permissions, with a record of every action."
+  title="Private AI Solutions for firms: own your data, own your AI"
+  description="Private AI Solutions develops custom local AI solutions for your business: transparent systems you control and own, with your data in the building and a record of every action."
 >
   <main class="w-full">
 
     <!-- Hero: the ownership promise, and a governed task in the first screen. -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-6">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-6 overflow-x-clip">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7">
           <h1 class="text-[2.5rem] sm:text-[3.2rem] lg:text-[3.75rem] font-light text-nord-50 leading-[1.04] tracking-[-0.035em]">
@@ -151,10 +130,10 @@ const record = [
             <span class="bg-gradient-to-r from-frost-300 to-frost-500 bg-clip-text text-transparent">Own your AI.</span>
           </h1>
           <p class="mt-6 max-w-xl text-base sm:text-lg font-light text-nord-400 leading-relaxed">
-            Neuman is an AI agent that runs on a machine you own, under your people's own
-            permissions. It reads the file, drafts the document, runs the tool, and asks before
-            it changes anything. Your data never leaves the building, and every action leaves a
-            receipt.
+            Private AI Solutions develops custom local AI solutions for your business. We focus on
+            transparent systems that you control and own. Your data never leaves the building.
+            Your AI works for you, how you want it to. For firms that want to protect their data and
+            own their own compute.
           </p>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-8">
             <a
@@ -167,79 +146,37 @@ const record = [
               href="#governed"
               class="group inline-flex items-center gap-1.5 text-sm font-medium text-nord-300 hover:text-white transition-colors"
             >
-              See how it's governed
+              See what ownership means
               <span class="text-frost-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
             </a>
-          </div>
-          <div class="flex flex-wrap gap-x-5 gap-y-2 mt-7 text-[11px] uppercase tracking-wider text-nord-600">
-            <span>Open source</span>
-            <span>Runs offline</span>
-            <span>On hardware you own</span>
           </div>
         </div>
 
         <!-- A governed task, in the first screen. -->
         <div class="lg:col-span-5">
-          <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-900 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.75)]">
-            <div class="flex items-center gap-2.5 border-b border-nord-800 px-4 py-3 text-[11px] uppercase tracking-wider text-nord-500">
-              <span class="h-1.5 w-1.5 rounded-full bg-frost-400 shadow-[0_0_8px_rgba(136,192,208,0.8)]"></span>
-              <span>Neuman &middot; document review</span>
-              <span class="ml-auto text-nord-600">example</span>
-            </div>
-            <div class="p-5">
-              <p class="text-sm font-medium text-nord-100">A redline, ready for approval.</p>
-              <p class="mt-1 text-xs text-nord-500">
-                The agent reads the agreement as the associate, proposes the changes, and waits.
-              </p>
-              <dl class="mt-4 divide-y divide-nord-800/60 border-t border-nord-800/60 font-mono text-[11px]">
-                <div class="grid grid-cols-[62px_1fr] gap-3 py-2.5">
-                  <dt class="text-nord-600">access</dt>
-                  <dd class="text-nord-300">associate &middot; matter 4821</dd>
-                </div>
-                <div class="grid grid-cols-[62px_1fr] gap-3 py-2.5">
-                  <dt class="text-nord-600">read</dt>
-                  <dd class="text-nord-300">share/contracts/msa-vendor.docx</dd>
-                </div>
-                <div class="grid grid-cols-[62px_1fr] gap-3 py-2.5">
-                  <dt class="text-nord-600">approval</dt>
-                  <dd class="text-nord-300">before any change lands</dd>
-                </div>
-                <div class="grid grid-cols-[62px_1fr] gap-3 py-2.5">
-                  <dt class="text-nord-600">record</dt>
-                  <dd class="text-nord-300">hash-chained &middot; held by you</dd>
-                </div>
-                <div class="grid grid-cols-[62px_1fr] gap-3 py-2.5">
-                  <dt class="text-nord-600">model</dt>
-                  <dd class="text-nord-300">local &middot; on your own GPU</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="flex items-center gap-2 border-t border-nord-800 bg-nord-950/40 px-4 py-3 text-[10.5px] text-nord-500">
-              <span class="text-teal-400" aria-hidden="true">✓</span>
-              every step recorded &middot; nothing left the building
-            </div>
-          </div>
+          <FirmCube />
         </div>
       </div>
     </section>
 
-    <!-- The gap: shadow AI is the real competitor. -->
+    <!-- Shadow AI: the real competitor is what employees already use. -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
       <div class="max-w-3xl">
-        <p class="text-[11px] font-semibold tracking-wider uppercase text-frost-400 mb-3">The gap</p>
         <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
           Your employees are already using AI.
         </h2>
         <div class="mt-5 space-y-4 text-sm sm:text-base font-light text-nord-400 leading-relaxed">
           <p>
-            A partner pastes a clause into a browser tab. A clinician summarizes a note in a
-            consumer chatbot. An engineer drops a specification into a cloud agent. None of it is
-            malicious. All of it is the firm's data leaving the building, one prompt at a time.
+            Every time someone asks a chatbot a question, or summarizes a document, or generates
+            an email, your company's data is getting stored on a private server. It sits there,
+            building up a profile of your company and employees that is completely out of your
+            control.
           </p>
           <p>
-            The answer cannot be &ldquo;don't use AI.&rdquo; It has to be
-            <strong class="font-normal text-nord-200">AI that stays in your building</strong>,
-            and never sends your data to a model company or a cloud provider.
+            So what do you do? The answer can't be &ldquo;don't use AI.&rdquo; It has to be
+            <strong class="font-normal text-nord-200">own your AI, own your data, and protect your
+            privacy</strong>. With private open-weight models hosted in your office, your data
+            never leaves your building, and you own the hardware that is running the AI.
           </p>
         </div>
       </div>
@@ -255,97 +192,16 @@ const record = [
         <div class="bg-nord-950 p-6">
           <h3 class="text-[15px] font-medium text-nord-100">It sees only what your employees can already see.</h3>
           <p class="mt-2 text-[13.5px] leading-relaxed text-nord-400">
-            The agent acts under the employee's own login and role, so its reach is capped by
-            theirs.
+            Add specific safeguards and roles to each employee's account based on their role in
+            the company.
           </p>
         </div>
         <div class="bg-nord-950 p-6">
           <h3 class="text-[15px] font-medium text-nord-100">You own the record of the work AI does.</h3>
           <p class="mt-2 text-[13.5px] leading-relaxed text-nord-400">
-            Reads, changes and approvals go into a hash chain you hold, not a chat history a
-            vendor keeps.
+            Reads, changes, approvals, and sessions go into a hash chain you hold as long as you
+            choose, not a chat history a vendor keeps.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- What governed means: the security model, in six properties. -->
-    <section id="governed" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
-      <div class="max-w-3xl">
-        <p class="text-[11px] font-semibold tracking-wider uppercase text-frost-400 mb-3">What governed means</p>
-        <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
-          The agent runs as the person it acts for.
-        </h2>
-        <p class="mt-4 text-sm sm:text-base font-light text-nord-400 leading-relaxed">
-          That is the whole security model. Everything below follows from it.
-        </p>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-xl border border-nord-800 bg-nord-800">
-        {principles.map((p, i) => (
-          <div class="bg-nord-950 p-6 sm:p-7">
-            <span class="font-mono text-[10.5px] tracking-wider text-frost-500">0{i + 1}</span>
-            <h3 class="mt-3 text-base font-medium text-nord-100">{p.title}</h3>
-            <p class="mt-2 text-[13.5px] leading-relaxed text-nord-400">{p.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Proof: the record of a firm workflow. -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div class="lg:col-span-5">
-          <p class="text-[11px] font-semibold tracking-wider uppercase text-frost-400 mb-3">The record</p>
-          <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
-            The proof is the record.
-          </h2>
-          <div class="mt-5 space-y-4 text-sm sm:text-base font-light text-nord-400 leading-relaxed">
-            <p>
-              Every read, draft, approval and write is appended to a hash chain you hold. A chat
-              history is not an audit trail. A chain is.
-            </p>
-            <p class="font-normal text-nord-200">
-              Not &ldquo;trust the model.&rdquo; Check the record.
-            </p>
-          </div>
-          <ul class="mt-6 space-y-2.5">
-            {[
-              'Who the agent acted as, on every action',
-              'What it read, proposed and changed',
-              'Who approved each change, before it landed',
-              'Whether any entry was altered afterward',
-            ].map(item => (
-              <li class="flex gap-3 text-[13.5px] text-nord-300">
-                <span class="mt-[0.6em] h-px w-3 shrink-0 bg-frost-500" aria-hidden="true"></span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-900">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-nord-800 px-4 py-3 font-mono text-[10.5px] uppercase tracking-wider text-nord-500">
-              <span>session record &middot; contract review</span>
-              <span class="normal-case tracking-normal text-teal-400">✓ chain verified</span>
-            </div>
-            {record.map(entry => (
-              <div class="grid grid-cols-[44px_70px_1fr] gap-3 border-b border-nord-800/60 px-4 py-3.5 font-mono text-[11px] last:border-b-0">
-                <span class="text-nord-600">{entry.time}</span>
-                <span class="text-frost-500">{entry.action}</span>
-                <span class="min-w-0">
-                  <span class="block truncate text-nord-200">{entry.detail}</span>
-                  <span class="mt-0.5 block text-[10.5px] text-nord-600">{entry.note}</span>
-                </span>
-              </div>
-            ))}
-            <div class="flex flex-wrap justify-between gap-3 border-t border-nord-800 px-4 py-3 font-mono text-[10px] text-nord-600">
-              <span>entry 12,481 &middot; chained from 12,480</span>
-              <span>held by your firm</span>
-            </div>
-          </div>
-          <p class="mt-3 text-[11px] text-nord-600">Illustrative record from a contract review.</p>
         </div>
       </div>
     </section>
@@ -353,76 +209,77 @@ const record = [
     <!-- Who it's for: the same boundary in each firm's language. -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
       <div class="max-w-3xl">
-        <p class="text-[11px] font-semibold tracking-wider uppercase text-frost-400 mb-3">Who it's for</p>
         <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
-          If your client data cannot leave the building.
+          For businesses that want to protect their data.
         </h2>
         <p class="mt-4 text-sm sm:text-base font-light text-nord-400 leading-relaxed">
-          This is the same governed agent, in the language of your practice. The pilot starts
-          with the workflow that costs you the most hours.
+          If you have data that you don&rsquo;t want other people to see, it should stay in your
+          office under your control.
         </p>
       </div>
 
       <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {verticals.map(v => (
           <div class="flex flex-col rounded-xl border border-nord-800 bg-nord-900 p-6">
-            <h3 class="text-[17px] font-medium text-nord-50">{v.name}</h3>
-            <p class="mt-2 mb-5 text-[13.5px] leading-relaxed text-nord-400">{v.work}</p>
-            <p class="mt-auto border-t border-nord-800 pt-3.5 text-[11.5px] text-frost-500">{v.stays}</p>
+            <h3 class="text-center text-[17px] font-medium text-nord-50">{v.name}</h3>
+            <ul class="mt-3 space-y-2.5 text-[13.5px] leading-relaxed text-nord-400">
+              {v.points.map(point => (
+                <li class="flex gap-2.5">
+                  <span class="mt-[0.55em] h-px w-3 shrink-0 bg-frost-500" aria-hidden="true"></span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
         <a
           href="/contact"
-          class="flex flex-col rounded-xl border border-dashed border-nord-800 bg-nord-900 p-6 transition-colors hover:border-frost-600"
+          class="group flex flex-col justify-center rounded-xl border border-dashed border-nord-800 bg-nord-900 p-6 transition-colors hover:border-frost-600"
         >
-          <h3 class="text-[17px] font-medium text-nord-50">Another kind of firm</h3>
-          <p class="mt-2 mb-5 text-[13.5px] leading-relaxed text-nord-400">
-            If your practice isn't listed, the test is the same.
+          <h3 class="text-center text-[17px] font-medium text-nord-50">Other</h3>
+          <p class="mt-2 text-center text-[13.5px] leading-relaxed text-nord-400">
+            Tell us about your practice.
+            <span class="ml-1 inline-block text-frost-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
           </p>
-          <span class="mt-auto border-t border-nord-800 pt-3.5 text-[12.5px] font-medium text-frost-400">
-            Tell us about your practice &rarr;
-          </span>
         </a>
       </div>
     </section>
 
-    <!-- The pilot. -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
+    <!-- What ownership means: the practical case for keeping the machine. -->
+    <section id="governed" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
       <div class="max-w-3xl">
-        <p class="text-[11px] font-semibold tracking-wider uppercase text-frost-400 mb-3">The pilot</p>
         <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
-          One workflow. One machine. Thirty days.
+          What ownership actually means.
         </h2>
         <p class="mt-4 text-sm sm:text-base font-light text-nord-400 leading-relaxed">
-          A first deployment small enough to approve without a committee.
+          A machine you can put in the office, a tool you administer, and a record you can check.
         </p>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-        {steps.map(step => (
-          <div class="border-t border-nord-700 pt-5">
-            <span class="font-mono text-[11px] tracking-wider text-frost-500">{step.n}</span>
-            <p class="mt-2 text-[11px] uppercase tracking-wider text-nord-600">{step.when}</p>
-            <h3 class="mt-2 text-lg font-medium text-nord-50">{step.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-nord-400">{step.body}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="mt-9 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-nord-800 bg-nord-900/40 px-6 py-5">
-        <div>
-          <p class="text-base font-medium text-nord-100">Pilots from $12,500, including the machine.</p>
-          <p class="mt-1 text-[13px] text-nord-500">
-            Firm-wide deployments are quoted from the workflow and the hardware it needs.
-          </p>
-        </div>
         <a
-          href="/contact"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-frost-400 transition-colors hover:text-frost-300"
+          href="/docs/security-model"
+          class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-frost-400 transition-colors hover:text-frost-300"
         >
-          Ask about a pilot
+          Read the security model
           <span aria-hidden="true">&rarr;</span>
         </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px overflow-hidden rounded-xl border border-nord-800 bg-nord-800">
+        {principles.map((p, i) => (
+          <div class="flex flex-col bg-nord-950 p-6 sm:p-7">
+            <span class="font-mono text-[10.5px] tracking-wider text-frost-500">0{i + 1}</span>
+            <h3 class="mt-3 min-h-[3rem] text-base font-medium text-nord-100">{p.title}</h3>
+            <p class="mt-2 text-[13.5px] leading-relaxed text-nord-400">{p.body}</p>
+            {p.link && (
+              <a
+                href={p.link.href}
+                class="mt-auto pt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-frost-400 transition-colors hover:text-frost-300"
+              >
+                {p.link.label}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )}
+          </div>
+        ))}
       </div>
     </section>
 
@@ -450,7 +307,7 @@ const record = [
             href="/services"
             class="inline-flex items-center gap-1.5 text-sm font-medium text-frost-400 transition-colors hover:text-frost-300"
           >
-            See custom builds
+            See services
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -460,62 +317,143 @@ const record = [
     <!-- Questions. -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24">
       <div class="max-w-3xl">
-        <p class="text-[11px] font-semibold tracking-wider uppercase text-frost-400 mb-3">Questions</p>
         <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
-          The ones a firm asks.
+          Frequently Asked Questions
         </h2>
       </div>
       <div class="mt-8 max-w-3xl">
-        {faqs.map(faq => (
-          <details class="group border-b border-nord-800 py-5">
-            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 text-base font-medium text-nord-100 [&::-webkit-details-marker]:hidden">
-              {faq.q}
-              <span class="text-xl font-light text-frost-400 group-open:hidden" aria-hidden="true">+</span>
-              <span class="hidden text-xl font-light text-frost-400 group-open:inline" aria-hidden="true">-</span>
-            </summary>
-            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-nord-400">{faq.a}</p>
-          </details>
+        {faqs.map((faq, i) => (
+          <div class="border-b border-nord-800" data-faq>
+            <h3>
+              <button
+                type="button"
+                class="flex w-full cursor-pointer items-start justify-between gap-6 py-5 text-left text-base font-medium text-nord-100"
+                aria-expanded="false"
+                aria-controls={`faq-panel-${i}`}
+                id={`faq-trigger-${i}`}
+                data-faq-trigger
+              >
+                <span>{faq.q}</span>
+                <span class="relative mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
+                  <span class="absolute text-xl font-light text-frost-400" data-faq-plus>+</span>
+                  <span class="absolute text-xl font-light text-frost-400" data-faq-minus>&minus;</span>
+                </span>
+              </button>
+            </h3>
+            <div
+              class="faq-panel"
+              id={`faq-panel-${i}`}
+              role="region"
+              aria-labelledby={`faq-trigger-${i}`}
+              data-faq-panel
+            >
+              <div class="min-h-0 overflow-hidden">
+                <p class="max-w-2xl pb-5 text-sm leading-relaxed text-nord-400">{faq.a}</p>
+              </div>
+            </div>
+          </div>
         ))}
       </div>
+      <noscript>
+        <style>
+          .faq-panel { max-height: none !important; }
+          [data-faq-trigger] span[aria-hidden="true"] { display: none; }
+        </style>
+      </noscript>
     </section>
 
-    <!-- Closing. -->
+    <!-- Closing: the way in, built like the home page's card. -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-16 sm:mt-24 mb-20">
-      <div class="relative overflow-hidden rounded-xl border border-nord-800 bg-nord-950 px-6 sm:px-10 py-10 sm:py-12">
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(136,192,208,0.12),transparent_60%)]"></div>
-        <div class="relative max-w-3xl">
-          <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
-            Bring one workflow.<br />
-            <span class="bg-gradient-to-r from-frost-300 to-frost-500 bg-clip-text text-transparent">See what local AI can do with it.</span>
-          </h2>
-          <p class="mt-4 max-w-xl text-sm sm:text-base font-light text-nord-400 leading-relaxed">
-            A free consultation. We start with where AI is already being used in your firm and
-            where the data is going, then run one of your workflows on local hardware so you can
-            see what changes when nothing leaves the building. You'll watch the agent read the
-            document, propose the work, ask for approval, and write the receipt. If it doesn't
-            fit how your firm works, you'll know quickly.
-          </p>
-          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a
-              href="/contact"
-              class="px-4 py-2 rounded-full bg-frost-500 hover:bg-frost-400 text-nord-950 text-sm font-semibold shadow-[0_0_24px_-6px_rgba(136,192,208,0.6)] transition-colors"
-            >
-              Book a free consultation
-            </a>
-            <a
-              href="mailto:info@privateai.solutions?subject=Neuman%20consultation"
-              class="group inline-flex items-center gap-1.5 text-sm font-medium text-nord-300 hover:text-white transition-colors"
-            >
-              Or email info@privateai.solutions
-              <span class="text-frost-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
-            </a>
+      <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-950 px-6 sm:px-10 py-10 sm:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7">
+            <h2 class="text-[1.75rem] sm:text-4xl font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">
+              See what you can do
+              <span class="bg-gradient-to-r from-frost-300 to-frost-500 bg-clip-text text-transparent">with local AI.</span>
+            </h2>
+            <p class="mt-4 max-w-lg text-sm sm:text-base font-light text-nord-400 leading-relaxed">
+              We install it on hardware you own, set up the models and each person's access, and
+              support it after. Tell us what you work on and we'll show you what it can do.
+            </p>
           </div>
-          <p class="mt-6 text-xs text-nord-600">
-            You'll work with the person who built Neuman, not an account team.
-          </p>
+          <div class="lg:col-span-5 flex lg:justify-center items-center">
+            <span class="relative inline-flex group">
+              <span aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 h-44 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(136,192,208,0.2),rgba(136,192,208,0.05)_55%,transparent)] blur-xl"></span>
+              <span aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 h-44 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(136,192,208,0.16),rgba(136,192,208,0.04)_55%,transparent)] blur-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+              <a href="/contact"
+                class="relative px-4 py-2 rounded-full bg-frost-500 hover:bg-frost-400 text-nord-950 text-sm font-semibold shadow-[0_0_24px_-6px_rgba(136,192,208,0.6)] transition-colors">
+                Book a consultation
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 </Base>
+
+<style>
+  .faq-panel {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-faq-plus],
+  [data-faq-minus] {
+    transition: opacity 180ms ease, transform 220ms ease;
+  }
+
+  [data-faq-minus] {
+    opacity: 0;
+    transform: rotate(-45deg);
+  }
+
+  [data-faq-trigger][aria-expanded="true"] [data-faq-plus] {
+    opacity: 0;
+    transform: rotate(45deg);
+  }
+
+  [data-faq-trigger][aria-expanded="true"] [data-faq-minus] {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel {
+      transition-duration: 1ms;
+    }
+
+    [data-faq-plus],
+    [data-faq-minus] {
+      transition-duration: 1ms;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach(item => {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+    const content = panel?.firstElementChild as HTMLElement | null;
+
+    if (!trigger || !panel || !content) return;
+
+    panel.setAttribute('aria-hidden', 'true');
+
+    trigger.addEventListener('click', () => {
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!open));
+      panel.setAttribute('aria-hidden', String(open));
+
+      if (open) {
+        panel.style.maxHeight = `${content.scrollHeight}px`;
+        void panel.offsetHeight;
+        panel.style.maxHeight = '0px';
+      } else {
+        panel.style.maxHeight = `${content.scrollHeight}px`;
+      }
+    });
+  });
+</script>
