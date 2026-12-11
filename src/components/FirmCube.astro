@@ -535,6 +535,69 @@ const review = [
       else schedule();
     });
 
+    // A horizontal swipe turns the cube one face, like a thumb on the edge.
+    // Vertical movement is the page scrolling, so it is never a turn.
+    let touchX: number | null = null;
+    let touchY: number | null = null;
+    let swiping = false;
+
+    stage?.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1) return;
+      touchX = event.touches[0].clientX;
+      touchY = event.touches[0].clientY;
+      swiping = false;
+      paused = true;
+      window.clearTimeout(timer);
+    }, { passive: true });
+
+    stage?.addEventListener('touchmove', (event) => {
+      if (touchX === null || touchY === null || event.touches.length !== 1) return;
+      const dx = event.touches[0].clientX - touchX;
+      const dy = event.touches[0].clientY - touchY;
+      // A mostly-horizontal drag counts as a swipe; anything else stays a scroll.
+      if (!swiping && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swiping = true;
+        if (box) box.style.transition = 'none';
+      }
+      if (swiping) {
+        event.preventDefault();
+        if (box) box.style.transform = `translateZ(${-depth}px) rotateY(${-turn * 90 + dx / 4}deg)`;
+      }
+    }, { passive: false });
+
+    stage?.addEventListener('touchend', (event) => {
+      if (touchX === null) return;
+      const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
+      touchX = null;
+      touchY = null;
+      if (box) box.style.transition = '';
+      paused = false;
+      // Flick or full drag both turn one face; the drag's live rotation
+      // already showed the direction, the snap finishes it.
+      if (swiping || Math.abs(dx) > 60) {
+        swiping = false;
+        if (dx < 0) turn += 1;
+        else turn -= 1;
+        index = ((turn % faces.length) + faces.length) % faces.length;
+      } else {
+        swiping = false;
+        schedule();
+        return;
+      }
+      apply();
+      schedule();
+    });
+
+    stage?.addEventListener('touchcancel', () => {
+      touchX = null;
+      touchY = null;
+      if (box) box.style.transition = '';
+      swiping = false;
+      paused = false;
+      apply();
+      schedule();
+    });
+
     root.addEventListener('mouseenter', () => {
       paused = true;
       window.clearTimeout(timer);
