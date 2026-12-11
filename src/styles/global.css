@@ -167,6 +167,12 @@
 .post-shot img {
   @apply w-full rounded-lg border border-nord-800/80;
 }
+/* A screenshot is a link to itself, so it still opens without script; the
+   page script intercepts the click and opens the lightbox instead. */
+.prose-blog .post-shot a[data-post-image] {
+  @apply block cursor-zoom-in;
+  text-decoration: none;
+}
 .post-shot figcaption {
   @apply mt-2 text-center text-[11px] text-nord-500;
 }
@@ -208,7 +214,7 @@
   padding-right: 0.75rem;
 }
 .shot-details--hn summary {
-  background: #eceff4;
+  background: #f6f6ef;
   color: #2e3440;
 }
 .shot-details--twitter summary {
@@ -222,6 +228,13 @@
 .shot-details--reddit summary {
   background: #bf616a;
   color: #eceff4;
+}
+
+/* Screenshots open in a dialog over the page, scaled to the window and up to
+   twice their size, so a small capture's text can be read. */
+dialog[data-post-lightbox]::backdrop {
+  background: rgba(12, 15, 19, 0.9);
+  backdrop-filter: blur(4px);
 }
 
 /* In-text source markers: links, but quieter than body links. */
@@ -368,6 +381,10 @@
 }
 .prose-blog .explainer-title {
   color: #a3be8c;
+}
+/* The kicker names the kind of aside; the question after it is the point. */
+.explainer-title .explainer-kicker {
+  color: #7b88a1;
 }
 .explainer p {
   @apply text-sm text-nord-300;

@@ -43,6 +43,34 @@ const fmt = (d: Date) =>
       <Content />
     </article>
 
+    {/* A screenshot opens here, at the size of the window. The link stays a
+        link, so without script it still opens the file. */}
+    <dialog
+      data-post-lightbox
+      aria-label="Screenshot, enlarged"
+      class="m-0 h-full w-full max-w-none max-h-none border-0 bg-transparent p-0 text-nord-100"
+    >
+      <div class="flex h-full w-full items-center justify-center p-3 sm:p-8">
+        <figure class="m-0">
+          <img
+            data-lightbox-image
+            alt=""
+            class="max-h-[88vh] max-w-[94vw] rounded-lg border border-nord-700 bg-nord-950 shadow-[0_40px_160px_-30px_rgba(0,0,0,0.95)]"
+          />
+        </figure>
+      </div>
+      {/* Outside the picture: a screenshot is text, and a button on top of it
+          would cover the very line the reader opened it to read. */}
+      <button
+        type="button"
+        data-lightbox-close
+        aria-label="Close screenshot"
+        class="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-nord-700/70 bg-nord-950/80 text-nord-200 backdrop-blur transition-colors hover:bg-nord-900 hover:text-white"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+      </button>
+    </dialog>
+
     <footer class="mt-14 pt-6 border-t border-nord-800 flex items-center justify-between">
       <a href="/blog" class="text-sm text-nord-400 hover:text-frost-400 transition-colors">← All writing</a>
       <a href="/contact" class="text-sm text-frost-400 hover:text-frost-300 transition-colors">Get in touch →</a>
@@ -62,6 +90,85 @@ const fmt = (d: Date) =>
       }
       window.addEventListener('hashchange', openSources);
       openSources();
+
+      // Screenshots open in a dialog over the page. A small capture grows to
+      // twice its size so its text can be read; a large one shrinks to fit.
+      const lightbox = document.querySelector<HTMLDialogElement>('dialog[data-post-lightbox]');
+      if (lightbox) {
+        const image = lightbox.querySelector<HTMLImageElement>('[data-lightbox-image]')!;
+        const close = lightbox.querySelector<HTMLButtonElement>('[data-lightbox-close]')!;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let restoreOverflow = '';
+
+        close.addEventListener('click', () => lightbox.close());
+
+        // The backdrop is everything but the picture; clicking it closes,
+        // while the picture and its close button do not.
+        lightbox.addEventListener('click', (event) => {
+          if ((event.target as Element).closest('figure, [data-lightbox-close]')) return;
+          lightbox.close();
+        });
+
+        // As on the transcript pages: the dialog's own `open` attribute going
+        // away is the signal that fires however it was closed — the button,
+        // the backdrop, or Escape.
+        new MutationObserver(() => {
+          if (lightbox.open) return;
+          document.documentElement.style.overflow = restoreOverflow;
+          image.removeAttribute('src');
+          image.style.width = '';
+          image.style.height = '';
+          image.alt = '';
+        }).observe(lightbox, { attributes: true, attributeFilter: ['open'] });
+
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-post-image]')) {
+          link.addEventListener('click', (event) => {
+            // The modifier keys keep the link's own behaviour: open the file.
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+
+            const thumb = link.querySelector('img')!;
+            const from = thumb.getBoundingClientRect();
+            image.src = link.href;
+            image.alt = thumb.alt;
+
+            // Fit the window, but never past twice the capture's own size. Both
+            // sides are set from the thumbnail's ratio, so the picture has its
+            // final shape before the file arrives and the animation measures
+            // it correctly.
+            if (thumb.naturalWidth && thumb.naturalHeight) {
+              const scale = Math.min(
+                2,
+                (window.innerWidth * 0.9) / thumb.naturalWidth,
+                (window.innerHeight * 0.84) / thumb.naturalHeight,
+              );
+              image.style.width = `${Math.round(thumb.naturalWidth * scale)}px`;
+              image.style.height = `${Math.round(thumb.naturalHeight * scale)}px`;
+            }
+
+            restoreOverflow = document.documentElement.style.overflow;
+            document.documentElement.style.overflow = 'hidden';
+            lightbox.showModal();
+
+            // Measured in the frame before the dialog is painted, so the
+            // picture grows from the thumbnail and is never seen at full size
+            // first. If the frame does not come, it is already in place.
+            requestAnimationFrame(() => {
+              const to = image.getBoundingClientRect();
+              if (reduceMotion || !to.width || !to.height) return;
+              const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+              const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+              image.animate(
+                [
+                  { transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+                  { transform: 'none' },
+                ],
+                { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+              );
+            });
+          });
+        }
+      }
     </script>
   </main>
 </Base>
