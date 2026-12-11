@@ -418,12 +418,12 @@
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 122,
+      "value": 98,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-12-07",
+      "fetched": "2026-12-10",
       "verified_by": "auto",
-      "verified_at": "2026-12-07",
-      "snapshot_hash": "db4f86cb64bb8fad1a18023ed7c287c20065c6b8628405cec660e1928eb87090",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "556feb7af3e5f77d18c778b21e029c0927317d84d98840a2262492b853044b9d",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {

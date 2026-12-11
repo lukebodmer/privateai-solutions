@@ -1114,3 +1114,32 @@
 {"date":"2026-12-10","entity":"company/mistral","key":"my_take","from":null,"to":"Mistral is another company that isn't in Neuman's catalog yet, but we keep our eyes on it because its offering perhaps the strongest models out of Europe. Expect to see some interesting things from them soon.","by":"luke","source":null}
 {"date":"2026-12-10","entity":"company/moonshot","key":"my_take","from":null,"to":"Moonshot AI is the creator of the impressive Kimi 3.1 Pro, perhaps the strongest open weight model available currently. They are a company out of Beijing that is valued at approximately $50 Billion dollars. They expect to IPO in 2027, so we will see what happens with their quality then.","by":"luke","source":null}
 {"date":"2026-12-10","entity":"company/zai","key":"my_take","from":null,"to":"Z.ai is publicly traded company out of Beijing, China, valued at approximately $21 billion dollars. They dropped GLM 5.3 in August of 2026 and GLM 5.4 in November 2026. Both of these remain top of the line open weight models. ","by":"luke","source":null}
+{"date":"2026-12-10","entity":"model/deepseek-v4.1-flash-1017","key":"speed.output_tokens_per_second","from":223,"to":202,"by":"auto","source":"https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"}
+{"date":"2026-12-10","entity":"model/glm-5.3-flash","key":"speed.time_to_first_token_seconds","from":1.74,"to":1.88,"by":"auto","source":"https://artificialanalysis.ai/models/glm-5-3-flash"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"speed.time_to_first_token_seconds","from":1.46,"to":1.81,"by":"auto","source":"https://artificialanalysis.ai/models/glm-5-3"}
+{"date":"2026-12-10","entity":"model/kimi-k3.1-pro","key":"speed.output_tokens_per_second","from":33,"to":29,"by":"auto","source":"https://artificialanalysis.ai/models/kimi-k3-1-pro"}
+{"date":"2026-12-10","entity":"model/kimi-k3.1-pro","key":"speed.time_to_first_token_seconds","from":2.71,"to":2.55,"by":"auto","source":"https://artificialanalysis.ai/models/kimi-k3-1-pro"}
+{"date":"2026-12-10","entity":"model/minimax-m3","key":"speed.output_tokens_per_second","from":122,"to":98,"by":"auto","source":"https://artificialanalysis.ai/models/minimax-m3"}
+{"date":"2026-12-10","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.input_per_m_usd","from":0.1749,"to":0.15,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-10","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.output_per_m_usd","from":0.735,"to":0.6675,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-10","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.cached_input_per_m_usd","from":0.0056,"to":0.005,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-10","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.blended_per_m_usd","from":0.3125,"to":0.2625,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-10","entity":"model/deepseek-v4.1-flash-1017","key":"providers","from":"56 rows","to":"60 rows","by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-10","entity":"model/glm-5.3-flash","key":"pricing.blended_min_per_m_usd","from":0.0495,"to":0.0463,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-10","entity":"model/glm-5.3-flash","key":"providers","from":"39 rows","to":"43 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"pricing.input_per_m_usd","from":1.05,"to":1.025,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"pricing.output_per_m_usd","from":3.78,"to":3.76,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"pricing.cached_input_per_m_usd","from":0.168,"to":0.1648,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"pricing.blended_per_m_usd","from":1.8275,"to":1.505,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"pricing.blended_min_per_m_usd","from":0.3824,"to":0.2625,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-10","entity":"model/glm-5.3","key":"providers","from":"47 rows","to":"50 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-10","entity":"model/kimi-k3.1-pro","key":"pricing.blended_per_m_usd","from":4,"to":3.9363,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-10","entity":"model/kimi-k3.1-pro","key":"pricing.blended_min_per_m_usd","from":2.2148,"to":2,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-10","entity":"model/kimi-k3.1-pro","key":"providers","from":"35 rows","to":"38 rows","by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-10","entity":"model/qwen3.8-27b","key":"pricing.input_per_m_usd","from":0.1875,"to":0.2,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-10","entity":"model/qwen3.8-27b","key":"pricing.output_per_m_usd","from":1.97,"to":1.98,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-10","entity":"model/qwen3.8-27b","key":"pricing.blended_per_m_usd","from":0.5931,"to":0.605,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-10","entity":"model/qwen3.8-27b","key":"providers","from":"24 rows","to":"23 rows","by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-10","entity":"harness/opencode","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/anomalyco/opencode"}
+{"date":"2026-12-10","entity":"harness/pi","key":"language","from":"3 rows","to":"3 rows","by":"auto","source":"https://github.com/earendil-works/pi"}
+{"date":"2026-12-10","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}

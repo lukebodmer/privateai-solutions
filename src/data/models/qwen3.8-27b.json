@@ -372,30 +372,30 @@
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.1875,
+      "value": 0.2,
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-10",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "139dc09435bac2b8a7607f730f0609fedd42affa578144c034b5bbd2f9beded5",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "8fc72a856b75d32b1806c45baef58448d1d036bfc0e0ff34004b321250beb6fc",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 1.97,
+      "value": 1.98,
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-10",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "139dc09435bac2b8a7607f730f0609fedd42affa578144c034b5bbd2f9beded5",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "8fc72a856b75d32b1806c45baef58448d1d036bfc0e0ff34004b321250beb6fc",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.5931,
+      "value": 0.605,
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-10",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "139dc09435bac2b8a7607f730f0609fedd42affa578144c034b5bbd2f9beded5",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "8fc72a856b75d32b1806c45baef58448d1d036bfc0e0ff34004b321250beb6fc",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
@@ -512,7 +512,7 @@
           "quantization": "fp8",
           "input": 0.034,
           "output": 1.25,
-          "cached_input": 0.0034,
+          "cached_input": 0.0163,
           "context_length": 262144
         },
         {
@@ -545,14 +545,6 @@
           "input": 0.13,
           "output": 1.4,
           "cached_input": 0.044,
-          "context_length": 262144
-        },
-        {
-          "provider": "Ionstream",
-          "quantization": "fp8",
-          "input": 0.04,
-          "output": 1.95,
-          "cached_input": 0.02,
           "context_length": 262144
         },
         {
@@ -701,10 +693,10 @@
         }
       ],
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-10",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "139dc09435bac2b8a7607f730f0609fedd42affa578144c034b5bbd2f9beded5",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "8fc72a856b75d32b1806c45baef58448d1d036bfc0e0ff34004b321250beb6fc",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {

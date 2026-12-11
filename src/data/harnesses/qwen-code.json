@@ -29,19 +29,19 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 79.4
+          "percent": 79.5
         },
         {
           "name": "Java",
-          "percent": 9.6
+          "percent": 9.7
         },
         {
           "name": "JavaScript",
-          "percent": 5.2
+          "percent": 5.1
         },
         {
           "name": "Rust",
-          "percent": 3.4
+          "percent": 3.3
         },
         {
           "name": "Other",
@@ -49,10 +49,10 @@
         }
       ],
       "source": "https://github.com/QwenLM/qwen-code",
-      "fetched": "2026-12-07",
+      "fetched": "2026-12-10",
       "verified_by": "auto",
-      "verified_at": "2026-12-07",
-      "snapshot_hash": "899420fafadb0505b8c3beefc66287d53fb3c20a8f16e45f3742907a7f05ca8d",
+      "verified_at": "2026-12-10",
+      "snapshot_hash": "fe3fed335459b2dcc8501297c5f7a8e5551ac83b313dd07a79d7207d661fd70d",
       "snapshot_ext": "json"
     },
     "my_take": {

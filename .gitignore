@@ -4,7 +4,7 @@ dist/
 .env
 .env.local
 .direnv/
-
+mockups/
 # Raw source material used to generate data files.
 # Kept local; not shipped in the public repo.
 research/
