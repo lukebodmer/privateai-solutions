@@ -6,6 +6,7 @@ const services = [
   {
     title: 'AI Product Builds',
     icon: '⬡',
+    price: 'From $35,000 · or $2,000/day',
     description:
       'End-to-end development of production AI applications — from architecture design to deployment. Specializing in retrieval-augmented generation (RAG), agentic workflows, fine-tuning, and integration with existing enterprise systems.',
     deliverables: [
@@ -19,6 +20,7 @@ const services = [
   {
     title: 'Local AI Hardware',
     icon: '⬡',
+    price: 'Installed builds from $15,000 · parts at cost + 15%',
     description:
       'Turnkey local inference infrastructure — hardware selection, procurement, physical installation, network configuration, and model deployment. Run frontier AI on-premises with full data sovereignty and no API costs.',
     deliverables: [
@@ -33,6 +35,7 @@ const services = [
   {
     title: 'AI Architecture and Data Consulting',
     icon: '⬡',
+    price: 'Assessment $7,500 fixed · advisory from $2,000/day',
     description:
       'Strategic guidance for organizations evaluating or scaling AI adoption. Architecture audits, model selection for specific workloads, infrastructure planning, and technology roadmapping — grounded in real production experience.',
     deliverables: [
@@ -42,6 +45,45 @@ const services = [
       'Team capability planning',
       'Regulatory and compliance considerations',
     ],
+  },
+];
+
+const pricing = [
+  {
+    name: 'Local AI Assessment',
+    price: '$7,500 fixed',
+    detail:
+      '1–2 weeks. Workload and data-flow audit, model and hardware recommendation, cost model, and 12-month roadmap. Credited toward a deployment signed within 60 days.',
+  },
+  {
+    name: 'Pilot',
+    price: 'From $25,000 + hardware',
+    detail:
+      '3–5 weeks. One real workflow running on your machine or a loaner, with evaluation, training, and a go/no-go report.',
+  },
+  {
+    name: 'Deployment',
+    price: 'From $50,000 + hardware',
+    detail:
+      '4–10 weeks. Full installation, models, access, integrations, documentation, training, and acceptance testing.',
+  },
+  {
+    name: 'Custom AI build',
+    price: 'From $35,000 or $2,000/day',
+    detail:
+      'RAG pipelines, agents, fine-tuning, evaluation, and deployment. Fixed bid by milestone or time and materials.',
+  },
+  {
+    name: 'Advisory',
+    price: '$2,000/day or $250/hour',
+    detail:
+      'Architecture review, model selection, vendor evaluation, or a second opinion. Four-hour minimum.',
+  },
+  {
+    name: 'Care plan',
+    price: '$2,000–$5,000/month',
+    detail:
+      'Monitoring, model updates, priority support, and a quarterly model refresh. Three-month initial term.',
   },
 ];
 ---
@@ -61,7 +103,8 @@ const services = [
             <span class="text-frost-400 text-sm">◆</span>
             {service.title}
           </h2>
-          <p class="text-nord-400 leading-relaxed mb-5">{service.description}</p>
+          <p class="text-nord-400 leading-relaxed mb-3">{service.description}</p>
+          <p class="text-sm font-medium text-frost-400 mb-5">{service.price}</p>
           <ul class="space-y-1.5">
             {service.deliverables.map(item => (
               <li class="flex items-start gap-2.5 text-sm text-nord-400">
@@ -73,6 +116,29 @@ const services = [
         </div>
       ))}
     </div>
+
+    <section class="mt-16 border-t border-nord-800 pt-10">
+      <h2 class="text-2xl font-light text-nord-50 tracking-[-0.02em] mb-3">How engagements work</h2>
+      <p class="text-nord-400 leading-relaxed mb-8 max-w-2xl">
+        Every engagement starts with a fixed-scope statement of work. These are the starting points; the SOW sets the exact deliverables, dates, and fee.
+      </p>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {pricing.map((item) => (
+          <div class="p-5 bg-nord-900/60 border border-nord-800 rounded-lg">
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <h3 class="text-sm font-semibold text-nord-100">{item.name}</h3>
+              <span class="text-sm font-mono text-frost-400 text-right">{item.price}</span>
+            </div>
+            <p class="text-xs text-nord-400 leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-6 text-xs text-nord-500 leading-relaxed">
+        Hardware is quoted separately at parts cost plus 15% procurement and a separate installation fee. Starter workstation builds begin around $15,000 installed. Services require a 50% deposit; hardware requires payment in full before ordering. Travel and third-party costs are billed at cost with approval.
+      </p>
+    </section>
 
     <div class="mt-12 text-center">
       <p class="text-nord-400 mb-5">Ready to discuss your project?</p>
