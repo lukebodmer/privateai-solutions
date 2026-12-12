@@ -28,13 +28,12 @@ import PageHeader from '../components/PageHeader.astro';
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <div>
-        <label for="name" class="block text-sm font-medium text-nord-300 mb-1.5">Name</label>
+        <label for="name" class="block text-sm font-medium text-nord-300 mb-1.5">Name <span class="text-nord-500 font-normal">(optional)</span></label>
         <input
           id="name"
           name="name"
           type="text"
-          required
-          placeholder="Your name"
+          placeholder="Your name (optional)"
           class="w-full bg-nord-900 border border-nord-700 rounded-lg px-4 py-2.5 text-nord-200 placeholder-nord-600 focus:outline-none focus:border-frost-600 focus:ring-1 focus:ring-frost-600/30 transition-colors"
         />
       </div>
@@ -49,22 +48,6 @@ import PageHeader from '../components/PageHeader.astro';
           placeholder="you@company.com"
           class="w-full bg-nord-900 border border-nord-700 rounded-lg px-4 py-2.5 text-nord-200 placeholder-nord-600 focus:outline-none focus:border-frost-600 focus:ring-1 focus:ring-frost-600/30 transition-colors"
         />
-      </div>
-
-      <div>
-        <label for="subject" class="block text-sm font-medium text-nord-300 mb-1.5">
-          What are you working on?
-        </label>
-        <select
-          id="subject"
-          name="subject"
-          class="w-full bg-nord-900 border border-nord-700 rounded-lg px-4 py-2.5 text-nord-200 focus:outline-none focus:border-frost-600 focus:ring-1 focus:ring-frost-600/30 transition-colors"
-        >
-          <option value="AI Product Build">AI Product Build</option>
-          <option value="Local Hardware">Local Hardware (procurement / install)</option>
-          <option value="Architecture Consulting">Architecture Consulting</option>
-          <option value="Other">Other / General Question</option>
-        </select>
       </div>
 
       <div>

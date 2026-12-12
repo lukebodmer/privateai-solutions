@@ -38,25 +38,23 @@ async function contact(request, env) {
 
   const name = line(form.get('name'));
   const email = line(form.get('email'));
-  const topic = line(form.get('subject'));
   const message = (form.get('body') ?? '').trim();
 
-  if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return fail('Please give your name, a valid email address and a message.', 400);
+  if (!email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return fail('Please give a valid email address and a message.', 400);
   }
 
-  const subject = `Contact form: ${topic || 'General'} — ${name}`;
+  const subject = `Contact form — ${name || email}`;
   try {
     await env.CONTACT.send({
       to: DESTINATION,
       from: { email: FROM, name: 'Private AI Solutions' },
       replyTo: email,
       subject,
-      text: [`Name:  ${name}`, `Email: ${email}`, `Topic: ${topic || '—'}`, '', message].join('\n'),
+      text: [name ? `Name:  ${name}` : null, `Email: ${email}`, '', message].filter(Boolean).join('\n'),
       html: [
-        `<p><strong>Name:</strong> ${escape(name)}<br>`,
-        `<strong>Email:</strong> ${escape(email)}<br>`,
-        `<strong>Topic:</strong> ${escape(topic || '—')}</p>`,
+        name ? `<p><strong>Name:</strong> ${escape(name)}</p>` : '',
+        `<p><strong>Email:</strong> ${escape(email)}</p>`,
         `<p style="white-space:pre-wrap">${escape(message)}</p>`,
       ].join(''),
     });
