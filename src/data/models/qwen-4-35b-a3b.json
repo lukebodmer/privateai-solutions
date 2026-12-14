@@ -651,7 +651,7 @@
       "quote": "Qwen4-35B-A3B is an open source model from Alibaba. It ranks #40 of 76 models on the Coding Index with 1,109."
     },
     "hidden": {
-      "value": false,
+      "value": true,
       "source": null,
       "fetched": "2026-12-14",
       "verified_by": "neuman",

@@ -1226,3 +1226,4 @@
 {"date":"2026-12-14","entity":"model/qwen-4-35b-a3b","key":"benchmark.arena_agent_code","from":null,"to":"5 rows","by":"neuman","source":"https://arena.ai/leaderboard/agent/code/models/qwen4-35b-a3b-i3mi"}
 {"date":"2026-12-14","entity":"model/qwen-4-35b-a3b","key":"hidden","from":null,"to":true,"by":"luke","source":null}
 {"date":"2026-12-14","entity":"model/qwen-4-35b-a3b","key":"hidden","from":true,"to":false,"by":"neuman","source":null}
+{"date":"2026-12-14","entity":"model/qwen-4-35b-a3b","key":"hidden","from":false,"to":true,"by":"neuman","source":null}
