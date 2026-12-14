@@ -292,6 +292,14 @@ export const MODEL_FACT_SCHEMA: FactSchemaEntry[] = [
   { key: 'benchmark.arena_text_coding', type: 'number', writer: 'sync', description: 'Arena Text leaderboard, Coding category, style-controlled: an Elo-style rating from blind pairwise human votes on coding prompts.' },
   { key: 'benchmark.arena_text_legal', type: 'number', writer: 'sync', description: 'Arena Text leaderboard, Legal & Government category, style-controlled: an Elo-style rating from blind pairwise human votes on legal and government prompts.' },
   { key: 'benchmark.arena_text_science', type: 'number', writer: 'sync', description: 'Arena Text leaderboard, Life, Physical & Social Science category, style-controlled: an Elo-style rating from blind pairwise human votes on scientific prompts.' },
+  { key: 'benchmark.arena_agent_code', type: 'list', writer: 'agent', evidence: 'judgment', review_days: 30,
+    shape: { columns: [
+      { name: 'metric', type: 'string' },
+      { name: 'score', type: 'number' },
+      { name: 'rank', type: 'number' },
+      { name: 'of', type: 'number' },
+    ] },
+    description: 'Arena Agent leaderboard, Coding Index: the overall index and its four signal scores, each with its rank and the size of the ranked field. This is a different leaderboard from the Text Arena coding rating above; only models Arena has run through Agent Mode have rows.' },
 
   // Pricing — USD per million tokens, across the providers OpenRouter
   // routes to (sync-openrouter). Medians, so one cut-price or premium host

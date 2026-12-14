@@ -117,7 +117,7 @@
       "source": "https://www.exxactcorp.com/api/configurations/find?site=exx&filters=%7B%22mpn%22%3A%22VWS-158270643%22%7D&replaceRef=true",
       "fetched": "2026-11-18",
       "verified_by": "luke",
-      "verified_at": "2026-11-25",
+      "verified_at": "2026-12-14",
       "quote": "\"mpn\":\"VWS-158270643\",\"site\":\"exx\",\"status\":\"live\",\"isActive\":true,\"optimizedConfigurations\":{\"good\":{\"priceTotal\":\"$104,830.00\"}}",
       "snapshot_hash": "1a491d611f75d86dcc622dc871819a2e2c11b0228cf1c9aea4b91f2b63a73ce1",
       "snapshot_ext": "json"

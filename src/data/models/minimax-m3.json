@@ -418,21 +418,21 @@
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 98,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "556feb7af3e5f77d18c778b21e029c0927317d84d98840a2262492b853044b9d",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "db5084fa6f3e7cecac15b391c2fc0cd1dd83bb4e074ddbee4c0ad3bdd52967ad",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 1.36,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "c371912f80dc04210c729aaa665a95042f49212358767381d176c37518fa8075",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "db5084fa6f3e7cecac15b391c2fc0cd1dd83bb4e074ddbee4c0ad3bdd52967ad",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {

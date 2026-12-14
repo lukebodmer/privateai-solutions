@@ -390,30 +390,30 @@
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.605,
+      "value": 0.5813,
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "8fc72a856b75d32b1806c45baef58448d1d036bfc0e0ff34004b321250beb6fc",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "ee65b12fa40b1f4226d5bdcb0c65995f1f1f0f50544892ff55c92428fe6fdbe7",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 68,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/qwen3-8-27b",
-      "fetched": "2026-12-07",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-07",
-      "snapshot_hash": "db4f86cb64bb8fad1a18023ed7c287c20065c6b8628405cec660e1928eb87090",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "db5084fa6f3e7cecac15b391c2fc0cd1dd83bb4e074ddbee4c0ad3bdd52967ad",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 3.09,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/qwen3-8-27b",
-      "fetched": "2026-12-05",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-05",
-      "snapshot_hash": "835076cb9f5f8ee550f706e3eaf6e988445be63ef2edb34dc37e3afc930d6f55",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "db5084fa6f3e7cecac15b391c2fc0cd1dd83bb4e074ddbee4c0ad3bdd52967ad",
       "snapshot_ext": "json"
     },
     "snapshot.huggingface_card": {
@@ -471,12 +471,12 @@
       "snapshot_ext": "html"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.05,
+      "value": 0.047,
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-07",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-07",
-      "snapshot_hash": "718d07cc9b96871c73e9e3db5ebc69cb16761f8043c7519deab7368b243902aa",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "ee65b12fa40b1f4226d5bdcb0c65995f1f1f0f50544892ff55c92428fe6fdbe7",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -497,12 +497,12 @@
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 0.338,
+      "value": 0.3575,
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-07",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-07",
-      "snapshot_hash": "718d07cc9b96871c73e9e3db5ebc69cb16761f8043c7519deab7368b243902aa",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "5bbe7edafa495df26420d2549cd4d3655becffd891f44c88badc1222de3d6868",
       "snapshot_ext": "json"
     },
     "providers": {
@@ -510,7 +510,7 @@
         {
           "provider": "Chutes",
           "quantization": "fp8",
-          "input": 0.034,
+          "input": 0.06,
           "output": 1.25,
           "cached_input": 0.0163,
           "context_length": 262144
@@ -548,19 +548,27 @@
           "context_length": 262144
         },
         {
-          "provider": "Reka",
-          "quantization": "fp8",
+          "provider": "ModelRun",
+          "quantization": "fp4",
           "input": 0.2,
-          "output": 1.5,
-          "cached_input": 0.04,
+          "output": 1.4,
+          "cached_input": 0.02,
           "context_length": 262144
         },
         {
           "provider": "PrimeIntellect",
           "quantization": "fp8",
-          "input": 0.06,
-          "output": 1.95,
-          "cached_input": 0.05,
+          "input": 0.057,
+          "output": 1.843,
+          "cached_input": 0.047,
+          "context_length": 262144
+        },
+        {
+          "provider": "Reka",
+          "quantization": "fp8",
+          "input": 0.2,
+          "output": 1.5,
+          "cached_input": 0.04,
           "context_length": 262144
         },
         {
@@ -601,14 +609,6 @@
           "input": 0.04,
           "output": 2.3,
           "cached_input": 0.02,
-          "context_length": 262144
-        },
-        {
-          "provider": "ModelRun",
-          "quantization": "fp4",
-          "input": 0.2,
-          "output": 1.85,
-          "cached_input": 0.09,
           "context_length": 262144
         },
         {
@@ -693,10 +693,10 @@
         }
       ],
       "source": "https://openrouter.ai/qwen/qwen3.8-27b",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "8fc72a856b75d32b1806c45baef58448d1d036bfc0e0ff34004b321250beb6fc",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "ee65b12fa40b1f4226d5bdcb0c65995f1f1f0f50544892ff55c92428fe6fdbe7",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {

@@ -203,48 +203,48 @@
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 1.025,
+      "value": 1,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "62d073a18fef38dba95825dada76545e81eddac3864d85e3f540df1f6cadfb81",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "e49890650a4704e6ea7419865c2ce0a74483268d9d226a3f7698e9113731a00f",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 3.76,
+      "value": 3.5,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "62d073a18fef38dba95825dada76545e81eddac3864d85e3f540df1f6cadfb81",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "e49890650a4704e6ea7419865c2ce0a74483268d9d226a3f7698e9113731a00f",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 1.505,
+      "value": 1.3975,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "62d073a18fef38dba95825dada76545e81eddac3864d85e3f540df1f6cadfb81",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "e49890650a4704e6ea7419865c2ce0a74483268d9d226a3f7698e9113731a00f",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
-      "value": 90.88,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/glm-5-3",
-      "fetched": "2026-11-26",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-11-26",
-      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "db5084fa6f3e7cecac15b391c2fc0cd1dd83bb4e074ddbee4c0ad3bdd52967ad",
       "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
-      "value": 1.81,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/glm-5-3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "556feb7af3e5f77d18c778b21e029c0927317d84d98840a2262492b853044b9d",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "db5084fa6f3e7cecac15b391c2fc0cd1dd83bb4e074ddbee4c0ad3bdd52967ad",
       "snapshot_ext": "json"
     },
     "snapshot.huggingface_card": {
@@ -302,12 +302,12 @@
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.1648,
+      "value": 0.154,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "62d073a18fef38dba95825dada76545e81eddac3864d85e3f540df1f6cadfb81",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "e49890650a4704e6ea7419865c2ce0a74483268d9d226a3f7698e9113731a00f",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -328,12 +328,12 @@
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 0.2625,
+      "value": 0.3824,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-12",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "62d073a18fef38dba95825dada76545e81eddac3864d85e3f540df1f6cadfb81",
+      "verified_at": "2026-12-12",
+      "snapshot_hash": "521cf9bedec0a95f654293201455b0befd2b991b29051bca7ac4272ce76aaf53",
       "snapshot_ext": "json"
     },
     "providers": {
@@ -341,9 +341,9 @@
         {
           "provider": "Relace",
           "quantization": "fp4",
-          "input": 0.25,
-          "output": 0.3,
-          "cached_input": 0.14,
+          "input": 0.0698,
+          "output": 1.32,
+          "cached_input": 0.0703,
           "context_length": 1048576
         },
         {
@@ -376,7 +376,15 @@
           "input": 0.5,
           "output": 1.5,
           "cached_input": 0.03,
-          "context_length": 1000000
+          "context_length": 1048576
+        },
+        {
+          "provider": "Nex AGI",
+          "quantization": "fp8",
+          "input": 0.49,
+          "output": 1.54,
+          "cached_input": 0.091,
+          "context_length": 1024000
         },
         {
           "provider": "Doubleword",
@@ -416,6 +424,22 @@
           "input": 0.6,
           "output": 1.8,
           "cached_input": 0.1,
+          "context_length": 1048576
+        },
+        {
+          "provider": "InferenceNet",
+          "quantization": "fp4",
+          "input": 0.32,
+          "output": 2.8,
+          "cached_input": 0.064,
+          "context_length": 1048576
+        },
+        {
+          "provider": "InferenceNet",
+          "quantization": "fp4",
+          "input": 0.32,
+          "output": 2.8,
+          "cached_input": 0.064,
           "context_length": 1048576
         },
         {
@@ -459,35 +483,19 @@
           "context_length": 1044480
         },
         {
-          "provider": "InferenceNet",
-          "quantization": "fp4",
-          "input": 0.32,
-          "output": 3.78,
-          "cached_input": 0.064,
-          "context_length": 1048576
-        },
-        {
-          "provider": "InferenceNet",
-          "quantization": "fp4",
-          "input": 0.32,
-          "output": 3.78,
-          "cached_input": 0.064,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Inceptron",
-          "quantization": "fp4",
-          "input": 1,
-          "output": 1.8,
-          "cached_input": 0.1615,
-          "context_length": 1048576
-        },
-        {
           "provider": "Makora",
           "quantization": "fp4",
           "input": 1,
           "output": 1.8,
           "cached_input": 0.26,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Inceptron",
+          "quantization": "fp4",
+          "input": 0.8,
+          "output": 2.535,
+          "cached_input": 0.0926,
           "context_length": 1048576
         },
         {
@@ -740,10 +748,10 @@
         }
       ],
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "62d073a18fef38dba95825dada76545e81eddac3864d85e3f540df1f6cadfb81",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "e49890650a4704e6ea7419865c2ce0a74483268d9d226a3f7698e9113731a00f",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {

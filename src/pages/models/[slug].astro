@@ -132,6 +132,15 @@ const pricingSource = fact(model, 'pricing.blended_per_m_usd')?.source ?? 'https
 const speedTps = factNum(model, 'speed.output_tokens_per_second');
 const speedTtft = factNum(model, 'speed.time_to_first_token_seconds');
 
+interface ArenaAgentRow {
+  metric: string;
+  score: number;
+  rank: number;
+  of: number;
+}
+const arenaAgent = factValue<ArenaAgentRow[]>(model, 'benchmark.arena_agent_code') ?? [];
+const arenaAgentSource = fact(model, 'benchmark.arena_agent_code')?.source ?? null;
+
 function fmtUsd(v: number | null): string {
   if (v === null) return '—';
   if (v < 1) return '$' + v.toFixed(3);
@@ -268,6 +277,46 @@ function fmtUsd(v: number | null): string {
     <!-- Benchmarks — same grid as the models index, with this model highlighted -->
     <h2 class="text-lg font-semibold text-nord-100 mb-3">Benchmarks</h2>
     <BenchmarkGrid highlightSlug={model.slug} />
+
+    <!-- Arena Agent — Coding. Separate from the Text Arena tiles above: this
+         leaderboard scores models on real Agent Mode coding sessions, not
+         blind pairwise votes on text prompts. -->
+    {arenaAgent.length > 0 && (
+      <section class="mb-8">
+        <div class="flex items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold text-nord-100">Arena Agent — Coding</h2>
+          {arenaAgentSource && (
+            <a href={arenaAgentSource} target="_blank" rel="noopener noreferrer"
+              class="text-xs text-frost-400 hover:underline whitespace-nowrap">arena.ai ↗</a>
+          )}
+        </div>
+        <p class="text-xs text-nord-600 mb-3">
+          Arena's Coding Index from real Agent Mode sessions: task completion, user
+          sentiment, steerability and bash reliability. This is a separate leaderboard
+          from the Text Arena tiles above.
+        </p>
+        <div class="overflow-hidden rounded-lg border border-nord-800">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-nord-500 text-xs text-left">
+                <th class="pt-3 pb-2 pr-4 pl-3">Metric</th>
+                <th class="pt-3 pb-2 pr-4">Score</th>
+                <th class="pt-3 pb-2 pr-3">Rank</th>
+              </tr>
+            </thead>
+            <tbody class="text-nord-300">
+              {arenaAgent.map(row => (
+                <tr class="border-t border-nord-800">
+                  <td class="py-2 pr-4 pl-3">{row.metric}</td>
+                  <td class="py-2 pr-4 font-mono tabular-nums">{row.score.toLocaleString()}</td>
+                  <td class="py-2 pr-3 font-mono tabular-nums text-nord-500">#{row.rank} of {row.of}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
 
     <!-- Builds that run it -->
     {runsOn.length > 0 && (

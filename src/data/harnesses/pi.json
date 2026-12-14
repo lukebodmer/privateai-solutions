@@ -33,18 +33,18 @@
         },
         {
           "name": "HTML",
-          "percent": 2.3
+          "percent": 2.2
         },
         {
           "name": "Other",
-          "percent": 5.5
+          "percent": 5.7
         }
       ],
       "source": "https://github.com/earendil-works/pi",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-13",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "e7b050d178d29edb986528a3b4477a0704954dc604cc18c3619d5465ff78f79b",
+      "verified_at": "2026-12-13",
+      "snapshot_hash": "6c6f498c896eb472c2506e1f693adee696afb16f6f95f0d65072f591e84642de",
       "snapshot_ext": "json"
     },
     "my_take": {

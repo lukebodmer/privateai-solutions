@@ -1,0 +1,662 @@
+{
+  "name": "Qwen 4 35B A3B",
+  "slug": "qwen-4-35b-a3b",
+  "facts": {
+    "distribution": {
+      "value": "open",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "This repository contains model weights and configuration files for the post-trained model in the Hugging Face Transformers format.",
+      "snapshot_hash": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "snapshot_ext": "txt"
+    },
+    "snapshot.official_announcement": {
+      "value": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+      "source": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Qwen4-35B-A3B is the open-source version from the latest flagship series of the Qwen (Tongyi Qianwen) family, released in December 2026.",
+      "snapshot_hash": "0587fd8645e82944f5a9812245318dccf6e6d11281cf767685df515bda3097be",
+      "snapshot_ext": "html"
+    },
+    "released": {
+      "value": "2026-12-04",
+      "source": "https://github.com/QwenLM/Qwen4",
+      "fetched": "2026-12-14",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-14",
+      "quote": "2026-12-04: Qwen4-35B-A3B is now available on",
+      "snapshot_hash": "9e831709a2c143d2196d88e3bf87e8241638c4a31dcd4026eb21513c1b0f7d01",
+      "snapshot_ext": "html"
+    },
+    "parameters_b": {
+      "value": 35,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "fetched": "2026-12-14",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-14",
+      "quote": "Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP",
+      "snapshot_hash": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "snapshot_ext": "txt"
+    },
+    "parameters_active_b": {
+      "value": 3,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "fetched": "2026-12-14",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-14",
+      "quote": "Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP",
+      "snapshot_hash": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "snapshot_ext": "txt"
+    },
+    "snapshot.huggingface_card": {
+      "value": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Type: Causal Language Model with Vision Encoder",
+      "snapshot_hash": "ad9ebfff1e6e9a061572bb5bc01e2f0f61c5880a2455084233315a83d79115c5",
+      "snapshot_ext": "html"
+    },
+    "snapshot.hf_config": {
+      "value": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "\"model_type\": \"qwen4_moe\"",
+      "snapshot_hash": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "snapshot_ext": "txt"
+    },
+    "snapshot.github": {
+      "value": "https://github.com/QwenLM/Qwen4",
+      "source": "https://github.com/QwenLM/Qwen4",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Qwen4 is the foundation model developed by Qwen Team, Alibaba Group.",
+      "snapshot_hash": "9e831709a2c143d2196d88e3bf87e8241638c4a31dcd4026eb21513c1b0f7d01",
+      "snapshot_ext": "html"
+    },
+    "family": {
+      "value": "Qwen4",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Qwen4 features the following enhancement",
+      "snapshot_hash": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "snapshot_ext": "txt"
+    },
+    "company_slug": {
+      "value": "alibaba",
+      "source": "https://github.com/QwenLM/Qwen4",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Qwen4 is the foundation model developed by Qwen Team, Alibaba Group.",
+      "snapshot_hash": "9e831709a2c143d2196d88e3bf87e8241638c4a31dcd4026eb21513c1b0f7d01",
+      "snapshot_ext": "html"
+    },
+    "kv_cache_bytes_per_token_published": {
+      "value": null,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "the architecture delivers outstanding efficiency in long-sequence scenarios — with faster inference and a drastically reduced cache footprint",
+      "snapshot_hash": "ad9ebfff1e6e9a061572bb5bc01e2f0f61c5880a2455084233315a83d79115c5",
+      "snapshot_ext": "html"
+    },
+    "license": {
+      "value": "Apache 2.0",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/LICENSE",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Licensed under the Apache License, Version 2.0",
+      "snapshot_hash": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "snapshot_ext": "txt"
+    },
+    "license_commercial": {
+      "value": true,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/LICENSE",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "no-charge, royalty-free, irrevocable copyright license",
+      "snapshot_hash": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "snapshot_ext": "txt"
+    },
+    "supports_tools": {
+      "value": true,
+      "source": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "You can use Function Calling to enable the models to interact with the external world by integrating tools.",
+      "snapshot_hash": "0587fd8645e82944f5a9812245318dccf6e6d11281cf767685df515bda3097be",
+      "snapshot_ext": "html"
+    },
+    "supports_vision": {
+      "value": true,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Type: Causal Language Model with Vision Encoder",
+      "snapshot_hash": "eed00fb5a379276532f6441312e56ef0d80d1c51d429e72a1438cec40048db42",
+      "snapshot_ext": "txt"
+    },
+    "supports_structured_output": {
+      "value": true,
+      "source": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Use structured output to ensure that the model outputs standard JSON strings.",
+      "snapshot_hash": "0587fd8645e82944f5a9812245318dccf6e6d11281cf767685df515bda3097be",
+      "snapshot_ext": "html"
+    },
+    "aa_id": {
+      "value": "1a71372e-1a52-40ea-a1c2-6b67b5790700",
+      "source": "https://artificialanalysis.ai/api/v2/language/models/free",
+      "fetched": "2026-12-14",
+      "verified_by": "luke",
+      "verified_at": "2026-12-14",
+      "quote": "Qwen4 35B A3B (High)"
+    },
+    "arena_name": {
+      "value": null,
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+      "fetched": "2026-12-14",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-14",
+      "quote": "No Qwen4 35B A3B entry in the Arena Text leaderboard (checked 2026-12-14)."
+    },
+    "native_size_gb": {
+      "value": 113.6,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "architecture.type": {
+      "value": "moe",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "architecture.experts": {
+      "value": 256,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "context_length": {
+      "value": 1048576,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "kv_cache_bytes_per_token": {
+      "value": 20480,
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "snapshot.unsloth_gguf": {
+      "value": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "quantizations_unsloth": {
+      "value": [
+        {
+          "name": "UD-IQ1_S",
+          "size_gb": 21.3
+        },
+        {
+          "name": "UD-IQ1_M",
+          "size_gb": 22.3
+        },
+        {
+          "name": "UD-IQ2_XXS",
+          "size_gb": 23.4
+        },
+        {
+          "name": "UD-IQ2_XS",
+          "size_gb": 24.5
+        },
+        {
+          "name": "UD-IQ2_S",
+          "size_gb": 25.5
+        },
+        {
+          "name": "UD-IQ2_M",
+          "size_gb": 26.6
+        },
+        {
+          "name": "UD-Q2_K_XL",
+          "size_gb": 27.7
+        },
+        {
+          "name": "UD-IQ3_XXS",
+          "size_gb": 28.7
+        },
+        {
+          "name": "UD-IQ3_S",
+          "size_gb": 29.8
+        },
+        {
+          "name": "UD-Q3_K_XL",
+          "size_gb": 30.9
+        },
+        {
+          "name": "UD-IQ4_XS",
+          "size_gb": 32
+        },
+        {
+          "name": "UD-IQ4_NL",
+          "size_gb": 33.1
+        },
+        {
+          "name": "UD-Q4_K_S",
+          "size_gb": 34.2
+        },
+        {
+          "name": "UD-Q4_K_M",
+          "size_gb": 35.2
+        },
+        {
+          "name": "UD-Q4_K_XL",
+          "size_gb": 36.2
+        },
+        {
+          "name": "UD-Q5_K_S",
+          "size_gb": 41.3
+        },
+        {
+          "name": "UD-Q5_K_M",
+          "size_gb": 42.4
+        },
+        {
+          "name": "UD-Q5_K_XL",
+          "size_gb": 43.2
+        },
+        {
+          "name": "UD-Q6_K",
+          "size_gb": 50.9
+        },
+        {
+          "name": "UD-Q6_K_XL",
+          "size_gb": 52.2
+        },
+        {
+          "name": "Q8_0",
+          "size_gb": 60
+        },
+        {
+          "name": "UD-Q8_K_XL",
+          "size_gb": 62.3
+        },
+        {
+          "name": "BF16",
+          "size_gb": 112.8
+        }
+      ],
+      "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "snapshot.bartowski_gguf": {
+      "value": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+      "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "quantizations_bartowski": {
+      "value": [
+        {
+          "name": "IQ1_M",
+          "size_gb": 21.8
+        },
+        {
+          "name": "IQ2_XS",
+          "size_gb": 23.6
+        },
+        {
+          "name": "IQ2_S",
+          "size_gb": 24.5
+        },
+        {
+          "name": "IQ2_M",
+          "size_gb": 25.5
+        },
+        {
+          "name": "Q2_K",
+          "size_gb": 26.3
+        },
+        {
+          "name": "IQ3_XXS",
+          "size_gb": 27.9
+        },
+        {
+          "name": "IQ3_XS",
+          "size_gb": 28.6
+        },
+        {
+          "name": "Q3_K_S",
+          "size_gb": 28.6
+        },
+        {
+          "name": "Q3_K_M",
+          "size_gb": 29.7
+        },
+        {
+          "name": "Q3_K_L",
+          "size_gb": 30.5
+        },
+        {
+          "name": "IQ3_M",
+          "size_gb": 31.5
+        },
+        {
+          "name": "IQ4_XS",
+          "size_gb": 32.2
+        },
+        {
+          "name": "Q4_0",
+          "size_gb": 32.2
+        },
+        {
+          "name": "IQ4_NL",
+          "size_gb": 34.7
+        },
+        {
+          "name": "Q4_1",
+          "size_gb": 35.5
+        },
+        {
+          "name": "Q4_K_S",
+          "size_gb": 35.8
+        },
+        {
+          "name": "Q4_K_M",
+          "size_gb": 37.3
+        },
+        {
+          "name": "Q4_K_L",
+          "size_gb": 39
+        },
+        {
+          "name": "Q5_K_S",
+          "size_gb": 41.2
+        },
+        {
+          "name": "Q5_K_M",
+          "size_gb": 43.1
+        },
+        {
+          "name": "Q6_K_S",
+          "size_gb": 52
+        },
+        {
+          "name": "Q6_K",
+          "size_gb": 53.3
+        },
+        {
+          "name": "Q6_K_L",
+          "size_gb": 54.9
+        },
+        {
+          "name": "Q8_0",
+          "size_gb": 60
+        },
+        {
+          "name": "bf16",
+          "size_gb": 112.8
+        }
+      ],
+      "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "benchmark.aa_intelligence_index": {
+      "value": 23,
+      "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "speed.output_tokens_per_second": {
+      "value": null,
+      "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "speed.time_to_first_token_seconds": {
+      "value": null,
+      "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "pricing.input_per_m_usd": {
+      "value": 0.06,
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "pricing.output_per_m_usd": {
+      "value": 0.36,
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "pricing.cached_input_per_m_usd": {
+      "value": 0.003,
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "pricing.blended_per_m_usd": {
+      "value": 0.135,
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "pricing.blended_min_per_m_usd": {
+      "value": 0.054,
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "providers": {
+      "value": [
+        {
+          "provider": "Darkbloom",
+          "quantization": "int4",
+          "input": 0.024,
+          "output": 0.144,
+          "cached_input": 0.0012,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Chutes",
+          "quantization": "fp4",
+          "input": 0.029,
+          "output": 0.175,
+          "cached_input": 0.0014,
+          "context_length": 1048576
+        },
+        {
+          "provider": "PrimeIntellect",
+          "quantization": "fp8",
+          "input": 0.03,
+          "output": 0.18,
+          "cached_input": 0.0015,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Venice",
+          "quantization": "fp8",
+          "input": 0.04,
+          "output": 0.3,
+          "cached_input": null,
+          "context_length": 500000
+        },
+        {
+          "provider": "Makora",
+          "quantization": "fp4",
+          "input": 0.06,
+          "output": 0.35,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "AkashML",
+          "quantization": "fp8",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Alibaba",
+          "quantization": "unknown",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1000000
+        },
+        {
+          "provider": "DeepInfra",
+          "quantization": "fp4",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Featherless",
+          "quantization": "bf16",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Io Net",
+          "quantization": "fp8",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 262144
+        },
+        {
+          "provider": "Modal",
+          "quantization": "fp8",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Morph",
+          "quantization": "fp8",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "PrimeIntellect",
+          "quantization": "fp8",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "PrimeIntellect",
+          "quantization": "fp8",
+          "input": 0.12,
+          "output": 0.72,
+          "cached_input": 0.006,
+          "context_length": 1048576
+        }
+      ],
+      "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "fetched": "2026-12-14",
+      "verified_by": "auto",
+      "verified_at": "2026-12-14"
+    },
+    "benchmark.arena_agent_code": {
+      "value": [
+        {
+          "metric": "Coding Index",
+          "score": 1109,
+          "rank": 40,
+          "of": 76
+        },
+        {
+          "metric": "Task Completion",
+          "score": 1143,
+          "rank": 45,
+          "of": 76
+        },
+        {
+          "metric": "Praise vs Complaint",
+          "score": 1046,
+          "rank": 47,
+          "of": 76
+        },
+        {
+          "metric": "Steerability",
+          "score": 1154,
+          "rank": 33,
+          "of": 76
+        },
+        {
+          "metric": "Bash Reliability",
+          "score": 1073,
+          "rank": 50,
+          "of": 76
+        }
+      ],
+      "source": "https://arena.ai/leaderboard/agent/code/models/qwen4-35b-a3b-i3mi",
+      "fetched": "2026-12-14",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-14",
+      "quote": "Qwen4-35B-A3B is an open source model from Alibaba. It ranks #40 of 76 models on the Coding Index with 1,109."
+    },
+    "hidden": {
+      "value": false,
+      "source": null,
+      "fetched": "2026-12-14",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-14"
+    }
+  },
+  "references": []
+}
