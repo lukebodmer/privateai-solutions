@@ -129,6 +129,13 @@
 .table-caption {
   @apply mb-1 mt-3 px-3 text-center text-sm font-medium text-nord-200;
 }
+/* A caveat under a chart or table, in the caption's voice. */
+.panel-note {
+  @apply mt-4 border-t border-nord-800/60 pt-3 text-left text-[11px] leading-relaxed text-nord-500;
+}
+.table-panel .panel-note {
+  @apply px-3;
+}
 
 /* Example task cards: a native disclosure so the prose stays short. */
 .task-card {

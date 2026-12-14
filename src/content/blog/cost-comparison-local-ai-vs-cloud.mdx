@@ -15,7 +15,7 @@ import ServerScaleViewer from '../../components/ServerScaleViewer.astro';
 | Option | Three years |
 | --- | --- |
 | Claude Enterprise (Sonnet 5.5 - Opus 5.5) | $2,962,700 – $3,417,100 |
-| ChatGPT Enterprise (Sol 6.2 - Astra 6.2) | $334,900 – $1,353,300 |
+| ChatGPT Enterprise (Sol 6.2 - Astra 6.3) | $334,900 – $1,822,900 |
 | AWS rental (EC2 up front - On demand) | $632,600 – $1,670,600 |
 | Local AI (8xA100 - 8x H200) | $137,700 – $332,600 |
 
@@ -119,6 +119,12 @@ I'll use the <em>Token Usage per Task</em> benchmark from Artificial Analysis
 </div>
 
 <div class="usage-row">
+<div class="usage-head"><span class="model">GPT-6.3 Astra</span><span class="usage-meta"><span class="usage-total">6.58M tokens</span><span class="usage-mult">0.39&times;</span></span></div>
+<div class="usage-track"><span class="usage-fill" style="width: 24.9%"><span class="seg seg-input" style="width: 84.2%"></span><span class="seg seg-cache" style="width: 15.3%"></span><span class="seg seg-output" style="width: 0.6%"></span></span></div>
+<p class="usage-nums"><span>5,536,847 input</span><span>1,003,956 cached</span><span>36,582 output</span></p>
+</div>
+
+<div class="usage-row">
 <div class="usage-head"><span class="model">GPT-6.2 Astra</span><span class="usage-meta"><span class="usage-total">4.7M tokens</span><span class="usage-mult">0.28&times;</span></span></div>
 <div class="usage-track"><span class="usage-fill" style="width: 17.7%"><span class="seg seg-input" style="width: 2.8%"></span><span class="seg seg-cache" style="width: 96.2%"></span><span class="seg seg-output" style="width: 0.9%"></span></span></div>
 <p class="usage-nums"><span>132,479 input</span><span>4,489,946 cached</span><span>43,025 output</span></p>
@@ -130,6 +136,7 @@ I'll use the <em>Token Usage per Task</em> benchmark from Artificial Analysis
 <p class="usage-nums"><span>136,087 input</span><span>4,078,420 cached</span><span>40,415 output</span></p>
 </div>
 
+<p class="panel-note">One caveat on the chart above. GPT-6.3 Astra&rsquo;s measurement looks like it caught a cache failure in the harness: 1.0M of its 6.5M input tokens per task came back cached, against 4.5M of 4.6M for GPT-6.2 Astra. That inflates its uncached input, and with it its cost, by about seven times. So we price this model from cost per task instead: $6.20 a task, where its tokens would give $46.16. The substitution is safe because the two methods agree closely for every other model we price: cost per task against tokens &times; API prices is $12.61 against $11.69 for Opus 5.5, $11.40 against $10.13 for Sonnet 5.5, $5.12 against $4.58 for GPT-6.2 Astra, and $1.22 against $1.08 for GPT-6.2 Sol.</p>
 </div>
 
 <div class="explainer">
@@ -192,6 +199,7 @@ hypothetical team will have the following token usage:
 | <span class="model">DeepSeek V4.1 Flash 1017</span> | 2.55B | 130.9B | 860M | 134.3B |
 | <span class="model">Claude Opus 5.5</span> | 5.03B | 120.4B | 2.50B | 127.9B |
 | <span class="model">Claude Sonnet 5.5</span> | 8.53B | 199.3B | 4.46B | 212.2B |
+| <span class="model">GPT-6.3 Astra</span> | 44.6B | 8.08B | 294M | 52.9B |
 | <span class="model">GPT-6.2 Astra</span> | 1.07B | 36.1B | 346M | 37.6B |
 | <span class="model">GPT-6.2 Sol</span> | 1.10B | 32.8B | 325M | 34.3B |
 
@@ -213,6 +221,7 @@ The following prices come directly from the companies' websites
 | Anthropic | <span class="model">Claude Opus 5.5</span> | $4.00/M | $0.20/M | $5.00/M (5 min), $8.00/M (1 hour) | $20.00/M |
 | Anthropic | <span class="model">Claude Sonnet 5.5</span> | $2.00/M | $0.10/M | $2.50/M (5 min), $4.00/M (1 hour) | $10.00/M |
 | OpenAI | <span class="model">GPT-6.2 Sol</span> | $2.00/M | $0.10/M | $2.50/M (30 min), $5.00/M (12 hours) | $10.00/M |
+| OpenAI | <span class="model">GPT-6.3 Astra</span> | $8.00/M | $0.40/M | $10.00/M (30 min), $20.00/M (12 hours) | $40.00/M |
 | OpenAI | <span class="model">GPT-6.2 Astra</span> | $8.00/M | $0.40/M | $10.00/M (30 min), $20.00/M (12 hours) | $40.00/M |
 
 </div>
@@ -238,8 +247,11 @@ browsers and file systems, we get the following estimates.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <span class="model">Claude Opus 5.5</span> | $20,125 | $24,085 | $49,983 | $94,193 | $600 | $126 | $94,919 | $3,417,100 |
 | <span class="model">Claude Sonnet 5.5</span> | $17,061 | $19,926 | $44,584 | $81,571 | $600 | $126 | $82,297 | $2,962,700 |
+| <span class="model">GPT-6.3 Astra</span> | — | — | — | $49,910 | $600 | $126 | $50,636 | $1,822,900 |
 | <span class="model">GPT-6.2 Astra</span> | $8,537 | $14,466 | $13,863 | $36,866 | $600 | $126 | $37,592 | $1,353,300 |
 | <span class="model">GPT-6.2 Sol</span> | $2,191 | $3,283 | $3,253 | $8,727 | $450 | $126 | $9,304 | $334,900 |
+
+<p class="panel-note">GPT-6.3 Astra is priced from Artificial Analysis&rsquo;s cost per task ($6.20) rather than from its token usage, for the cache reason above (see the Token Usage per Task table footer), so its Input, Cached and Output columns are blank. Every other row is that model&rsquo;s monthly tokens &times; the API prices above.</p>
 
 </div>
 
@@ -331,7 +343,7 @@ folks.</p>
 | Provider | Lower bound | Upper bound |
 | --- | --- | --- |
 | Anthropic | <span class="model">Sonnet 5.5</span>: $2,962,700 | <span class="model">Opus 5.5</span>: $3,417,100 |
-| OpenAI | <span class="model">GPT-6.2 Sol</span>: $334,900 | <span class="model">GPT-6.2 Astra</span>: $1,353,300 |
+| OpenAI | <span class="model">GPT-6.2 Sol</span>: $334,900 | <span class="model">GPT-6.3 Astra</span>: $1,822,900 |
 
 </div>
 
@@ -467,7 +479,7 @@ change on a whim, tailoring your AI to your needs, owning physical compute,
 etc. etc.) Local LLM is still the clear winner.
 
 I should address a criticism that is sure to arise. Here I've compared
-<span class="model">DeepSeek V4.1 Flash 1017</span> to <span class="model">Opus 5.5</span> and <span class="model">GPT-6.2 Sol</span>. Some people will point
+<span class="model">DeepSeek V4.1 Flash 1017</span> to <span class="model">Opus 5.5</span> and <span class="model">GPT-6.3 Astra</span>. Some people will point
 out that DeepSeek's model doesn't benchmark quite as high as Anthropic's and
 Claude's models. While this is true, I think there are two clear rebuttals here: 1. Benchmarks are
 fallible and can be gamed. 2. After using all of each of these
