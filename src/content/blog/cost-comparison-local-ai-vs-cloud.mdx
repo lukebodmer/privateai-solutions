@@ -1,6 +1,6 @@
 ---
 title: "Cost comparison of Local AI vs Cloud"
-description: "We calculated the cost of running local AI vs Cloud prices for a team of 30 for three years. Not only is local AI better, safer, private, and you own it, its also cheaper."
+description: "We calculated the cost of running local AI vs Cloud prices for a team of 30 for three years. Below is a financial comparison of buying and owning a computer to run local AI, or renting AI from the cloud."
 date: 2026-12-05
 tags: ["cost", "local AI", "cloud", "hardware"]
 draft: false
@@ -14,8 +14,8 @@ import ServerScaleViewer from '../../components/ServerScaleViewer.astro';
 
 | Option | Three years |
 | --- | --- |
-| Claude Enterprise (Sonnet 5.5 - Opus 5.5) | $2,962,700 – $3,417,100 |
-| ChatGPT Enterprise (Sol 6.2 - Astra 6.3) | $334,900 – $1,822,900 |
+| Claude Enterprise (Sonnet 5.5 - Opus 5.5) | $2,963,400 – $3,415,900 |
+| ChatGPT Enterprise (Sol 6.2 - Astra 6.3) | $335,000 – $1,817,900 |
 | AWS rental (EC2 up front - On demand) | $632,600 – $1,670,600 |
 | Local AI (8xA100 - 8x H200) | $137,700 – $332,600 |
 
@@ -52,28 +52,28 @@ To start we'll need to define our average hypothetical team member.
 <p class="profile-total">204M <span>tokens per day</span></p>
 <dl class="profile-stats">
 <div><dt>input</dt><dd>3.9M</dd></div>
-<div><dt>cached input</dt><dd>198.5M</dd></div>
+<div><dt>cached input</dt><dd>198.4M</dd></div>
 <div><dt>output</dt><dd>1.3M</dd></div>
 <div><dt>tasks per day</dt><dd>12.2</dd></div>
 </dl>
 </div>
 
 <div class="period-panel period-panel--month">
-<p class="profile-total">4.49B <span>tokens per month</span></p>
+<p class="profile-total">4.48B <span>tokens per month</span></p>
 <dl class="profile-stats">
-<div><dt>input</dt><dd>85.8M</dd></div>
+<div><dt>input</dt><dd>85.1M</dd></div>
 <div><dt>cached input</dt><dd>4.37B</dd></div>
-<div><dt>output</dt><dd>28.6M</dd></div>
+<div><dt>output</dt><dd>28.7M</dd></div>
 <div><dt>tasks per month</dt><dd>268</dd></div>
 </dl>
 </div>
 
 <div class="period-panel period-panel--year">
-<p class="profile-total">53.9B <span>tokens per year</span></p>
+<p class="profile-total">53.7B <span>tokens per year</span></p>
 <dl class="profile-stats">
-<div><dt>input</dt><dd>1.03B</dd></div>
+<div><dt>input</dt><dd>1.02B</dd></div>
 <div><dt>cached input</dt><dd>52.4B</dd></div>
-<div><dt>output</dt><dd>343M</dd></div>
+<div><dt>output</dt><dd>344M</dd></div>
 <div><dt>tasks per year</dt><dd>3,221</dd></div>
 </dl>
 </div>
@@ -85,7 +85,7 @@ To start we'll need to define our average hypothetical team member.
 
 The average team member profile, shown above, was made by averaging our own token
 data from our team. Most of the work we do with AI is developing local AI
-solutions in [Neuman](/), building solutions for clients, and business admin work.
+solutions like [Neuman](/), building solutions for clients, and business admin work.
 This should be similar to a start up, research group, law firm, or a health clinic.
 
 Our team has been frequently using <span class="model">DeepSeek V4.1 Flash</span>, a great
@@ -188,7 +188,7 @@ and that's what we'll be using it for.
 </div>
 
 At 12.2 tasks per person per day, 22 working days a month and 30 people, the team
-runs 8,050 tasks a month. Using the tokens per task metric, we estimate our
+runs 8,052 tasks a month. Using the tokens per task metric, we estimate our
 hypothetical team will have the following token usage:
 
 <div class="table-panel">
@@ -196,11 +196,11 @@ hypothetical team will have the following token usage:
 
 | Model | Input | Cached | Output | Total |
 | --- | --- | --- | --- | --- |
-| <span class="model">DeepSeek V4.1 Flash 1017</span> | 2.55B | 130.9B | 860M | 134.3B |
+| <span class="model">DeepSeek V4.1 Flash 1017</span> | 2.55B | 131.0B | 860M | 134.4B |
 | <span class="model">Claude Opus 5.5</span> | 5.03B | 120.4B | 2.50B | 127.9B |
-| <span class="model">Claude Sonnet 5.5</span> | 8.53B | 199.3B | 4.46B | 212.2B |
-| <span class="model">GPT-6.3 Astra</span> | 44.6B | 8.08B | 294M | 52.9B |
-| <span class="model">GPT-6.2 Astra</span> | 1.07B | 36.1B | 346M | 37.6B |
+| <span class="model">Claude Sonnet 5.5</span> | 8.53B | 199.3B | 4.46B | 212.3B |
+| <span class="model">GPT-6.3 Astra</span> | 44.6B | 8.08B | 295M | 53.0B |
+| <span class="model">GPT-6.2 Astra</span> | 1.07B | 36.2B | 346M | 37.6B |
 | <span class="model">GPT-6.2 Sol</span> | 1.10B | 32.8B | 325M | 34.3B |
 
 </div>
@@ -235,7 +235,7 @@ the hypothetical team, to estimate a total cost over three years.
 - **Search.** Anthropic charges $10 per 1,000 searches <a class="ref" href="#ref-5">[5]</a>. OpenAI charges $10 per 1,000 web search calls plus the search-content tokens at model rates. It goes without saying, but local AI can search as much as you want for free.
 - **File search.** OpenAI charges $0.10 per GB per day for storage, with the first GB free, and $2.50 per 1,000 tool calls <a class="ref" href="#ref-3">[3]</a>.
 - **Speed modes.** <span class="model">GPT-6.2</span>, <span class="model">Claude Sonnet 5.5</span> and <span class="model">Claude Opus 5.5</span> charge double for "fast mode" <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a>. For this article we'll assume "normal" speeds.
-- **Context.** If a conversation has more than 272K input tokens in context, OpenAI prices the whole request at double its input and cache rates and 1.5× its output rate: $16/M input and $60/M output for <span class="model">Astra</span>, $4/M and $15/M for <span class="model">Sol</span> <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-26">[26]</a>. Anthropic's 1M context window is standard pricing <a class="ref" href="#ref-2">[2]</a>. Our conversations generally stay below 272K input tokens, so I won't adjust the price. At the long rate, <span class="model">GPT-6.2 Astra</span>'s three years would be about $2,431,000 instead of $1,353,300.
+- **Context.** If a conversation has more than 272K input tokens in context, OpenAI prices the whole request at double its input and cache rates and 1.5× its output rate: $16/M input and $60/M output for <span class="model">Astra</span>, $4/M and $15/M for <span class="model">Sol</span> <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-26">[26]</a>. Anthropic's 1M context window is standard pricing <a class="ref" href="#ref-2">[2]</a>. Our conversations generally stay below 272K input tokens, so I won't adjust the price. At the long rate, <span class="model">GPT-6.2 Astra</span>'s three years would be about $2,425,000 instead of $1,347,400.
 
 If we add just the search, based on our own internal average search amount for
 browsers and file systems, we get the following estimates.
@@ -245,11 +245,11 @@ browsers and file systems, we get the following estimates.
 
 | Model | Input | Cached | Output | Usage | 30 seats | Search | Per month | Three years |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <span class="model">Claude Opus 5.5</span> | $20,125 | $24,085 | $49,983 | $94,193 | $600 | $126 | $94,919 | $3,417,100 |
-| <span class="model">Claude Sonnet 5.5</span> | $17,061 | $19,926 | $44,584 | $81,571 | $600 | $126 | $82,297 | $2,962,700 |
-| <span class="model">GPT-6.3 Astra</span> | — | — | — | $49,910 | $600 | $126 | $50,636 | $1,822,900 |
-| <span class="model">GPT-6.2 Astra</span> | $8,537 | $14,466 | $13,863 | $36,866 | $600 | $126 | $37,592 | $1,353,300 |
-| <span class="model">GPT-6.2 Sol</span> | $2,191 | $3,283 | $3,253 | $8,727 | $450 | $126 | $9,304 | $334,900 |
+| <span class="model">Claude Opus 5.5</span> | $20,118 | $24,076 | $49,965 | $94,159 | $600 | $126 | $94,885 | $3,415,900 |
+| <span class="model">Claude Sonnet 5.5</span> | $17,066 | $19,931 | $44,595 | $81,592 | $600 | $126 | $82,318 | $2,963,400 |
+| <span class="model">GPT-6.3 Astra</span> | — | — | — | $49,922 | $450 | $126 | $50,498 | $1,817,900 |
+| <span class="model">GPT-6.2 Astra</span> | $8,534 | $14,461 | $13,857 | $36,852 | $450 | $126 | $37,428 | $1,347,400 |
+| <span class="model">GPT-6.2 Sol</span> | $2,192 | $3,284 | $3,254 | $8,730 | $450 | $126 | $9,306 | $335,000 |
 
 <p class="panel-note">GPT-6.3 Astra is priced from Artificial Analysis&rsquo;s cost per task ($6.20) rather than from its token usage, for the cache reason above (see the Token Usage per Task table footer), so its Input, Cached and Output columns are blank. Every other row is that model&rsquo;s monthly tokens &times; the API prices above.</p>
 
@@ -260,15 +260,16 @@ browsers and file systems, we get the following estimates.
 As might be expected, Anthropic had a "sales chat" model help me with the
 pricing. I told it the numbers above (<span class="model">Opus 5.5</span>: 5.03B input, 120.4B cached input
 and 2.50B output, 127.9B tokens in total) and was quoted about $94,200 a month
-for the Opus 5.5 profile <a class="ref" href="#ref-15">[15]</a><a class="ref" href="#ref-2">[2]</a>.
+for the Opus 5.5 profile, plus $20 a user a month for the 30 seats
+<a class="ref" href="#ref-15">[15]</a><a class="ref" href="#ref-2">[2]</a>.
 That agrees with what I already calculated. I'll use that as the top of the Claude Enterprise price range.
 
 The bottom of that range is <span class="model">Sonnet 5.5</span>, the budget model. Its rates are half of
 Opus 5.5 on every line, but it uses more tokens per task: 1.06M input, 24.75M
 cached input and 553,839 output <a class="ref" href="#ref-15">[15]</a>. Across
-8,050 tasks a month that is 8.53B input, 199.3B cached and 4.46B output. At
+8,052 tasks a month that is 8.53B input, 199.3B cached and 4.46B output. At
 $2.00, $0.10 and $10.00 per million <a class="ref" href="#ref-27">[27]</a>, the
-usage is $81,571 a month; with seats and search, $82,297 a month, or $2,962,700
+usage is $81,592 a month; with seats and search, $82,318 a month, or $2,963,400
 over three years.
 
 ### What OpenAI quoted
@@ -279,14 +280,14 @@ seat cost is $15/user/month, and then he pointed me towards the API pricing for
 “usage-based” spending <a class="ref" href="#ref-3">[3]</a>, which is what I calculated
 above.
 
-For a lower bound, I priced the same 8,050 tasks a month on
+For a lower bound, I priced the same 8,052 tasks a month on
 <span class="model">GPT-6.2 Sol</span>: 136,087 input,
 4,078,420 cached and 40,415 output tokens a task <a class="ref" href="#ref-15">[15]</a>,
 at $2.00, $0.10 and $10.00 per million <a class="ref" href="#ref-3">[3]</a>. That
-came out to $334,900 over 3 years after search was added.
+came out to $335,000 over 3 years after search was added.
 
 The upper bound was set by <span class="model">GPT-6.2 Astra</span> in the same
-way, which came out to $1,353,300.
+way, which came out to $1,347,400.
 
 <div class="explainer explainer--blue">
 <p class="explainer-title">What internet strangers report</p>
@@ -342,8 +343,8 @@ folks.</p>
 
 | Provider | Lower bound | Upper bound |
 | --- | --- | --- |
-| Anthropic | <span class="model">Sonnet 5.5</span>: $2,962,700 | <span class="model">Opus 5.5</span>: $3,417,100 |
-| OpenAI | <span class="model">GPT-6.2 Sol</span>: $334,900 | <span class="model">GPT-6.3 Astra</span>: $1,822,900 |
+| Anthropic | <span class="model">Sonnet 5.5</span>: $2,963,400 | <span class="model">Opus 5.5</span>: $3,415,900 |
+| OpenAI | <span class="model">GPT-6.2 Sol</span>: $335,000 | <span class="model">GPT-6.3 Astra</span>: $1,817,900 |
 
 </div>
 
@@ -351,8 +352,7 @@ folks.</p>
 
 Pricing out an AWS instance to host a local model is pretty straight forward too.
 We'll calculate how much it costs to rent the higher end local AI setup we
-discuss below and that will be sufficient to show this is the worst option of
-the three.
+discuss below.
 
 ### What it costs
 
@@ -369,8 +369,8 @@ Amazon's website, checked December 8, 2026, gives the following prices to rent a
 
 </div>
 
-Since the low end is almost twice the cost of just buying the GPU server, this is
-unlikely to be a good option for many people.
+Since the low end is almost twice the cost of just buying the GPU server and
+owning it, this is unlikely to be a good option for many people.
 
 ## Option 3: Local AI build
 
@@ -446,7 +446,8 @@ month.
 
 The machine above is a no-compromise option. As a more affordable pick, a server
 with 8 A100 GPUs (80 GB memory each) should be able to serve the model for a
-30-person team at 3-bit quantization (a slight decrease in performance). The
+30-person team at 3-bit quantization, at a decrease in performance, or an
+8-bit quant of [<span class="model">GLM 5.3 Flash</span>](/models/glm-5.3-flash). The
 Server Store lists a 4U ZT Systems HGX server: eight A100 80GB SXM4 GPUs on
 NVLink, two 64-core EPYC 7V12s, 2 TB of DDR4-2933, four 1 TB NVMe drives, a
 200 GbE ConnectX-6 and six 3000 W titanium supplies, at $103,734 configured
@@ -468,15 +469,14 @@ NVLink, two 64-core EPYC 7V12s, 2 TB of DDR4-2933, four 1 TB NVMe drives, a
 
 </div>
 
-The 90-day warranty is the catch. After that, budget 5% of parts a year for
-support.
-
 ## Conclusion
 
-In terms of saving money, Local LLMs are the clear winner here. But in terms of
-everything else (owning your data, not relying on enterprise prices that can
-change on a whim, tailoring your AI to your needs, owning physical compute,
-etc. etc.) Local LLM is still the clear winner.
+If you invest money in a machine that can run local AI systems, and you
+utilize that computational power efficiently and put it to its full potential,
+not only do you have a private system for solving your company's tasks, you
+also own a valuable asset. You're not just sending your money away to the
+cloud. You're investing in computation because you think it's going to
+continue to play a big role in your company going forward.
 
 I should address a criticism that is sure to arise. Here I've compared
 <span class="model">DeepSeek V4.1 Flash 1017</span> to <span class="model">Opus 5.5</span> and <span class="model">GPT-6.3 Astra</span>. Some people will point
@@ -487,18 +487,11 @@ models for hundreds of hours each, I can confidently say that DeepSeek V4.1
 Flash is an extremely capable model, on par with the frontier models from the
 big tech companies. Pairing it with an open source harness that you control and
 can fit to exactly your business needs creates an extremely powerful tool that
-can rival any AI setup.
-
-The above analysis didn't even take into account the fact that investing in
-local AI means you get ownership over a machine that will continue to serve
-your company for years after the three-year limit discussed above. If you think
-that your company will continue to use computers in the future, then you'll
-benefit from buying computational power now and putting it to work.
+can rival any AI setup. Plus you own your data and you own the computer.
 
 Owning your own data and controlling and owning your AI are what gives your
-business sovereignty in a world where we upload everything to the cloud. Giving
-your data to the cloud is like alerting Wall Street before you're going to buy a
-stock. Invest in yourself instead, and build local AI systems.
+business sovereignty in a world where we upload everything to the cloud. Don't
+rent your AI. Invest in yourself instead, and build local AI systems.
 
 <details class="sources">
 <summary>Sources</summary>
