@@ -164,6 +164,7 @@ function makeBrainPrototype() {
 interface ScanObjects {
   group: THREE.Group;
   center: THREE.Vector3;
+  corners: THREE.Vector3[];
   targetCenter: THREE.Vector3;
   targetQuat: THREE.Quaternion;
   offset: THREE.Vector3;
@@ -198,7 +199,7 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
     scene.fog = new THREE.Fog(0x09090b, 2200, 4200);
 
     const camera = new THREE.PerspectiveCamera(40, 1, 1, 8000);
-    camera.position.set(120, 430, 1780);
+    camera.position.set(0, 430, 1780);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -229,6 +230,8 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
 
     const scans: ScanObjects[] = [];
     const spacing = 300;
+    const rowOffset = 150;
+    const VIEW_DIR = new THREE.Vector3(0, 0.24, 1).normalize();
 
     // the reference anatomy every brain is placed against
     const refScan = ordered.find((s) => s.name === 'MR-1') ?? ordered[0];
@@ -319,15 +322,39 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
       group.add(label);
 
       scene.add(group);
-      scans.push({ group, center, targetCenter, targetQuat, offset, label, edgeMat, faceMat, isRef });
+      scans.push({ group, center, corners, targetCenter, targetQuat, offset, label, edgeMat, faceMat, isRef });
     });
 
-    // camera choreography: pull back for the exploded row, push in to the
-    // reference box as the scans register
-    const camFrom = new THREE.Vector3(120, 430, 1780);
-    const camTo = refCenter.clone().add(new THREE.Vector3(80, 230, 620));
-    const tgtFrom = new THREE.Vector3(0, 0, 0);
-    const tgtTo = refCenter.clone();
+    // camera choreography: fit the exploded scans to the panel, then push in
+    // to the reference box as the scans register
+    const camFrom = new THREE.Vector3();
+    const camTo = new THREE.Vector3();
+    const tgtFrom = new THREE.Vector3();
+    const tgtTo = new THREE.Vector3();
+
+    const fitDistance = (points: THREE.Vector3[], target: THREE.Vector3, margin: number) => {
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const vTan = Math.tan(vFov / 2);
+      const hTan = vTan * camera.aspect;
+      camera.position.copy(target).addScaledVector(VIEW_DIR, 1);
+      camera.lookAt(target);
+      camera.updateMatrixWorld();
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+      const back = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 2);
+      const rel = new THREE.Vector3();
+      let need = 0;
+      for (const p of points) {
+        rel.subVectors(p, target);
+        const depth = rel.dot(back);
+        need = Math.max(
+          need,
+          depth + Math.abs(rel.dot(right)) / hTan,
+          depth + Math.abs(rel.dot(up)) / vTan,
+        );
+      }
+      return need * margin;
+    };
 
     const dummy = new THREE.Vector3();
     const tmpQ = new THREE.Quaternion();
@@ -385,6 +412,60 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+
+      // Portrait panels are too narrow for one row: arrange 3 over 2 so every
+      // scan stays large enough to read.
+      const narrow = camera.aspect < 1;
+      scans.forEach((s, i) => {
+        if (!narrow) {
+          s.offset.set((i - (scans.length - 1) / 2) * spacing, 0, 0);
+        } else if (i < 3) {
+          s.offset.set((i - 1) * spacing, rowOffset, 0);
+        } else {
+          s.offset.set((i - 3.5) * spacing, -rowOffset, 0);
+        }
+      });
+
+      const addLabelPoints = (points: THREE.Vector3[], center: THREE.Vector3) => {
+        const label = center.clone().add(new THREE.Vector3(0, 140, 0));
+        for (const dx of [-90, 90]) {
+          for (const dy of [-22.5, 22.5]) {
+            points.push(label.clone().add(new THREE.Vector3(dx, dy, 0)));
+          }
+        }
+      };
+
+      const fromPoints: THREE.Vector3[] = [];
+      for (const s of scans) {
+        const shifted = s.center.clone().add(s.offset);
+        for (const c of s.corners) fromPoints.push(c.clone().add(s.offset));
+        addLabelPoints(fromPoints, shifted);
+      }
+      const min = new THREE.Vector3(Infinity, Infinity, Infinity);
+      const max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
+      for (const p of fromPoints) {
+        min.min(p);
+        max.max(p);
+      }
+      tgtFrom.copy(min).add(max).multiplyScalar(0.5);
+      camFrom.copy(tgtFrom).addScaledVector(
+        VIEW_DIR,
+        fitDistance(fromPoints, tgtFrom, 1.12),
+      );
+
+      const refPoints = refCorners.map((c) => c.clone());
+      addLabelPoints(refPoints, refCenter);
+      tgtTo.copy(refCenter);
+      camTo.copy(tgtTo).addScaledVector(
+        VIEW_DIR,
+        Math.max(fitDistance(refPoints, tgtTo, 1.15), 560),
+      );
+
+      if (!animRef.current.active) {
+        camera.position.lerpVectors(camFrom, camTo, tRef.current);
+        controls.target.lerpVectors(tgtFrom, tgtTo, tRef.current);
+        controls.update();
+      }
     };
     resize();
     const ro = new ResizeObserver(resize);

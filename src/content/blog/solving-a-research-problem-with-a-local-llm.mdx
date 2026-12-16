@@ -1,6 +1,6 @@
 ---
 title: "Solving a Research Problem with a Local LLM on a 3090 GPU"
-description: "A neuro-oncology lab had biopsy points planned on brain scans by a proprietary navigation system, and no one could say where those points were in the other scans. The data was full of protected health information that couldn't be sent to a cloud AI provider. Neuman was able to solve the problem using only a 3090 GPU."
+description: "A neuro-oncology lab asked me to solve a problem that had stumped some of their researchers in the pre-AI era. The data was so full of protected health information that they couldn't send it to a cloud AI provider. I thought it was an interesting task to show the power of local AI on something as simple as a 3090 GPU."
 date: 2026-10-23
 tags: ["local AI", "medical imaging", "coordinate frames", "Neuman"]
 ---
@@ -60,16 +60,17 @@ a way to get from that scan's coordinate system to each of the others.
 
 You also have one piece of ground truth: a screenshot from the navigation
 system, showing a biopsy point on the axial, coronal and sagittal slices of
-the MRI. Whatever answer we reach has to put the point in the same place as the screenshot.
+the MRI. Your goal is to figure out how the JSON data can be used to find the biopsy points in the reference frame of each image. Whatever answer we reach has to put the point in the same place as the screenshot.
 </Callout>
 
 The figure at the top of this post is this problem, solved.
 
 <Callout title="About the data">
 Because the real scans contain PHI, everything shown in this post is a
-representation of the problem, not the lab's data. The scans, points and
-matrices have the same structure as the real ones, but they are not from the
-patient.
+representation of the problem, not the lab's data. All the data in this blog
+post come from publicly available data sets that I've configured to look like
+the problem the lab was solving. The scans, points and matrices have the same
+structure as the real ones, but they contain no PHI.
 </Callout>
 
 ## Working it out with Neuman

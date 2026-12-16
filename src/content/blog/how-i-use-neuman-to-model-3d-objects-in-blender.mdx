@@ -1,7 +1,7 @@
 ---
 title: "How I use Neuman to model 3D objects in Blender"
 description: "Programs that can be driven from a script can now be driven by an AI agent. I built a small toolkit that lets Neuman work in Blender, on hardware I own, while I watch. Here is how it works."
-date: 2026-11-19
+date: 2026-11-04
 tags: ["Neuman", "Blender", "3D modeling", "local AI"]
 ---
 
@@ -83,6 +83,8 @@ wrote my own wrapper around Blender's Python API.
 
 ## Here's what that looks like
 
+Check out the session below which is an actual session from Neuman running DeepSeek V4.1 Flash 1017 to model an articulating claw hand for a test tube organization robot in one prompt.
+
 <SessionTranscript session={session} class="my-8" />
 
 ## Result
@@ -92,17 +94,13 @@ wrote my own wrapper around Blender's Python API.
   caption="A test-tube arm built for a lab-automation prototype: base, turret, two links and a three-finger claw gripping a 16 mm tube. It is the .blend exported as glTF, playing its own baked work cycle in the page. Drag it to turn the arm; scroll or pinch to zoom."
 />
 
-Everything in it — base, links, claw, rack, tubes — was modelled through the
-same three tools, in one sitting. The motion is a work cycle: reach, grip,
-lift, carry, hold, return. Every joint angle in it came out of Blender, baked
-into the glTF, so the page is not animating a robot; it is playing back what
-the arm did.
+Everything in it (base, links, claw, rack, tubes) was modelled through the
+same three tools, in one sitting.
 
 ## More examples
 
-The office behind this site's front page came out of the same tools: one scene
-built box by box, rigged at the joints the brief called for, and baked into a
-glTF the page plays back.
+The office scene on the home page of this site that shows a local AI server in
+an office was built in the same way. You can explore the scene below.
 
 <OfficeViewer
   class="my-8"

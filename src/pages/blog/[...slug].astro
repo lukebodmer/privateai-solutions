@@ -71,6 +71,44 @@ const fmt = (d: Date) =>
       </button>
     </dialog>
 
+    <details class="group mt-12">
+      <summary class="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-nord-700 bg-nord-900 px-4 py-2 text-xs text-nord-300 transition-colors hover:border-frost-600 hover:text-nord-100 [&::-webkit-details-marker]:hidden">
+        <span>Subscribe to new posts</span>
+        <span class="text-frost-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <form
+        action="/api/subscribe"
+        method="post"
+        class="mx-auto mt-3 w-full max-w-md"
+        data-subscribe-form
+      >
+        <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+          <label for="subscribe-website">Website</label>
+          <input id="subscribe-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="page" value={`/blog/${post.slug}/`} />
+        <label for="subscribe-email" class="sr-only">Email address</label>
+        <div class="flex items-center gap-2">
+          <input
+            id="subscribe-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="min-w-0 flex-1 bg-nord-900 border border-nord-700 rounded-lg px-3 py-2 text-sm text-nord-200 placeholder-nord-600 focus:outline-none focus:border-frost-600 focus:ring-1 focus:ring-frost-600/30 transition-colors"
+          />
+          <button
+            type="submit"
+            class="shrink-0 px-4 py-2 rounded-full bg-frost-500 hover:bg-frost-400 text-nord-950 text-xs font-semibold transition-colors disabled:opacity-60"
+          >
+            Subscribe
+          </button>
+        </div>
+        <p data-subscribe-status class="mt-2 text-xs text-nord-500" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+
     <footer class="mt-14 pt-6 border-t border-nord-800 flex items-center justify-between">
       <a href="/blog" class="text-sm text-nord-400 hover:text-frost-400 transition-colors">← All writing</a>
       <a href="/contact" class="text-sm text-frost-400 hover:text-frost-300 transition-colors">Get in touch →</a>
@@ -90,6 +128,43 @@ const fmt = (d: Date) =>
       }
       window.addEventListener('hashchange', openSources);
       openSources();
+
+      // Subscribe forms post here with fetch so the result stays inline. The
+      // form still works without script: the Worker answers with a page.
+      const subscribeForm = document.querySelector<HTMLFormElement>('form[data-subscribe-form]');
+      if (subscribeForm) {
+        const status = subscribeForm.querySelector<HTMLElement>('[data-subscribe-status]')!;
+        const button = subscribeForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+        subscribeForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const body = new URLSearchParams();
+          for (const [key, value] of new FormData(subscribeForm)) body.append(key, String(value));
+          status.textContent = '';
+          status.className = 'mt-2 text-xs text-nord-500';
+          button.disabled = true;
+          try {
+            const response = await fetch(subscribeForm.action, {
+              method: 'POST',
+              headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: body.toString(),
+            });
+            const result = await response.json().catch(() => null);
+            if (!response.ok || !result?.ok) {
+              status.textContent = result?.error ?? 'Something went wrong. Please try again.';
+              status.className = 'mt-2 text-xs text-red-300';
+              return;
+            }
+            subscribeForm.reset();
+            status.textContent = 'Thanks — you’re subscribed.';
+            status.className = 'mt-2 text-xs text-frost-300';
+          } catch {
+            status.textContent = 'Something went wrong. Please try again.';
+            status.className = 'mt-2 text-xs text-red-300';
+          } finally {
+            button.disabled = false;
+          }
+        });
+      }
 
       // Screenshots open in a dialog over the page. A small capture grows to
       // twice its size so its text can be read; a large one shrinks to fit.

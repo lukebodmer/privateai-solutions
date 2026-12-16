@@ -491,14 +491,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "Inceptron",
-          "quantization": "fp4",
-          "input": 0.8,
-          "output": 2.535,
-          "cached_input": 0.0926,
-          "context_length": 1048576
-        },
-        {
           "provider": "AkashML",
           "quantization": "fp4",
           "input": 0.19,
@@ -512,6 +504,14 @@
           "input": 0.5,
           "output": 3.5,
           "cached_input": 0.1,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Inceptron",
+          "quantization": "fp4",
+          "input": 0.8,
+          "output": 2.665,
+          "cached_input": 0.0974,
           "context_length": 1048576
         },
         {
@@ -748,10 +748,10 @@
         }
       ],
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-13",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-13",
-      "snapshot_hash": "e49890650a4704e6ea7419865c2ce0a74483268d9d226a3f7698e9113731a00f",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "6844da20104942f52d7ef823c2d6dff4d72db427a0a9cb63ebc2cd97b612558f",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {

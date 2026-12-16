@@ -183,42 +183,54 @@
       "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "fab88fc3c273aec010673beb007eb4a727ba7f9449b31daa23bd96c92107ad02",
+      "snapshot_ext": "json"
     },
     "architecture.type": {
       "value": "moe",
       "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "snapshot_ext": "json"
     },
     "architecture.experts": {
       "value": 256,
       "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "snapshot_ext": "json"
     },
     "context_length": {
       "value": 1048576,
       "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "snapshot_ext": "json"
     },
     "kv_cache_bytes_per_token": {
       "value": 20480,
       "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/config.json",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+      "snapshot_ext": "json"
     },
     "snapshot.unsloth_gguf": {
       "value": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "09dc9bec2c62c26827a019ad5a9c08f5e930db1f77d5275c776683dda86b3501",
+      "snapshot_ext": "json"
     },
     "quantizations_unsloth": {
       "value": [
@@ -318,14 +330,18 @@
       "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "09dc9bec2c62c26827a019ad5a9c08f5e930db1f77d5275c776683dda86b3501",
+      "snapshot_ext": "json"
     },
     "snapshot.bartowski_gguf": {
       "value": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
       "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "e625a336489e25e299f6d82931b13b2af224f3781450b34a3593f52a7af4d11d",
+      "snapshot_ext": "json"
     },
     "quantizations_bartowski": {
       "value": [
@@ -433,63 +449,81 @@
       "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "e625a336489e25e299f6d82931b13b2af224f3781450b34a3593f52a7af4d11d",
+      "snapshot_ext": "json"
     },
     "benchmark.aa_intelligence_index": {
       "value": 23,
       "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-14",
+      "snapshot_hash": "47b6b775b54f98d77fb3eafb6075926328ada4860b2ed67b9572e5a7876add45",
+      "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
       "value": null,
       "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-14",
+      "snapshot_hash": "47b6b775b54f98d77fb3eafb6075926328ada4860b2ed67b9572e5a7876add45",
+      "snapshot_ext": "json"
     },
     "speed.time_to_first_token_seconds": {
       "value": null,
       "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-14",
+      "snapshot_hash": "47b6b775b54f98d77fb3eafb6075926328ada4860b2ed67b9572e5a7876add45",
+      "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
       "value": 0.06,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
       "value": 0.36,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
       "value": 0.003,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
       "value": 0.135,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
       "value": 0.054,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
       "fetched": "2026-12-14",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "snapshot_ext": "json"
     },
     "providers": {
       "value": [
@@ -524,6 +558,14 @@
           "output": 0.3,
           "cached_input": null,
           "context_length": 500000
+        },
+        {
+          "provider": "Io Net",
+          "quantization": "fp8",
+          "input": 0.048,
+          "output": 0.288,
+          "cached_input": 0.0024,
+          "context_length": 262144
         },
         {
           "provider": "Makora",
@@ -566,14 +608,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "Io Net",
-          "quantization": "fp8",
-          "input": 0.06,
-          "output": 0.36,
-          "cached_input": 0.003,
-          "context_length": 262144
-        },
-        {
           "provider": "Modal",
           "quantization": "fp8",
           "input": 0.06,
@@ -607,9 +641,11 @@
         }
       ],
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-14",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-14"
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "snapshot_ext": "json"
     },
     "benchmark.arena_agent_code": {
       "value": [

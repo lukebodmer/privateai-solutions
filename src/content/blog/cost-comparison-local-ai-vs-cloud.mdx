@@ -1,7 +1,7 @@
 ---
 title: "Cost comparison of Local AI vs Cloud"
-description: "We calculated the cost of running local AI vs Cloud prices for a team of 30 for three years. Below is a financial comparison of buying and owning a computer to run local AI, or renting AI from the cloud."
-date: 2026-12-05
+description: "We calculated the cost of running local AI vs Cloud prices for a team of 30 for three years. Below is a financial comparison of buying and owning a computer to run local AI, vs renting AI from the cloud."
+date: 2026-12-16
 tags: ["cost", "local AI", "cloud", "hardware"]
 draft: false
 ---
@@ -22,10 +22,14 @@ import ServerScaleViewer from '../../components/ServerScaleViewer.astro';
 </div>
 
 The goal of this article is to find the estimated cost of AI after three years
-for three different methods: Big tech enterprise contracts
-(<strong>Anthropic, OpenAI</strong>), self hosting a model in the cloud
-(<strong>AWS</strong>), or owning your own local compute (<strong>local AI</strong>), for a
-<strong>team of 30 full time people who code, do research, and perform administrative tasks.</strong> To do that, I reached out to ChatGPT and Claude for estimates, calculated API prices based on published prices, and compared that to renting a GPU server on AWS, and buying a GPU server to host the models yourself. All the calculations and reasoning is shown below.
+for three different methods, for a <strong>team of 30 full time people who
+code, do research, and perform administrative tasks.</strong>
+
+1. Big tech enterprise contracts (<strong>Anthropic, OpenAI</strong>)
+2. Self hosting a model in the cloud (<strong>AWS</strong>)
+3. Owning your own local compute (<strong>local AI</strong>)
+
+To do that, I reached out to ChatGPT and Claude for estimates, calculated API prices based on published prices, and compared that to renting a GPU server on AWS, and buying a GPU server to host the models yourself. All the calculations and reasoning is shown below.
 
 ## The hypothetical team and token usage
 
@@ -136,7 +140,7 @@ I'll use the <em>Token Usage per Task</em> benchmark from Artificial Analysis
 <p class="usage-nums"><span>136,087 input</span><span>4,078,420 cached</span><span>40,415 output</span></p>
 </div>
 
-<p class="panel-note">One caveat on the chart above. GPT-6.3 Astra&rsquo;s measurement looks like it caught a cache failure in the harness: 1.0M of its 6.5M input tokens per task came back cached, against 4.5M of 4.6M for GPT-6.2 Astra. That inflates its uncached input, and with it its cost, by about seven times. So we price this model from cost per task instead: $6.20 a task, where its tokens would give $46.16. The substitution is safe because the two methods agree closely for every other model we price: cost per task against tokens &times; API prices is $12.61 against $11.69 for Opus 5.5, $11.40 against $10.13 for Sonnet 5.5, $5.12 against $4.58 for GPT-6.2 Astra, and $1.22 against $1.08 for GPT-6.2 Sol.</p>
+<p class="panel-note">One caveat on the chart above. GPT-6.3 Astra&rsquo;s measurement looks like it caught a cache failure in the harness (GPT-6.3 Astra was released Dec 11, 2026, 5 days before this article was published, so I expect AA to correct this soon): 1.0M of its 6.5M input tokens per task came back cached, against 4.5M of 4.6M for GPT-6.2 Astra. That inflates its uncached input, and with it its cost, by about seven times. So we price this model from cost per task instead: $6.20 a task, where its tokens would give $46.16. The substitution is safe because the two methods agree closely for every other model we price: cost per task against tokens &times; API prices is $12.61 against $11.69 for Opus 5.5, $11.40 against $10.13 for Sonnet 5.5, $5.12 against $4.58 for GPT-6.2 Astra, and $1.22 against $1.08 for GPT-6.2 Sol. NOTE: DeepSeek V4.1 Flash 1214 was released on December 14, 2026. We don&rsquo;t have enough data on that new model so we&rsquo;re using the results from the last update, 1017.</p>
 </div>
 
 <div class="explainer">
@@ -203,6 +207,8 @@ hypothetical team will have the following token usage:
 | <span class="model">GPT-6.2 Astra</span> | 1.07B | 36.2B | 346M | 37.6B |
 | <span class="model">GPT-6.2 Sol</span> | 1.10B | 32.8B | 325M | 34.3B |
 
+<p class="panel-note">See footer on Token Usage per Task Table for explanation for strange token numbers for GPT-6.3 Astra.</p>
+
 </div>
 
 That gives us the monthly totals to price Claude, ChatGPT, hosting models on AWS,
@@ -210,8 +216,7 @@ and local, in-house builds.
 
 ## Option 1: Cloud APIs
 
-The following prices come directly from the companies' websites
-(<a class="ref" href="#ref-2">[2]</a>, <a class="ref" href="#ref-1">[1]</a>, <a class="ref" href="#ref-27">[27]</a>), checked 8 December 2026.
+The following prices come directly from the companies' websites, checked December 16, 2026.
 
 <div class="table-panel">
 <p class="table-caption">Cloud API prices</p>
@@ -234,7 +239,7 @@ the hypothetical team, to estimate a total cost over three years.
 - **Cache duration.** New input written to cache is charged at the cache-write rate, and that rate rises with how long the cache lives. We'll assume normal cache writing for this article, but expect to pay more to write cache that sticks around.
 - **Search.** Anthropic charges $10 per 1,000 searches <a class="ref" href="#ref-5">[5]</a>. OpenAI charges $10 per 1,000 web search calls plus the search-content tokens at model rates. It goes without saying, but local AI can search as much as you want for free.
 - **File search.** OpenAI charges $0.10 per GB per day for storage, with the first GB free, and $2.50 per 1,000 tool calls <a class="ref" href="#ref-3">[3]</a>.
-- **Speed modes.** <span class="model">GPT-6.2</span>, <span class="model">Claude Sonnet 5.5</span> and <span class="model">Claude Opus 5.5</span> charge double for "fast mode" <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a>. For this article we'll assume "normal" speeds.
+- **Speed modes.** <span class="model">GPT-6.2</span>, <span class="model">GPT-6.3</span>, <span class="model">Claude Sonnet 5.5</span> and <span class="model">Claude Opus 5.5</span> charge double for "fast mode" <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-2">[2]</a>. For this article we'll assume "normal" speeds.
 - **Context.** If a conversation has more than 272K input tokens in context, OpenAI prices the whole request at double its input and cache rates and 1.5× its output rate: $16/M input and $60/M output for <span class="model">Astra</span>, $4/M and $15/M for <span class="model">Sol</span> <a class="ref" href="#ref-1">[1]</a><a class="ref" href="#ref-26">[26]</a>. Anthropic's 1M context window is standard pricing <a class="ref" href="#ref-2">[2]</a>. Our conversations generally stay below 272K input tokens, so I won't adjust the price. At the long rate, <span class="model">GPT-6.2 Astra</span>'s three years would be about $2,425,000 instead of $1,347,400.
 
 If we add just the search, based on our own internal average search amount for

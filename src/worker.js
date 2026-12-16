@@ -1,12 +1,13 @@
 /**
- * The only server-side code on the site: the contact and booking forms.
+ * The only server-side code on the site: the contact, booking and blog
+ * subscribe forms.
  *
  * Every page is a static asset served straight out of dist. This Worker runs
  * for /api/* only (assets.run_worker_first in wrangler.jsonc), and a
  * submission is emailed to the address the send_email binding names, with the
  * visitor's address in Reply-To so that replying goes back to them.
  *
- * Nothing is stored: the message exists in the inbox and nowhere else.
+ * Nothing is stored: the message or subscriber exists in the inbox and nowhere else.
  */
 
 const DESTINATION = 'lukejbodmer@gmail.com';
@@ -16,13 +17,21 @@ const MAX_BODY = 20_000;
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (pathname !== '/api/contact') return env.ASSETS.fetch(request);
-    if (request.method !== 'POST') {
-      return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+    if (pathname === '/api/contact') {
+      if (request.method !== 'POST') return methodNotAllowed();
+      return submit(request, env);
     }
-    return submit(request, env);
+    if (pathname === '/api/subscribe') {
+      if (request.method !== 'POST') return methodNotAllowed();
+      return subscribe(request, env);
+    }
+    return env.ASSETS.fetch(request);
   },
 };
+
+function methodNotAllowed() {
+  return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+}
 
 async function submit(request, env) {
   if (!(request.headers.get('content-type') ?? '').includes('application/x-www-form-urlencoded')) {
@@ -102,6 +111,75 @@ async function submit(request, env) {
     return fail('The message could not be sent. Please email info@privateai.solutions directly.', 500, booking);
   }
   return back(booking);
+}
+
+async function subscribe(request, env) {
+  const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
+  if (!(request.headers.get('content-type') ?? '').includes('application/x-www-form-urlencoded')) {
+    return subFail('Unsupported request body.', 415, wantsJson);
+  }
+  const body = await request.text();
+  if (body.length > MAX_BODY) return subFail('That request is too long.', 413, wantsJson);
+
+  const form = new URLSearchParams(body);
+  // The same hidden field as the contact form: a bot gets the same answer a
+  // person does, without an email being sent.
+  if (form.get('website')) return subOk(wantsJson, '/blog/');
+
+  const email = line(form.get('email'));
+  const page = line(form.get('page'));
+  const source = page.startsWith('/blog/') ? page : '/blog/';
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return subFail('Please give a valid email address.', 400, wantsJson);
+  }
+
+  try {
+    await env.CONTACT.send({
+      to: DESTINATION,
+      from: { email: FROM, name: 'Private AI Solutions' },
+      replyTo: email,
+      subject: `Blog subscriber — ${email}`,
+      text: `New subscriber to blog posts:\n\nEmail: ${email}\nPage:   ${source}`,
+      html: `<p><strong>Email:</strong> ${escape(email)}</p><p><strong>Page:</strong> ${escape(source)}</p>`,
+    });
+  } catch (err) {
+    console.error('subscribe send failed', err?.code ?? '', err?.message ?? err);
+    return subFail('The subscription could not be saved. Please email info@privateai.solutions directly.', 500, wantsJson);
+  }
+  return subOk(wantsJson, source);
+}
+
+function subOk(wantsJson, source) {
+  if (wantsJson) {
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  const href = source.startsWith('/blog/') ? source : '/blog/';
+  return new Response(
+    `<!doctype html><meta charset="utf-8"><title>Subscribed</title>` +
+    `<body style="font:16px/1.5 system-ui;max-width:36rem;margin:4rem auto;padding:0 1rem">` +
+    `<h1 style="font-size:1.5rem">Subscribed</h1>` +
+    `<p>Thanks. You will get an email when a new post is published.</p>` +
+    `<p><a href="${escape(href)}">Back to the article</a></p>`,
+    { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+  );
+}
+
+function subFail(message, status, wantsJson) {
+  if (wantsJson) {
+    return new Response(JSON.stringify({ ok: false, error: message }), {
+      status,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  return new Response(
+    `<!doctype html><meta charset="utf-8"><title>Subscription not saved</title>` +
+    `<body style="font:16px/1.5 system-ui;max-width:36rem;margin:4rem auto;padding:0 1rem">` +
+    `<h1 style="font-size:1.5rem">Subscription not saved</h1>` +
+    `<p>${escape(message)}</p><p><a href="/blog/">Back to the blog</a></p>`,
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+  );
 }
 
 /** One line of user input: trimmed, with anything that would split a header removed. */

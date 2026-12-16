@@ -6,7 +6,7 @@
  "messages": [
   {
    "role": "user",
-   "text": "You have a DICOM folder of MRI and CT scans of one patient, taken at many different times. You have a JSON file that we think does two things: it gives the biopsy points in the coordinate system of one of those scans, and it gives a way to get from that scan's coordinate system to each of the others.\n\nYou also have one piece of ground truth: a screenshot from the navigation system, showing a biopsy point on the axial, coronal and sagittal slices of the MRI. Whatever answer we reach has to put the point in the same place as the screenshot."
+   "text": "You have a DICOM folder of MRI and CT scans of one patient, taken at many different times. You have a JSON file that we think does two things: it gives the biopsy points in the coordinate system of one of those scans, and it gives a way to get from that scan's coordinate system to each of the others.\n\nYou also have one piece of ground truth: a screenshot from the navigation system, showing a biopsy point on the axial, coronal and sagittal slices of the MRI. Your goal is to figure out how the JSON data can be used to find the biopsy points in the reference frame of each image. Whatever answer we reach has to put the point in the same place as the screenshot."
   },
   {
    "role": "assistant",

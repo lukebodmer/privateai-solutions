@@ -255,68 +255,52 @@
       "verified_at": "2026-11-12"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.15,
+      "value": 0.18,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "e0488b010257af65a3dc1e540fad6c5d79ca059ad51cd757f71c99c1c6b6a438",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 0.635,
+      "value": 0.72,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-13",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-13",
-      "snapshot_hash": "4b0f74cd034b40fe40e2e60371be44cd7029c4c7c1f04388833a712f1a8dac98",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.005,
+      "value": 0.0051,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "e0488b010257af65a3dc1e540fad6c5d79ca059ad51cd757f71c99c1c6b6a438",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.2625,
+      "value": 0.315,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-10",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-10",
-      "snapshot_hash": "e0488b010257af65a3dc1e540fad6c5d79ca059ad51cd757f71c99c1c6b6a438",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
       "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 0.0845,
+      "value": 0.085,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-12",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-12",
-      "snapshot_hash": "21def0653e908b8790e561230906adaa6088f60347fb862aaf346d20c43bc625",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
       "snapshot_ext": "json"
     },
     "providers": {
       "value": [
-        {
-          "provider": "Sail Research",
-          "quantization": "fp4",
-          "input": 0.026,
-          "output": 0.26,
-          "cached_input": 0.0013,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Sail Research",
-          "quantization": "fp4",
-          "input": 0.026,
-          "output": 0.26,
-          "cached_input": 0.0013,
-          "context_length": 1048576
-        },
         {
           "provider": "Relace",
           "quantization": "fp4",
@@ -374,6 +358,22 @@
           "context_length": 1048576
         },
         {
+          "provider": "Sail Research",
+          "quantization": "fp4",
+          "input": 0.07,
+          "output": 0.3,
+          "cached_input": 0.0005,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Sail Research",
+          "quantization": "fp4",
+          "input": 0.07,
+          "output": 0.3,
+          "cached_input": 0.0005,
+          "context_length": 1048576
+        },
+        {
           "provider": "Cloudflare",
           "quantization": "unknown",
           "input": 0.075,
@@ -390,28 +390,12 @@
           "context_length": 1048576
         },
         {
-          "provider": "Pareto Inference",
-          "quantization": "fp8",
-          "input": 0.075,
-          "output": 0.3,
-          "cached_input": 0.0015,
-          "context_length": 1048576
-        },
-        {
           "provider": "StepFun",
           "quantization": "fp8",
           "input": 0.075,
           "output": 0.3,
           "cached_input": 0.0015,
           "context_length": 1000000
-        },
-        {
-          "provider": "StreamLake",
-          "quantization": "fp8",
-          "input": 0.075,
-          "output": 0.3,
-          "cached_input": 0.0015,
-          "context_length": 1024000
         },
         {
           "provider": "Relace",
@@ -422,28 +406,12 @@
           "context_length": 1048576
         },
         {
-          "provider": "Baidu",
-          "quantization": "fp8",
-          "input": 0.0798,
-          "output": 0.3221,
-          "cached_input": 0.0017,
-          "context_length": 1048576
-        },
-        {
           "provider": "DeepInfra",
           "quantization": "fp8",
           "input": 0.098,
           "output": 0.294,
           "cached_input": 0.0029,
           "context_length": 1048576
-        },
-        {
-          "provider": "Alibaba",
-          "quantization": "unknown",
-          "input": 0.0846,
-          "output": 0.339,
-          "cached_input": 0.0018,
-          "context_length": 1000000
         },
         {
           "provider": "Wafer",
@@ -470,20 +438,20 @@
           "context_length": 1048576
         },
         {
-          "provider": "Particle AI",
-          "quantization": "unknown",
-          "input": 0.09,
-          "output": 0.45,
-          "cached_input": 0.003,
-          "context_length": 1048576
-        },
-        {
           "provider": "PrimaLabs",
           "quantization": "unknown",
           "input": 0.105,
           "output": 0.42,
           "cached_input": 0.0021,
           "context_length": 1048576
+        },
+        {
+          "provider": "StreamLake",
+          "quantization": "fp8",
+          "input": 0.105,
+          "output": 0.42,
+          "cached_input": 0.0021,
+          "context_length": 1024000
         },
         {
           "provider": "Reka",
@@ -502,31 +470,23 @@
           "context_length": 1048576
         },
         {
-          "provider": "Particle AI",
-          "quantization": "unknown",
-          "input": 0.04,
-          "output": 0.75,
-          "cached_input": 0.003,
-          "context_length": 1048576
-        },
-        {
           "provider": "InferenceNet",
           "quantization": "fp8",
-          "input": 0.08,
-          "output": 0.635,
-          "cached_input": 0.008,
+          "input": 0.088,
+          "output": 0.698,
+          "cached_input": 0.009,
           "context_length": 1040000
         },
         {
           "provider": "InferenceNet",
           "quantization": "fp8",
-          "input": 0.08,
-          "output": 0.635,
-          "cached_input": 0.008,
+          "input": 0.088,
+          "output": 0.698,
+          "cached_input": 0.009,
           "context_length": 1040000
         },
         {
-          "provider": "DeepSeek",
+          "provider": "Fireworks",
           "quantization": "unknown",
           "input": 0.15,
           "output": 0.6,
@@ -542,8 +502,8 @@
           "context_length": 1048576
         },
         {
-          "provider": "Fireworks",
-          "quantization": "unknown",
+          "provider": "Pareto Inference",
+          "quantization": "fp8",
           "input": 0.15,
           "output": 0.6,
           "cached_input": 0.003,
@@ -582,6 +542,22 @@
           "context_length": 1048576
         },
         {
+          "provider": "Alibaba",
+          "quantization": "unknown",
+          "input": 0.18,
+          "output": 0.72,
+          "cached_input": 0.0036,
+          "context_length": 1000000
+        },
+        {
+          "provider": "AnyScale",
+          "quantization": "unknown",
+          "input": 0.18,
+          "output": 0.72,
+          "cached_input": 0.0036,
+          "context_length": 1048576
+        },
+        {
           "provider": "Venice",
           "quantization": "fp8",
           "input": 0.18,
@@ -600,7 +576,7 @@
         {
           "provider": "Inceptron",
           "quantization": "fp4",
-          "input": 0.18,
+          "input": 0.175,
           "output": 0.8,
           "cached_input": 0.006,
           "context_length": 1048576
@@ -630,22 +606,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "Doubleword",
-          "quantization": "fp8",
-          "input": 0.22,
-          "output": 0.88,
-          "cached_input": 0.0044,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Featherless",
-          "quantization": "fp8",
-          "input": 0.225,
-          "output": 0.9,
-          "cached_input": 0.006,
-          "context_length": 262144
-        },
-        {
           "provider": "Fireworks",
           "quantization": "unknown",
           "input": 0.225,
@@ -654,11 +614,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "BaseTen",
-          "quantization": "unknown",
-          "input": 0.231,
-          "output": 0.924,
-          "cached_input": 0.0054,
+          "provider": "Doubleword",
+          "quantization": "fp8",
+          "input": 0.24,
+          "output": 0.96,
+          "cached_input": 0.0048,
           "context_length": 1048576
         },
         {
@@ -667,6 +627,22 @@
           "input": 0.25,
           "output": 1,
           "cached_input": 0.005,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Baidu",
+          "quantization": "fp8",
+          "input": 0.28,
+          "output": 1.13,
+          "cached_input": 0.006,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Confidential AI",
+          "quantization": "fp8",
+          "input": 0.3,
+          "output": 1.2,
+          "cached_input": 0.03,
           "context_length": 1048576
         },
         {
@@ -742,6 +718,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "BaseTen",
+          "quantization": "unknown",
+          "input": 0.39,
+          "output": 1.56,
+          "cached_input": 0.0091,
+          "context_length": 1048576
+        },
+        {
           "provider": "Fireworks",
           "quantization": "unknown",
           "input": 0.45,
@@ -807,10 +791,10 @@
         }
       ],
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-13",
+      "fetched": "2026-12-15",
       "verified_by": "auto",
-      "verified_at": "2026-12-13",
-      "snapshot_hash": "4b0f74cd034b40fe40e2e60371be44cd7029c4c7c1f04388833a712f1a8dac98",
+      "verified_at": "2026-12-15",
+      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
       "snapshot_ext": "json"
     },
     "benchmark.aa_intelligence_index": {

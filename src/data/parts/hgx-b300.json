@@ -67,8 +67,8 @@
       "source": "https://www.exxactcorp.com/api/configurations/find?site=exx&filters=%7B%22mpn%22%3A%22TS4-131188947%22%7D&replaceRef=true",
       "fetched": "2026-12-14",
       "verified_by": "neuman",
-      "verified_at": "2026-12-14",
-      "quote": "\"mpn\":\"TS4-131188947\",\"site\":\"exx\",\"status\":\"live\",\"isActive\":true,\"optimizedConfigurations\":{\"good\":{\"priceTotal\":\"$523,611.00\"}}",
+      "verified_at": "2026-12-15",
+      "quote": "\"good\":{\"priceTotal\":\"$523,611.00\"}",
       "snapshot_hash": "dffaab3b08e9934a97942a58efac43b643447048163cb12527b71e7dbf7837cd",
       "snapshot_ext": "json"
     },
