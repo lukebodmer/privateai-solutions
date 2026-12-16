@@ -204,6 +204,7 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
     mount.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -230,7 +231,6 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
 
     const scans: ScanObjects[] = [];
     const spacing = 300;
-    const rowOffset = 150;
     const VIEW_DIR = new THREE.Vector3(0, 0.24, 1).normalize();
 
     // the reference anatomy every brain is placed against
@@ -413,17 +413,8 @@ export default function CoordFramesDemo({ data }: { data: DemoData }) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
 
-      // Portrait panels are too narrow for one row: arrange 3 over 2 so every
-      // scan stays large enough to read.
-      const narrow = camera.aspect < 1;
       scans.forEach((s, i) => {
-        if (!narrow) {
-          s.offset.set((i - (scans.length - 1) / 2) * spacing, 0, 0);
-        } else if (i < 3) {
-          s.offset.set((i - 1) * spacing, rowOffset, 0);
-        } else {
-          s.offset.set((i - 3.5) * spacing, -rowOffset, 0);
-        }
+        s.offset.set((i - (scans.length - 1) / 2) * spacing, 0, 0);
       });
 
       const addLabelPoints = (points: THREE.Vector3[], center: THREE.Vector3) => {
