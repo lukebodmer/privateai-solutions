@@ -30,13 +30,6 @@ const fmt = (d: Date) =>
       </div>
       <h1 class="text-[2rem] sm:text-[2.75rem] font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">{post.data.title}</h1>
       <p class="text-nord-400 text-base mt-4 leading-relaxed">{post.data.description}</p>
-      {post.data.tags.length > 0 && (
-        <div class="flex flex-wrap gap-1.5 mt-4">
-          {post.data.tags.map((t) => (
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-nord-800/80 text-nord-400">{t}</span>
-          ))}
-        </div>
-      )}
     </header>
 
     <article class:list={["prose-blog", post.slug === "cost-comparison-local-ai-vs-cloud" && "center-h2"]}>
@@ -105,6 +98,7 @@ const fmt = (d: Date) =>
             Subscribe
           </button>
         </div>
+        <p class="mt-2 text-xs text-nord-500">No ads, no tracking, just posts about local AI. Unsubscribe at any time.</p>
         <p data-subscribe-status class="mt-2 text-xs text-nord-500" role="status" aria-live="polite"></p>
       </form>
     </details>
