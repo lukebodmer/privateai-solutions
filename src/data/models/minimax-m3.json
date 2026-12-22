@@ -382,39 +382,39 @@
       "snapshot_ext": "json"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 19,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/minimax-m3",
-      "fetched": "2026-11-26",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-11-26",
-      "snapshot_hash": "7e6c45802b6a4c506bfe862707eeac41f69c50a54d9565c3079ed3d9eaaf41eb",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "9b580464f536560cf0c0f962ed82ea9ed9e74bebbfc81c964363159fdbc5f286",
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.29,
+      "value": 0.3,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "ee486443913e227a0f38f081ad5aa327c48263671cf241b6e2bb202d7db5d4af",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 1.15,
+      "value": 1.2,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "ee486443913e227a0f38f081ad5aa327c48263671cf241b6e2bb202d7db5d4af",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.505,
+      "value": 0.525,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "ee486443913e227a0f38f081ad5aa327c48263671cf241b6e2bb202d7db5d4af",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
@@ -436,12 +436,12 @@
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.058,
+      "value": 0.06,
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "ee486443913e227a0f38f081ad5aa327c48263671cf241b6e2bb202d7db5d4af",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -453,12 +453,12 @@
       "quote": "MiniMax-M3"
     },
     "benchmark.arena_text_coding": {
-      "value": 1491,
+      "value": 1490,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-23",
+      "fetched": "2026-12-16",
       "verified_by": "auto",
-      "verified_at": "2026-11-23",
-      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
+      "verified_at": "2026-12-16",
+      "snapshot_hash": "957035ae56ae90ef0ec1a49ce04013f097437f4e5c7734d277368e7504c55d58",
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
@@ -513,6 +513,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "PrimaLabs",
+          "quantization": "nvfp4",
+          "input": 0.3,
+          "output": 1.2,
+          "cached_input": 0.06,
+          "context_length": 1048576
+        },
+        {
           "provider": "Parasail",
           "quantization": "fp8",
           "input": 0.45,
@@ -522,10 +530,10 @@
         }
       ],
       "source": "https://openrouter.ai/minimax/minimax-m3",
-      "fetched": "2026-12-09",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-09",
-      "snapshot_hash": "ff4b205f14bc364b0198b17d84b7b2211911bf8e8dcf1b585f2a3acb92deb5a1",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "ee486443913e227a0f38f081ad5aa327c48263671cf241b6e2bb202d7db5d4af",
       "snapshot_ext": "json"
     },
     "architecture.experts": {
@@ -554,21 +562,21 @@
       "verified_at": "2026-11-13"
     },
     "benchmark.arena_text_legal": {
-      "value": 1431,
+      "value": 1429,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-23",
+      "fetched": "2026-12-16",
       "verified_by": "auto",
-      "verified_at": "2026-11-23",
-      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
+      "verified_at": "2026-12-16",
+      "snapshot_hash": "957035ae56ae90ef0ec1a49ce04013f097437f4e5c7734d277368e7504c55d58",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {
-      "value": 1457,
+      "value": 1453,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-23",
+      "fetched": "2026-12-16",
       "verified_by": "auto",
-      "verified_at": "2026-11-23",
-      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
+      "verified_at": "2026-12-16",
+      "snapshot_hash": "957035ae56ae90ef0ec1a49ce04013f097437f4e5c7734d277368e7504c55d58",
       "snapshot_ext": "parquet"
     },
     "kv_cache_bytes_per_token": {

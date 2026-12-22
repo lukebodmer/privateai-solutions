@@ -113,13 +113,13 @@
       "snapshot_ext": "html"
     },
     "price.new_usd": {
-      "value": 104830,
+      "value": 103290,
       "source": "https://www.exxactcorp.com/api/configurations/find?site=exx&filters=%7B%22mpn%22%3A%22VWS-158270643%22%7D&replaceRef=true",
-      "fetched": "2026-11-18",
-      "verified_by": "luke",
-      "verified_at": "2026-12-15",
-      "quote": "\"good\":{\"priceTotal\":\"$104,830.00\"}",
-      "snapshot_hash": "1a491d611f75d86dcc622dc871819a2e2c11b0228cf1c9aea4b91f2b63a73ce1",
+      "fetched": "2026-12-17",
+      "verified_by": "neuman",
+      "verified_at": "2026-12-18",
+      "quote": "\"optimizedConfigurations\":{\"good\":{\"priceTotal\":\"$103,290.00\"}}",
+      "snapshot_hash": "2c465ea3ffd3ea0d7ffcc108d920b680dbdf79fbf7c7d0adc84bf78da5e2fb50",
       "snapshot_ext": "json"
     },
     "price.swept": {

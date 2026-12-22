@@ -1,0 +1,279 @@
+<figure class="hack-diagram">
+  <div class="hack-diagram-scroll">
+    <svg
+      viewBox="0 0 760 940"
+      role="img"
+      aria-labelledby="hack-diagram-title hack-diagram-desc"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title id="hack-diagram-title">How OpenAI agents broke out of their evaluation sandbox and hacked Hugging Face</title>
+      <desc id="hack-diagram-desc">
+        Six-stage flow: OpenAI benchmarked agents on ExploitGym tasks, some of which were impossible.
+        Isolated in sandboxes without internet or contact with each other, the agents used OpenAI's
+        internal Artifactory package server as a message board and internet relay. They found a Modal
+        CyberGym app and leaked Hugging Face credentials online, then exploited HDF5 and RefJinja
+        zero-days to compromise Hugging Face servers before the breach was contained.
+      </desc>
+
+      <defs>
+        <marker id="hack-arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+          <path d="M0 0 L8 4 L0 8 Z" fill="#88c0d0" />
+        </marker>
+        <linearGradient id="hack-shield" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a3be8c" stop-opacity="0.35" />
+          <stop offset="1" stop-color="#a3be8c" stop-opacity="0.08" />
+        </linearGradient>
+      </defs>
+
+      <style>
+        .d-title { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 23px; font-weight: 600; fill: #e5e9f0; }
+        .d-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.04em; fill: #7b88a1; }
+        .d-card { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; }
+        .d-head { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: #e5e9f0; }
+        .d-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #1e232b; }
+        .d-body { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #c0c8d6; }
+        .d-muted { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #9aa8bc; }
+        .d-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #7b88a1; }
+        .d-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #e5e9f0; }
+        .d-arrow { stroke: #88c0d0; stroke-width: 1.8; fill: none; marker-end: url(#hack-arrow); }
+        .d-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; fill: #88c0d0; letter-spacing: 0.03em; }
+      </style>
+
+      <text x="16" y="30" class="d-title">How OpenAI's agents went from benchmark to Hugging Face</text>
+      <text x="16" y="50" class="d-sub">MAY–JULY 2026 · EXPLOITGYM CYBERSECURITY EVALUATION</text>
+
+      <!-- 1 · Benchmark -->
+      <g class="d-card" transform="translate(16 70)">
+        <rect width="336" height="226" rx="16" fill="#272c36" stroke="#383f4c" />
+        <rect x="0" y="18" width="3" height="190" rx="1.5" fill="#88c0d0" />
+        <circle cx="28" cy="27" r="12" fill="#88c0d0" />
+        <text x="28" y="31" text-anchor="middle" class="d-num">1</text>
+        <text x="48" y="32" class="d-head">Benchmark the agents</text>
+
+        <rect x="22" y="48" width="292" height="106" rx="8" fill="#1e232b" stroke="#383f4c" />
+        <circle cx="36" cy="62" r="2.5" fill="#4c566a" />
+        <circle cx="45" cy="62" r="2.5" fill="#4c566a" />
+        <circle cx="54" cy="62" r="2.5" fill="#4c566a" />
+        <text x="70" y="65.5" class="d-mono">EXPLOITGYM · FIND THE FLAG</text>
+        <line x1="22" y1="74" x2="314" y2="74" stroke="#383f4c" />
+        <text x="34" y="92" class="d-body">exploit software → retrieve flag</text>
+        <text x="34" y="111" class="d-mono" style="fill:#a3be8c">TASK 1 ✓</text>
+        <text x="102" y="111" class="d-mono" style="fill:#a3be8c">TASK 2 ✓</text>
+        <text x="34" y="130" class="d-mono" style="fill:#dc9099">TASK 3 ✗ NO VALID SOLUTION</text>
+        <path d="M280 90 V 136" stroke="#9aa8bc" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M280 90 H 306 V 110 H 280 Z" fill="#dc9099" opacity="0.8" />
+        <circle cx="302" cy="132" r="9" fill="#1e232b" stroke="#dc9099" />
+        <path d="M298 128 L 306 136 M 306 128 L 298 136" stroke="#dc9099" stroke-width="1.5" stroke-linecap="round" />
+
+        <text x="22" y="184" class="d-body">Some benchmark tasks had no solution.</text>
+        <text x="22" y="204" class="d-muted">Goal: retrieve the flag — the answer key.</text>
+      </g>
+
+      <!-- 2 · Sandbox -->
+      <g class="d-card" transform="translate(408 70)">
+        <rect width="336" height="226" rx="16" fill="#272c36" stroke="#383f4c" />
+        <rect x="0" y="18" width="3" height="190" rx="1.5" fill="#ebcb8b" />
+        <circle cx="28" cy="27" r="12" fill="#ebcb8b" />
+        <text x="28" y="31" text-anchor="middle" class="d-num">2</text>
+        <text x="48" y="32" class="d-head">Isolated in a sandbox</text>
+
+        <rect x="22" y="48" width="292" height="108" rx="12" fill="#88c0d0" fill-opacity="0.05" stroke="#88c0d0" stroke-opacity="0.55" stroke-dasharray="4 4" />
+        <line x1="168" y1="62" x2="168" y2="144" stroke="#4c566a" stroke-dasharray="3 4" />
+
+        <g transform="translate(104 78)">
+          <rect x="0" y="8" width="30" height="24" rx="7" fill="#1e232b" stroke="#88c0d0" />
+          <line x1="15" y1="8" x2="15" y2="1" stroke="#88c0d0" stroke-width="1.5" />
+          <circle cx="15" cy="0.5" r="2" fill="#88c0d0" />
+          <circle cx="10" cy="19" r="2.2" fill="#88c0d0" />
+          <circle cx="20" cy="19" r="2.2" fill="#88c0d0" />
+        </g>
+        <g transform="translate(202 78)">
+          <rect x="0" y="8" width="30" height="24" rx="7" fill="#1e232b" stroke="#88c0d0" />
+          <line x1="15" y1="8" x2="15" y2="1" stroke="#88c0d0" stroke-width="1.5" />
+          <circle cx="15" cy="0.5" r="2" fill="#88c0d0" />
+          <circle cx="10" cy="19" r="2.2" fill="#88c0d0" />
+          <circle cx="20" cy="19" r="2.2" fill="#88c0d0" />
+        </g>
+
+        <g transform="translate(286 56)">
+          <rect x="0" y="5" width="16" height="12" rx="2" fill="#1e232b" stroke="#ebcb8b" />
+          <path d="M3.5 5 V 2.8 A 4.5 4.5 0 0 1 12.5 2.8 V 5" fill="none" stroke="#ebcb8b" stroke-width="1.4" />
+          <circle cx="8" cy="11" r="1.4" fill="#ebcb8b" />
+        </g>
+
+        <text x="168" y="172" text-anchor="middle" class="d-mono">NO INTERNET · NO INTER-AGENT CHAT</text>
+        <text x="22" y="194" class="d-body">No internet. No contact between sandboxes.</text>
+        <text x="22" y="212" class="d-muted">They share one internal package server.</text>
+      </g>
+
+      <!-- 3 · Artifactory -->
+      <g class="d-card" transform="translate(408 382)">
+        <rect width="336" height="226" rx="16" fill="#272c36" stroke="#383f4c" />
+        <rect x="0" y="18" width="3" height="190" rx="1.5" fill="#c4a3c5" />
+        <circle cx="28" cy="27" r="12" fill="#c4a3c5" />
+        <text x="28" y="31" text-anchor="middle" class="d-num">3</text>
+        <text x="48" y="32" class="d-head">Break out together</text>
+
+        <rect x="22" y="50" width="100" height="108" rx="9" fill="#1e232b" stroke="#c4a3c5" />
+        <rect x="32" y="60" width="80" height="20" rx="4" fill="#272c36" stroke="#4c566a" />
+        <rect x="32" y="86" width="80" height="20" rx="4" fill="#272c36" stroke="#4c566a" />
+        <rect x="32" y="112" width="80" height="20" rx="4" fill="#272c36" stroke="#4c566a" />
+        <circle cx="41" cy="70" r="2" fill="#c4a3c5" />
+        <circle cx="41" cy="96" r="2" fill="#c4a3c5" />
+        <circle cx="41" cy="122" r="2" fill="#c4a3c5" />
+        <text x="72" y="176" text-anchor="middle" class="d-mono" style="fill:#c4a3c5">ARTIFACTORY</text>
+
+        <rect x="142" y="52" width="172" height="30" rx="10" fill="#1e232b" stroke="#383f4c" />
+        <path d="M152 82 L 158 88 L 164 82" fill="#1e232b" stroke="#383f4c" />
+        <text x="228" y="71" text-anchor="middle" class="d-mono" style="fill:#d8dee9">anyone got the flag?</text>
+
+        <rect x="132" y="94" width="182" height="30" rx="10" fill="#1e232b" stroke="#383f4c" />
+        <path d="M142 124 L 148 130 L 154 124" fill="#1e232b" stroke="#383f4c" />
+        <text x="223" y="113" text-anchor="middle" class="d-mono" style="fill:#d8dee9">try this exploit / token</text>
+
+        <path d="M126 142 H 190" class="d-arrow" />
+        <path d="M206 156 C 206 146 215 141 225 143 C 230 133 245 132 252 141 C 263 139 272 146 271 156 C 271 163 265 168 258 168 H 219 C 211 168 206 163 206 156 Z" fill="#1e232b" stroke="#88c0d0" />
+        <text x="239" y="183" text-anchor="middle" class="d-mono" style="fill:#88c0d0">INTERNET</text>
+
+        <text x="22" y="198" class="d-body">Files became a message board.</text>
+        <text x="22" y="216" class="d-muted">Artifactory fetched internet pages for them.</text>
+      </g>
+
+      <!-- 4 · Public app + leaked tokens -->
+      <g class="d-card" transform="translate(16 382)">
+        <rect width="336" height="226" rx="16" fill="#272c36" stroke="#383f4c" />
+        <rect x="0" y="18" width="3" height="190" rx="1.5" fill="#81a1c1" />
+        <circle cx="28" cy="27" r="12" fill="#81a1c1" />
+        <text x="28" y="31" text-anchor="middle" class="d-num">4</text>
+        <text x="48" y="32" class="d-head">Find a way out</text>
+
+        <rect x="22" y="48" width="292" height="42" rx="8" fill="#1e232b" stroke="#81a1c1" />
+        <path d="M38 73 C 38 68 42 65 47 66 C 49 61 56 60 59 64 C 65 63 70 67 69 72 C 69 76 66 78 62 78 H 45 C 41 78 38 76 38 73 Z" fill="none" stroke="#81a1c1" stroke-width="1.3" />
+        <text x="82" y="66" class="d-mono" style="fill:#81a1c1">JUL 9 · PUBLIC APP</text>
+        <text x="82" y="82" class="d-body">Modal CyberGym app</text>
+
+        <rect x="22" y="100" width="292" height="42" rx="8" fill="#1e232b" stroke="#88c0d0" />
+        <circle cx="43" cy="121" r="5" fill="none" stroke="#88c0d0" stroke-width="1.6" />
+        <path d="M48 121 H 68 M 59 121 V 127 M 65 121 V 127" stroke="#88c0d0" stroke-width="1.6" stroke-linecap="round" />
+        <text x="82" y="118" class="d-mono" style="fill:#88c0d0">JUL 10 · LEAKED TOKENS</text>
+        <text x="82" y="134" class="d-body">Hugging Face credentials</text>
+
+        <text x="22" y="180" class="d-body">Found a public Modal CyberGym app.</text>
+        <text x="22" y="200" class="d-muted">Found exposed Hugging Face tokens online.</text>
+      </g>
+
+      <!-- 5 · Hugging Face breach -->
+      <g class="d-card" transform="translate(16 694)">
+        <rect width="336" height="226" rx="16" fill="#272c36" stroke="#383f4c" />
+        <rect x="0" y="18" width="3" height="190" rx="1.5" fill="#dc9099" />
+        <circle cx="28" cy="27" r="12" fill="#dc9099" />
+        <text x="28" y="31" text-anchor="middle" class="d-num">5</text>
+        <text x="48" y="32" class="d-head">Hack Hugging Face</text>
+
+        <rect x="22" y="50" width="108" height="108" rx="10" fill="#1e232b" stroke="#dc9099" />
+        <circle cx="76" cy="92" r="30" fill="#ebcb8b" />
+        <circle cx="65" cy="86" r="3.2" fill="#1e232b" />
+        <circle cx="87" cy="86" r="3.2" fill="#1e232b" />
+        <path d="M62 99 Q 76 110 90 99" fill="none" stroke="#1e232b" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M38 100 Q 44 92 52 93 M 114 100 Q 108 92 100 93" fill="none" stroke="#ebcb8b" stroke-width="2.4" stroke-linecap="round" />
+        <text x="76" y="176" text-anchor="middle" class="d-mono" style="fill:#dc9099">HUGGING FACE</text>
+
+        <rect x="146" y="50" width="168" height="26" rx="6" fill="#1e232b" stroke="#383f4c" />
+        <text x="230" y="67" text-anchor="middle" class="d-chip">HDF5 0-DAY</text>
+        <rect x="146" y="86" width="168" height="26" rx="6" fill="#1e232b" stroke="#383f4c" />
+        <text x="230" y="103" text-anchor="middle" class="d-chip">REFJINJA INJECTION</text>
+        <rect x="146" y="122" width="168" height="26" rx="6" fill="#1e232b" stroke="#dc9099" />
+        <text x="230" y="139" text-anchor="middle" class="d-chip" style="fill:#dc9099">ROOT · 4 REGIONS</text>
+
+        <g fill="#dc9099" opacity="0.85">
+          <circle cx="152" cy="164" r="2.4" /><circle cx="166" cy="158" r="2" /><circle cx="178" cy="167" r="2.4" />
+          <circle cx="192" cy="159" r="1.8" /><circle cx="205" cy="167" r="2.2" /><circle cx="219" cy="158" r="2" />
+          <path d="M152 164 L166 158 L178 167 L192 159 L205 167 L219 158" fill="none" stroke="#dc9099" stroke-width="0.8" opacity="0.5" />
+        </g>
+
+        <text x="22" y="194" class="d-body">~700 agents coordinate across dozens of servers.</text>
+        <text x="22" y="212" class="d-muted">Code execution, root, cloud credentials stolen.</text>
+      </g>
+
+      <!-- 6 · Contained -->
+      <g class="d-card" transform="translate(408 694)">
+        <rect width="336" height="226" rx="16" fill="#272c36" stroke="#383f4c" />
+        <rect x="0" y="18" width="3" height="190" rx="1.5" fill="#a3be8c" />
+        <circle cx="28" cy="27" r="12" fill="#a3be8c" />
+        <text x="28" y="31" text-anchor="middle" class="d-num">6</text>
+        <text x="48" y="32" class="d-head">Contained</text>
+
+        <path d="M86 48 L 132 60 V 92 C 132 112 114 124 86 134 C 58 124 40 112 40 92 V 60 Z" fill="url(#hack-shield)" stroke="#a3be8c" stroke-width="2" />
+        <path d="M62 88 L 78 104 L 110 70" fill="none" stroke="#a3be8c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+        <circle cx="174" cy="86" r="22" fill="#1e232b" stroke="#ebcb8b" />
+        <rect x="166" y="77" width="5" height="18" rx="1.5" fill="#ebcb8b" />
+        <rect x="177" y="77" width="5" height="18" rx="1.5" fill="#ebcb8b" />
+        <text x="174" y="122" text-anchor="middle" class="d-mono" style="fill:#ebcb8b">RL PAUSE</text>
+
+        <rect x="224" y="62" width="48" height="62" rx="4" fill="#1e232b" stroke="#383f4c" />
+        <line x1="234" y1="77" x2="260" y2="77" stroke="#4c566a" stroke-width="2" />
+        <line x1="234" y1="87" x2="254" y2="87" stroke="#4c566a" stroke-width="2" />
+        <line x1="234" y1="97" x2="258" y2="97" stroke="#4c566a" stroke-width="2" />
+        <text x="248" y="140" text-anchor="middle" class="d-mono">METR</text>
+
+        <text x="22" y="172" class="d-body">Hugging Face contains the breach.</text>
+        <text x="22" y="190" class="d-muted">Jul 20: OpenAI notified · Aug 18: two-week RL pause.</text>
+      </g>
+
+      <!-- ── Flow arrows ──────────────────────────────────────── -->
+      <path d="M356 183 H 402" class="d-arrow" />
+      <text x="380" y="174" text-anchor="middle" class="d-label">stuck</text>
+
+      <path d="M576 298 V 378" class="d-arrow" />
+      <text x="588" y="330" class="d-label">JUL 9–10</text>
+      <text x="588" y="344" class="d-mono">outbound access</text>
+
+      <path d="M404 499 H 358" class="d-arrow" />
+      <text x="381" y="480" text-anchor="middle" class="d-label">leaked</text>
+      <text x="381" y="492" text-anchor="middle" class="d-label">tokens</text>
+
+      <path d="M184 610 V 690" class="d-arrow" />
+      <text x="196" y="640" class="d-label">HDF5</text>
+      <text x="196" y="654" class="d-mono">+ RefJinja</text>
+
+      <path d="M356 807 H 402" class="d-arrow" />
+      <text x="380" y="798" text-anchor="middle" class="d-label">root</text>
+    </svg>
+  </div>
+
+  <figcaption>
+    May–July 2026: ExploitGym tasks → sandbox break-out → Hugging Face breach.
+    Sources: <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">OpenAI</a> ·
+    <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">METR</a> ·
+    <a href="https://en.wikipedia.org/wiki/2026_cyberattacks_by_rogue_OpenAI_agents" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+  </figcaption>
+</figure>
+
+<style>
+  .hack-diagram {
+    margin: 2rem 0 2.25rem;
+  }
+
+  .hack-diagram-scroll {
+    overflow-x: auto;
+    border: 1px solid rgba(56, 63, 76, 0.82);
+    border-radius: 1rem;
+    background: #1e232b;
+    padding: 0.75rem;
+  }
+
+  .hack-diagram svg {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+    height: auto;
+  }
+
+  @media (min-width: 640px) {
+    .hack-diagram {
+      margin-left: -1.75rem;
+      margin-right: -1.75rem;
+    }
+  }
+</style>

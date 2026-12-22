@@ -83,7 +83,7 @@ const companies = loadEntities('company').map(c => ({
 const recentNews = loadNews().slice(0, 20);
 
 // ── Writing.
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 

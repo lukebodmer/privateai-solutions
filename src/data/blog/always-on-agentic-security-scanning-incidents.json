@@ -1,0 +1,281 @@
+{
+  "window": "Last two months · Oct 19 – Dec 20, 2026",
+  "groups": [
+    {
+      "label": "Agentic attack campaigns",
+      "tone": "violet",
+      "items": [
+        {
+          "date": "Dec 10",
+          "title": "290 organizations in 60 countries",
+          "detail": "VAPOR PANDA hit ~290 orgs in ~60 countries with ARTEX",
+          "source": {
+            "label": "CrowdStrike",
+            "href": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+          }
+        },
+        {
+          "date": "Nov 12",
+          "title": "Semiconductor, defense, civil-society targets",
+          "detail": "Cairn ran 25 autonomous ops; at least 10 organizations breached",
+          "source": {
+            "label": "Unit 42",
+            "href": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
+          }
+        },
+        {
+          "date": "Oct 21",
+          "title": "ConnectWise / Microsoft 365",
+          "detail": "Storm-0940 used ARTEX to target 2,250+ Microsoft 365 tenants",
+          "source": {
+            "label": "Microsoft",
+            "href": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+          }
+        },
+        {
+          "date": "Oct 19",
+          "title": "100+ websites",
+          "detail": "One operator used Cairn agents to breach sites like John Deere",
+          "source": {
+            "label": "The Verge",
+            "href": "https://www.theverge.com/ai-artificial-intelligence/1013643/ai-agents-hack-john-deere-shark-ninja-cummins"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Government and public sector",
+      "tone": "amber",
+      "items": [
+        {
+          "date": "Dec 17",
+          "title": "Orlen",
+          "detail": "Refinery IT systems cut and gas trading halted",
+          "source": {
+            "label": "Reuters",
+            "href": "https://www.reuters.com/business/energy/polands-orlen-confirms-cyberattack-halts-gas-trading-exchange-2026-12-17/"
+          }
+        },
+        {
+          "date": "Dec 16",
+          "title": "US Justice Department",
+          "detail": "Legacy emergency-alert system breached and offline",
+          "source": {
+            "label": "BleepingComputer",
+            "href": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+          }
+        },
+        {
+          "date": "Dec 10",
+          "title": "Changi Airport",
+          "detail": "Passport data of 1.7M passengers exposed",
+          "source": {
+            "label": "Changi Airport",
+            "href": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html"
+          }
+        },
+        {
+          "date": "Dec 9",
+          "title": "NASA, DOE, USPTO + ~80 agencies",
+          "detail": "NemesIIS/ARTEX backdoors on 81 servers in under 13 hours",
+          "source": {
+            "label": "Reuters",
+            "href": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/"
+          }
+        },
+        {
+          "date": "Dec 4",
+          "title": "Australia Post",
+          "detail": "Data of 5M customers and 335k staff accessed",
+          "source": {
+            "label": "Australia Post",
+            "href": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident"
+          }
+        },
+        {
+          "date": "Nov 30",
+          "title": "Government of Canada",
+          "detail": "AI-enabled intrusion detected across government networks",
+          "source": {
+            "label": "Treasury Board statement",
+            "href": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+          }
+        },
+        {
+          "date": "Nov 27",
+          "title": "College Board",
+          "detail": "AI tools accessed student account and financial-aid systems",
+          "source": {
+            "label": "College Board",
+            "href": "https://newsroom.collegeboard.org/securityupdate"
+          }
+        },
+        {
+          "date": "Nov 26",
+          "title": "UK Department for Work and Pensions",
+          "detail": "AI-enabled attack took benefits and pensions systems offline",
+          "source": {
+            "label": "GOV.UK",
+            "href": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+          }
+        },
+        {
+          "date": "Nov 23",
+          "title": "US State Department (SHIFTS)",
+          "detail": "Global embassy payment system breached and shut down",
+          "source": {
+            "label": "NBC News",
+            "href": "https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305"
+          }
+        },
+        {
+          "date": "Oct 22",
+          "title": "European Commission",
+          "detail": "AI-assisted attack disrupted systems and exposed staff data",
+          "source": {
+            "label": "AP",
+            "href": "https://apnews.com/article/cyberattack-european-union-artificial-intelligence-ai-79705095e8141cd650196dbff1cf3c70"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Companies, finance and retail",
+      "tone": "red",
+      "items": [
+        {
+          "date": "Dec 15",
+          "title": "Sainsbury's",
+          "detail": "Customer names, emails and phone numbers accessed",
+          "source": {
+            "label": "Guardian",
+            "href": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack"
+          }
+        },
+        {
+          "date": "Dec 15",
+          "title": "Athene, MetLife, Principal Financial",
+          "detail": "US insurers disclosed breaches during the AI-driven wave",
+          "source": {
+            "label": "TechCrunch",
+            "href": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+          }
+        },
+        {
+          "date": "Dec 8",
+          "title": "Nestlé, Standard Chartered, AGCO",
+          "detail": "Three companies disclosed separate attacks the same day",
+          "source": {
+            "label": "TNW",
+            "href": "https://thenextweb.com/news/cyberattacks-agco-nestle-standard-chartered-transnet"
+          }
+        },
+        {
+          "date": "Dec 5",
+          "title": "Interac",
+          "detail": "AI-assisted breach exposed customer and staff data",
+          "source": {
+            "label": "Interac",
+            "href": "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/"
+          }
+        },
+        {
+          "date": "Dec 4",
+          "title": "Woolworths",
+          "detail": "14M customer records accessed; shopping offline a week+",
+          "source": {
+            "label": "AP",
+            "href": "https://apnews.com/article/woolworths-cyberattack-bunnings-australia-customer-data-hackers-40cfabe0729ebd9aa6aef460ac64d43b"
+          }
+        },
+        {
+          "date": "Dec 4",
+          "title": "DoorDash",
+          "detail": "AI tools accessed names, emails, phones and addresses",
+          "source": {
+            "label": "DoorDash",
+            "href": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+          }
+        },
+        {
+          "date": "Nov 18",
+          "title": "Allstate",
+          "detail": "AI-driven attacks forced weeks of rolling outages",
+          "source": {
+            "label": "Allstate",
+            "href": "https://www.allstate.com/serviceupdate"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Agentic supply chain and tooling",
+      "tone": "teal",
+      "items": [
+        {
+          "date": "Dec 15",
+          "title": "VMware vCenter (Japan)",
+          "detail": "AI-assisted attacker hijacked SSO directory in 69 seconds",
+          "source": {
+            "label": "Register",
+            "href": "https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858"
+          }
+        },
+        {
+          "date": "Dec 12",
+          "title": "Vite dev servers",
+          "detail": "Backdoor stole Claude Code, Codex and Gemini CLI logins",
+          "source": {
+            "label": "The Hacker News",
+            "href": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+          }
+        },
+        {
+          "date": "Dec 10",
+          "title": "zotero-mcp-server",
+          "detail": "Malicious release installed malware on Windows and macOS",
+          "source": {
+            "label": "The Hacker News",
+            "href": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+          }
+        },
+        {
+          "date": "Dec 7",
+          "title": "US logistics firm + 2 insurers",
+          "detail": "AI agent cracked SSO servers for OTP seeds and keys",
+          "source": {
+            "label": "Register",
+            "href": "https://www.theregister.com/security/2026/12/07/now-were-starting-to-see-ai-bots-fake-sign-in-credentials-after-learning-from-past-attacks/5315159"
+          }
+        },
+        {
+          "date": "Dec 7",
+          "title": "400+ GitHub repositories",
+          "detail": "AI-Hulud worm hid payloads in agent config files",
+          "source": {
+            "label": "Cybernews",
+            "href": "https://cybernews.com/security/ai-hulud-github-coding-assistant-credential-theft/"
+          }
+        },
+        {
+          "date": "Dec 7",
+          "title": "531 websites",
+          "detail": "Fake backup skill tricked agents into pushing repos to attacker",
+          "source": {
+            "label": "The Hacker News",
+            "href": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+          }
+        },
+        {
+          "date": "Dec 2",
+          "title": "Unnamed ISP",
+          "detail": "AI-assisted attacker reached subscriber data in 7 minutes",
+          "source": {
+            "label": "The Hacker News",
+            "href": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html"
+          }
+        }
+      ]
+    }
+  ]
+}

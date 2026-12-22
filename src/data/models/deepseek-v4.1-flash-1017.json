@@ -255,60 +255,52 @@
       "verified_at": "2026-11-12"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.18,
+      "value": 0.15,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-16",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
+      "verified_at": "2026-12-16",
+      "snapshot_hash": "dc5a9531f85acd2bac3f87605a57dbd349deb8e02707345b2d3955db914f21ec",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 0.72,
+      "value": 0.65,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "84fa578a6efc2572b15baaa34955c9ebfd115c8a16d53759e953729f8cdabe49",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.0051,
+      "value": 0.0048,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "84fa578a6efc2572b15baaa34955c9ebfd115c8a16d53759e953729f8cdabe49",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.315,
+      "value": 0.2697,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "84fa578a6efc2572b15baaa34955c9ebfd115c8a16d53759e953729f8cdabe49",
       "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 0.085,
+      "value": 0.0963,
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-16",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
+      "verified_at": "2026-12-16",
+      "snapshot_hash": "dc5a9531f85acd2bac3f87605a57dbd349deb8e02707345b2d3955db914f21ec",
       "snapshot_ext": "json"
     },
     "providers": {
       "value": [
-        {
-          "provider": "Relace",
-          "quantization": "fp4",
-          "input": 0.08,
-          "output": 0.1,
-          "cached_input": 0.006,
-          "context_length": 1048576
-        },
         {
           "provider": "Ambient",
           "quantization": "fp4",
@@ -344,8 +336,8 @@
         {
           "provider": "ModelRun",
           "quantization": "fp4",
-          "input": 0.055,
-          "output": 0.29,
+          "input": 0.06,
+          "output": 0.28,
           "cached_input": 0.001,
           "context_length": 1048576
         },
@@ -358,19 +350,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "Sail Research",
-          "quantization": "fp4",
+          "provider": "Hyperbolic",
+          "quantization": "fp8",
           "input": 0.07,
-          "output": 0.3,
-          "cached_input": 0.0005,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Sail Research",
-          "quantization": "fp4",
-          "input": 0.07,
-          "output": 0.3,
-          "cached_input": 0.0005,
+          "output": 0.28,
+          "cached_input": 0.0014,
           "context_length": 1048576
         },
         {
@@ -399,10 +383,26 @@
         },
         {
           "provider": "Relace",
-          "quantization": "fp4",
+          "quantization": "unknown",
           "input": 0.02,
           "output": 0.5,
           "cached_input": 0.015,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Sail Research",
+          "quantization": "fp4",
+          "input": 0.09,
+          "output": 0.3,
+          "cached_input": 0.0001,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Sail Research",
+          "quantization": "fp4",
+          "input": 0.09,
+          "output": 0.3,
+          "cached_input": 0.0001,
           "context_length": 1048576
         },
         {
@@ -416,17 +416,9 @@
         {
           "provider": "Wafer",
           "quantization": "mxfp4",
-          "input": 0.036,
-          "output": 0.5,
-          "cached_input": 0.01,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Morph",
-          "quantization": "fp8",
-          "input": 0.059,
-          "output": 0.52,
-          "cached_input": 0.005,
+          "input": 0.04,
+          "output": 0.555,
+          "cached_input": 0.0111,
           "context_length": 1048576
         },
         {
@@ -436,6 +428,30 @@
           "output": 0.5,
           "cached_input": 0.0065,
           "context_length": 1048576
+        },
+        {
+          "provider": "Relace",
+          "quantization": "unknown",
+          "input": 0.1,
+          "output": 0.4,
+          "cached_input": 0.002,
+          "context_length": 1048576
+        },
+        {
+          "provider": "InferenceNet",
+          "quantization": "fp8",
+          "input": 0.07,
+          "output": 0.5,
+          "cached_input": 0.006,
+          "context_length": 1040000
+        },
+        {
+          "provider": "InferenceNet",
+          "quantization": "fp8",
+          "input": 0.07,
+          "output": 0.5,
+          "cached_input": 0.006,
+          "context_length": 1040000
         },
         {
           "provider": "PrimaLabs",
@@ -454,6 +470,14 @@
           "context_length": 1024000
         },
         {
+          "provider": "Doubleword",
+          "quantization": "fp8",
+          "input": 0.11,
+          "output": 0.44,
+          "cached_input": 0.0044,
+          "context_length": 1048576
+        },
+        {
           "provider": "Reka",
           "quantization": "unknown",
           "input": 0.1,
@@ -470,27 +494,19 @@
           "context_length": 1048576
         },
         {
-          "provider": "InferenceNet",
+          "provider": "Venice",
           "quantization": "fp8",
-          "input": 0.088,
-          "output": 0.698,
-          "cached_input": 0.009,
-          "context_length": 1040000
+          "input": 0.132,
+          "output": 0.534,
+          "cached_input": 0.0036,
+          "context_length": 1000000
         },
         {
-          "provider": "InferenceNet",
-          "quantization": "fp8",
-          "input": 0.088,
-          "output": 0.698,
-          "cached_input": 0.009,
-          "context_length": 1040000
-        },
-        {
-          "provider": "Fireworks",
+          "provider": "Anyscale",
           "quantization": "unknown",
-          "input": 0.15,
-          "output": 0.6,
-          "cached_input": 0.003,
+          "input": 0.144,
+          "output": 0.576,
+          "cached_input": 0.0029,
           "context_length": 1048576
         },
         {
@@ -502,8 +518,8 @@
           "context_length": 1048576
         },
         {
-          "provider": "Pareto Inference",
-          "quantization": "fp8",
+          "provider": "Fireworks",
+          "quantization": "unknown",
           "input": 0.15,
           "output": 0.6,
           "cached_input": 0.003,
@@ -519,23 +535,23 @@
         },
         {
           "provider": "Particle AI",
-          "quantization": "unknown",
+          "quantization": "fp8",
           "input": 0.05,
           "output": 0.9,
           "cached_input": 0.003,
           "context_length": 1048576
         },
         {
-          "provider": "Ionstream",
+          "provider": "PrimeIntellect",
           "quantization": "unknown",
-          "input": 0.21,
-          "output": 0.62,
-          "cached_input": 0.0105,
+          "input": 0.1358,
+          "output": 0.7,
+          "cached_input": 0.007,
           "context_length": 1048576
         },
         {
-          "provider": "Makora",
-          "quantization": "fp8",
+          "provider": "Inceptron",
+          "quantization": "fp4",
           "input": 0.15,
           "output": 0.8,
           "cached_input": 0.006,
@@ -548,38 +564,6 @@
           "output": 0.72,
           "cached_input": 0.0036,
           "context_length": 1000000
-        },
-        {
-          "provider": "AnyScale",
-          "quantization": "unknown",
-          "input": 0.18,
-          "output": 0.72,
-          "cached_input": 0.0036,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "input": 0.18,
-          "output": 0.72,
-          "cached_input": 0.0045,
-          "context_length": 1000000
-        },
-        {
-          "provider": "PrimeIntellect",
-          "quantization": "unknown",
-          "input": 0.194,
-          "output": 0.7,
-          "cached_input": 0.007,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Inceptron",
-          "quantization": "fp4",
-          "input": 0.175,
-          "output": 0.8,
-          "cached_input": 0.006,
-          "context_length": 1048576
         },
         {
           "provider": "DigitalOcean",
@@ -595,6 +579,14 @@
           "input": 0.2,
           "output": 0.8,
           "cached_input": 0.004,
+          "context_length": 1048576
+        },
+        {
+          "provider": "CoreWeave",
+          "quantization": "fp8",
+          "input": 0.3,
+          "output": 0.6,
+          "cached_input": 0.006,
           "context_length": 1048576
         },
         {
@@ -614,11 +606,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "Doubleword",
+          "provider": "Mistral",
           "quantization": "fp8",
           "input": 0.24,
           "output": 0.96,
-          "cached_input": 0.0048,
+          "cached_input": 0.0056,
           "context_length": 1048576
         },
         {
@@ -642,15 +634,7 @@
           "quantization": "fp8",
           "input": 0.3,
           "output": 1.2,
-          "cached_input": 0.03,
-          "context_length": 1048576
-        },
-        {
-          "provider": "CoreWeave",
-          "quantization": "fp8",
-          "input": 0.3,
-          "output": 1.2,
-          "cached_input": 0.006,
+          "cached_input": 0.003,
           "context_length": 1048576
         },
         {
@@ -668,6 +652,14 @@
           "output": 1.2,
           "cached_input": 0.006,
           "context_length": 1048576
+        },
+        {
+          "provider": "Inworld",
+          "quantization": "unknown",
+          "input": 0.3,
+          "output": 1.2,
+          "cached_input": 0.006,
+          "context_length": 524288
         },
         {
           "provider": "Mistral",
@@ -726,6 +718,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "BaseTen",
+          "quantization": "unknown",
+          "input": 0.39,
+          "output": 1.56,
+          "cached_input": 0.0091,
+          "context_length": 1048576
+        },
+        {
           "provider": "Fireworks",
           "quantization": "unknown",
           "input": 0.45,
@@ -758,16 +758,8 @@
           "context_length": 1048576
         },
         {
-          "provider": "Morph",
-          "quantization": "fp8",
-          "input": 0.6,
-          "output": 2.4,
-          "cached_input": 0.014,
-          "context_length": 1048576
-        },
-        {
           "provider": "Particle AI",
-          "quantization": "unknown",
+          "quantization": "fp8",
           "input": 0.6,
           "output": 2.4,
           "cached_input": 0.012,
@@ -791,19 +783,19 @@
         }
       ],
       "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "c2bbf7980696729cba029f8b962550dfd2723cf723cc0c570c5aa973a1a08760",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "84fa578a6efc2572b15baaa34955c9ebfd115c8a16d53759e953729f8cdabe49",
       "snapshot_ext": "json"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 32,
+      "value": 31,
       "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-      "fetched": "2026-12-02",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-02",
-      "snapshot_hash": "a32c4133ff12027a31b2762f13dce6387d6203f99cbbe7f3ca0d712d21b236c9",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "9b580464f536560cf0c0f962ed82ea9ed9e74bebbfc81c964363159fdbc5f286",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {

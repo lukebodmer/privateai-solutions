@@ -454,12 +454,12 @@
       "snapshot_ext": "json"
     },
     "benchmark.aa_intelligence_index": {
-      "value": 23,
+      "value": null,
       "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b-high",
-      "fetched": "2026-12-14",
+      "fetched": "2026-12-19",
       "verified_by": "auto",
-      "verified_at": "2026-12-14",
-      "snapshot_hash": "47b6b775b54f98d77fb3eafb6075926328ada4860b2ed67b9572e5a7876add45",
+      "verified_at": "2026-12-19",
+      "snapshot_hash": "9b580464f536560cf0c0f962ed82ea9ed9e74bebbfc81c964363159fdbc5f286",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
@@ -492,10 +492,10 @@
     "pricing.output_per_m_usd": {
       "value": 0.36,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-14",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "8388cdb6f57901727379e0df2da11fe2627cc7705bb5480e0feb0f91c615a695",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
@@ -510,37 +510,37 @@
     "pricing.blended_per_m_usd": {
       "value": 0.135,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-14",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "8388cdb6f57901727379e0df2da11fe2627cc7705bb5480e0feb0f91c615a695",
       "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 0.054,
+      "value": 0.0525,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-14",
+      "fetched": "2026-12-17",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "verified_at": "2026-12-17",
+      "snapshot_hash": "b53f5178f93cab11cbb44def9ce77a0fbbe601549423f6aac6a41f9da4f0650a",
       "snapshot_ext": "json"
     },
     "providers": {
       "value": [
+        {
+          "provider": "Venice",
+          "quantization": "fp8",
+          "input": 0.02,
+          "output": 0.15,
+          "cached_input": null,
+          "context_length": 500000
+        },
         {
           "provider": "Darkbloom",
           "quantization": "int4",
           "input": 0.024,
           "output": 0.144,
           "cached_input": 0.0012,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Chutes",
-          "quantization": "fp4",
-          "input": 0.029,
-          "output": 0.175,
-          "cached_input": 0.0014,
           "context_length": 1048576
         },
         {
@@ -552,23 +552,39 @@
           "context_length": 1048576
         },
         {
-          "provider": "Venice",
-          "quantization": "fp8",
-          "input": 0.04,
-          "output": 0.3,
-          "cached_input": null,
-          "context_length": 500000
+          "provider": "Chutes",
+          "quantization": "fp4",
+          "input": 0.036,
+          "output": 0.22,
+          "cached_input": 0.0018,
+          "context_length": 1048576
         },
         {
           "provider": "Io Net",
           "quantization": "fp8",
-          "input": 0.048,
-          "output": 0.288,
-          "cached_input": 0.0024,
+          "input": 0.045,
+          "output": 0.268,
+          "cached_input": 0.0023,
           "context_length": 262144
         },
         {
-          "provider": "Makora",
+          "provider": "Featherless",
+          "quantization": "bf16",
+          "input": 0.045,
+          "output": 0.27,
+          "cached_input": 0.0023,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Pearl Research",
+          "quantization": "fp8",
+          "input": 0.04,
+          "output": 0.3,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
+          "provider": "NextBit",
           "quantization": "fp4",
           "input": 0.06,
           "output": 0.35,
@@ -592,6 +608,14 @@
           "context_length": 1000000
         },
         {
+          "provider": "CoreWeave",
+          "quantization": "bf16",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
           "provider": "DeepInfra",
           "quantization": "fp4",
           "input": 0.06,
@@ -600,12 +624,12 @@
           "context_length": 1048576
         },
         {
-          "provider": "Featherless",
-          "quantization": "bf16",
+          "provider": "Inworld",
+          "quantization": "unknown",
           "input": 0.06,
           "output": 0.36,
           "cached_input": 0.003,
-          "context_length": 1048576
+          "context_length": 983040
         },
         {
           "provider": "Modal",
@@ -641,10 +665,10 @@
         }
       ],
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-15",
+      "fetched": "2026-12-22",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "b6d38079287dc42deae97ffe8fe3f352b95d19b0ec61a8098d8f982ca04e743b",
+      "verified_at": "2026-12-22",
+      "snapshot_hash": "8388cdb6f57901727379e0df2da11fe2627cc7705bb5480e0feb0f91c615a695",
       "snapshot_ext": "json"
     },
     "benchmark.arena_agent_code": {
