@@ -20,11 +20,13 @@ contact, booking and subscribe forms send notifications through Resend from
   footer promises. Adding the site in Web Analytics would add per-page views
   and Core Web Vitals; a proxied zone gets the beacon injected at the edge, so
   no snippet belongs in the layouts.
-- **DMARC is in quarantine.** `_dmarc` publishes `p=quarantine` with reports
-  to Cloudflare DMARC Management. Proton and Resend mail pass SPF, DKIM and
-  DMARC; keep the `rua` address (it feeds the dashboard) and move the policy
-  to `reject` once reports stay clean. The root SPF record ends `~all`;
-  consider `-all` once nothing else sends as the domain.
+- **`TODO(DMARC)` — tighten `_dmarc` to `p=reject`.** It currently publishes
+  `p=quarantine` with reports to Cloudflare DMARC Management. Proton and
+  Resend mail pass SPF, DKIM and DMARC; wait ~1–2 weeks of clean reports from
+  2026-12-22 (target 2027-01-05 or later), confirm a Proton-sent message shows
+  SPF/DKIM/DMARC pass, then change to `p=reject` keeping the `rua` address.
+  The root SPF record ends `~all`; consider `-all` once nothing else sends as
+  the domain. See `../business/operations/email.md`.
 - **Commits are authored `lukejbodmer@gmail.com`** — a personal address in a
   public history. Add and verify `info@privateai.solutions` on GitHub, then
   set it in git.
