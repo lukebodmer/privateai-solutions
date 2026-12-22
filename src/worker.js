@@ -4,14 +4,16 @@
  *
  * Every page is a static asset served straight out of dist. This Worker runs
  * for /api/* only (assets.run_worker_first in wrangler.jsonc), and a
- * submission is emailed to the address the send_email binding names, with the
- * visitor's address in Reply-To so that replying goes back to them.
+ * submission is sent through the Resend API to info@privateai.solutions, with
+ * the visitor's address in Reply-To so that replying goes back to them.
  *
- * Nothing is stored: the message or subscriber exists in the inbox and nowhere else.
+ * The Worker stores nothing: the message or subscriber goes straight to
+ * Resend, which delivers it to the inbox. Resend retains its own delivery
+ * logs on its plan's schedule.
  */
 
-const DESTINATION = 'lukejbodmer@gmail.com';
-const FROM = 'noreply@privateai.solutions';
+const DESTINATION = 'info@privateai.solutions';
+const FROM = 'Private AI Solutions <noreply@send.privateai.solutions>';
 const MAX_BODY = 20_000;
 
 export default {
@@ -31,6 +33,33 @@ export default {
 
 function methodNotAllowed() {
   return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'POST' } });
+}
+
+/**
+ * Send a notification through Resend over HTTPS. Workers cannot open SMTP
+ * connections, and Proton does not offer a transactional sending API, so form
+ * delivery uses Resend on the send.privateai.solutions subdomain.
+ */
+async function sendMail(env, { replyTo, subject, text, html }) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: FROM,
+      to: [DESTINATION],
+      reply_to: replyTo,
+      subject,
+      text,
+      html,
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`Resend ${res.status}: ${detail.slice(0, 300)}`);
+  }
 }
 
 async function submit(request, env) {
@@ -98,16 +127,9 @@ async function submit(request, env) {
       ].join('');
 
   try {
-    await env.CONTACT.send({
-      to: DESTINATION,
-      from: { email: FROM, name: 'Private AI Solutions' },
-      replyTo: email,
-      subject,
-      text,
-      html,
-    });
+    await sendMail(env, { replyTo: email, subject, text, html });
   } catch (err) {
-    console.error('form send failed', err?.code ?? '', err?.message ?? err);
+    console.error('form send failed', err?.message ?? err);
     return fail('The message could not be sent. Please email info@privateai.solutions directly.', 500, booking);
   }
   return back(booking);
@@ -134,16 +156,14 @@ async function subscribe(request, env) {
   }
 
   try {
-    await env.CONTACT.send({
-      to: DESTINATION,
-      from: { email: FROM, name: 'Private AI Solutions' },
+    await sendMail(env, {
       replyTo: email,
       subject: `Blog subscriber — ${email}`,
       text: `New subscriber to blog posts:\n\nEmail: ${email}\nPage:   ${source}`,
       html: `<p><strong>Email:</strong> ${escape(email)}</p><p><strong>Page:</strong> ${escape(source)}</p>`,
     });
   } catch (err) {
-    console.error('subscribe send failed', err?.code ?? '', err?.message ?? err);
+    console.error('subscribe send failed', err?.message ?? err);
     return subFail('The subscription could not be saved. Please email info@privateai.solutions directly.', 500, wantsJson);
   }
   return subOk(wantsJson, source);

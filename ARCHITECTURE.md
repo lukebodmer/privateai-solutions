@@ -8,10 +8,11 @@ benchmark scatter charts (they don't get detail pages).
 **Site:** https://privateai.solutions
 **Repo:** github.com/lukebodmer/privateai-solutions
 **Hosting:** Cloudflare Workers (`wrangler.jsonc`) — every page is a static
-asset; `src/worker.js` runs for `/api/*` only and emails a contact or
-booking form submission to the destination pinned in the `send_email` binding. Workers
-Builds deploys every push to `main`; `pnpm deploy` does the same from a
-machine.
+asset; `src/worker.js` runs for `/api/*` only and sends a contact or booking
+form submission through the Resend API (from `send.privateai.solutions`) to
+`info@privateai.solutions`, with the visitor in Reply-To. Mail is handled by
+Proton Mail on the custom domain. Workers Builds deploys every push to `main`;
+`pnpm deploy` does the same from a machine.
 **Maintainer:** Luke Bodmer
 
 ---

@@ -11,20 +11,20 @@
 ### Launch checklist
 
 The site is deployed — Cloudflare Workers, rebuilt on every push to `main` —
-and `info@privateai.solutions` receives through Email Routing. What is left
-before it is announced:
+and `info@privateai.solutions` is a Proton Mail custom-domain mailbox. The
+contact, booking and subscribe forms send notifications through Resend from
+`send.privateai.solutions` to `info@`. What is left before it is announced:
 
 - **Web Analytics is a choice.** The zone's traffic analytics already count
   requests, bandwidth and unique visitors without a beacon, which is what the
   footer promises. Adding the site in Web Analytics would add per-page views
   and Core Web Vitals; a proxied zone gets the beacon injected at the edge, so
   no snippet belongs in the layouts.
-- **DMARC is watching, not enforcing.** `_dmarc` publishes `p=none` with
-  reports to Cloudflare DMARC Management. The contact form's mail passes SPF,
-  DKIM and DMARC (Gmail headers, 2026-11-20), so the policy can move to
-  `quarantine` and then to `reject` as reports stay clean — keeping the `rua`
-  address, which is what feeds the dashboard. The SPF record ends `~all`;
-  `-all` once nothing else sends as the domain.
+- **DMARC is in quarantine.** `_dmarc` publishes `p=quarantine` with reports
+  to Cloudflare DMARC Management. Proton and Resend mail pass SPF, DKIM and
+  DMARC; keep the `rua` address (it feeds the dashboard) and move the policy
+  to `reject` once reports stay clean. The root SPF record ends `~all`;
+  consider `-all` once nothing else sends as the domain.
 - **Commits are authored `lukejbodmer@gmail.com`** — a personal address in a
   public history. Add and verify `info@privateai.solutions` on GitHub, then
   set it in git.

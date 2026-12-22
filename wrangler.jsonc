@@ -16,11 +16,6 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Form submissions are emailed here. `destination_address` refuses any other
-  // recipient, so the binding can never be used to send somewhere else.
-  "send_email": [
-    { "name": "CONTACT", "destination_address": "lukejbodmer@gmail.com" }
-  ],
   // A deploy creates the Custom Domain and its DNS record if it is not there.
   "routes": [
     { "pattern": "privateai.solutions", "custom_domain": true }
