@@ -1381,3 +1381,58 @@
 {"date":"2026-12-22","entity":"harness/opencode","key":"language","from":"4 rows","to":"4 rows","by":"auto","source":"https://github.com/anomalyco/opencode"}
 {"date":"2026-12-22","entity":"harness/pi","key":"language","from":"3 rows","to":"3 rows","by":"auto","source":"https://github.com/earendil-works/pi"}
 {"date":"2026-12-22","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_coding","from":1526,"to":1527,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_legal","from":1475,"to":1476,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_science","from":1493,"to":1494,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/glm-5.3","key":"benchmark.arena_text_legal","from":1480,"to":1481,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_coding","from":1536,"to":1539,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_legal","from":1484,"to":1483,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_science","from":1502,"to":1500,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/qwen3.8-27b","key":"benchmark.arena_text_legal","from":1438,"to":1439,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/qwen3.8-27b","key":"benchmark.arena_text_science","from":1464,"to":1465,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-23","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.output_per_m_usd","from":0.65,"to":0.6,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-23","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.cached_input_per_m_usd","from":0.0048,"to":0.004,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-23","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.blended_per_m_usd","from":0.2697,"to":0.2625,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-23","entity":"model/deepseek-v4.1-flash-1017","key":"providers","from":"60 rows","to":"61 rows","by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"pricing.input_per_m_usd","from":0.13,"to":0.1275,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"pricing.output_per_m_usd","from":0.45,"to":0.4,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"pricing.cached_input_per_m_usd","from":0.028,"to":0.026,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"pricing.blended_per_m_usd","from":0.1988,"to":0.1975,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-23","entity":"model/glm-5.3-flash","key":"providers","from":"48 rows","to":"47 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-23","entity":"model/glm-5.3","key":"providers","from":"53 rows","to":"53 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-23","entity":"model/kimi-k3.1-pro","key":"pricing.blended_per_m_usd","from":4,"to":3.996,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-23","entity":"model/kimi-k3.1-pro","key":"pricing.blended_min_per_m_usd","from":2,"to":1.8605,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-23","entity":"model/kimi-k3.1-pro","key":"providers","from":"45 rows","to":"47 rows","by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-23","entity":"model/qwen-4-35b-a3b","key":"providers","from":"17 rows","to":"18 rows","by":"auto","source":"https://openrouter.ai/qwen/qwen4-35b-a3b"}
+{"date":"2026-12-23","entity":"harness/deepseek-harness","key":"language","from":"2 rows","to":"2 rows","by":"auto","source":"https://github.com/deepseek-ai/deepseek-harness"}
+{"date":"2026-12-23","entity":"harness/opencode","key":"language","from":"4 rows","to":"4 rows","by":"auto","source":"https://github.com/anomalyco/opencode"}
+{"date":"2026-12-23","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}
+{"date":"2026-12-24","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_coding","from":1527,"to":1528,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_legal","from":1476,"to":1477,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_science","from":1494,"to":1493,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"benchmark.arena_text_coding","from":1523,"to":1522,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"benchmark.arena_text_legal","from":1481,"to":1482,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_legal","from":1483,"to":1479,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_science","from":1500,"to":1498,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/qwen3.8-27b","key":"benchmark.arena_text_legal","from":1439,"to":1438,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/qwen3.8-27b","key":"benchmark.arena_text_science","from":1465,"to":1464,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-24","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.input_per_m_usd","from":0.15,"to":0.147,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-24","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.cached_input_per_m_usd","from":0.004,"to":0.0042,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-24","entity":"model/deepseek-v4.1-flash-1017","key":"providers","from":"61 rows","to":"60 rows","by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"pricing.input_per_m_usd","from":1.05,"to":0.98,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"pricing.output_per_m_usd","from":3.52,"to":3.388,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"pricing.cached_input_per_m_usd","from":0.168,"to":0.145,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"pricing.blended_per_m_usd","from":1.6125,"to":1.505,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-24","entity":"model/glm-5.3","key":"providers","from":"53 rows","to":"50 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"pricing.input_per_m_usd","from":2,"to":1.9,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"pricing.output_per_m_usd","from":10,"to":9.5,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"pricing.blended_per_m_usd","from":3.996,"to":3.8,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"pricing.blended_min_per_m_usd","from":1.8605,"to":1.9,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-24","entity":"model/kimi-k3.1-pro","key":"providers","from":"47 rows","to":"45 rows","by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-24","entity":"model/minimax-m3","key":"pricing.input_per_m_usd","from":0.3,"to":0.29,"by":"auto","source":"https://openrouter.ai/minimax/minimax-m3"}
+{"date":"2026-12-24","entity":"model/minimax-m3","key":"pricing.output_per_m_usd","from":1.2,"to":1.15,"by":"auto","source":"https://openrouter.ai/minimax/minimax-m3"}
+{"date":"2026-12-24","entity":"model/minimax-m3","key":"pricing.cached_input_per_m_usd","from":0.06,"to":0.058,"by":"auto","source":"https://openrouter.ai/minimax/minimax-m3"}
+{"date":"2026-12-24","entity":"model/minimax-m3","key":"pricing.blended_per_m_usd","from":0.525,"to":0.505,"by":"auto","source":"https://openrouter.ai/minimax/minimax-m3"}
+{"date":"2026-12-24","entity":"model/minimax-m3","key":"providers","from":"7 rows","to":"6 rows","by":"auto","source":"https://openrouter.ai/minimax/minimax-m3"}
+{"date":"2026-12-24","entity":"harness/pi","key":"language","from":"3 rows","to":"3 rows","by":"auto","source":"https://github.com/earendil-works/pi"}
+{"date":"2026-12-24","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}

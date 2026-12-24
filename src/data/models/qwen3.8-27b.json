@@ -710,19 +710,19 @@
     "benchmark.arena_text_legal": {
       "value": 1438,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-12-19",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-19",
-      "snapshot_hash": "f18f718969c899538bab0798b0048c6be5fe4f1781903ad9bc4bdcc4d7b8cad8",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "a0fc6469348efa1238d013dd8a51dfa596c9afcde107056c09d622b771ecd278",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {
       "value": 1464,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-20",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-11-20",
-      "snapshot_hash": "27bead57fff70f449181276a0f0a0f98fa5242f2db463b9adc5d7b899387256e",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "a0fc6469348efa1238d013dd8a51dfa596c9afcde107056c09d622b771ecd278",
       "snapshot_ext": "parquet"
     },
     "kv_cache_bytes_per_token": {

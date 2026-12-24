@@ -203,30 +203,30 @@
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 1.05,
+      "value": 0.98,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "87e956435a0594826c3be0c53dc2d0f9defb3dbb4e548684668c8681e656f9fd",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "340aa2c83fb2cf6ffdb8fa956260f97f4707520239e69d33bd002fa7a2528b28",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 3.52,
+      "value": 3.388,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "87e956435a0594826c3be0c53dc2d0f9defb3dbb4e548684668c8681e656f9fd",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "340aa2c83fb2cf6ffdb8fa956260f97f4707520239e69d33bd002fa7a2528b28",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 1.6125,
+      "value": 1.505,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "87e956435a0594826c3be0c53dc2d0f9defb3dbb4e548684668c8681e656f9fd",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "340aa2c83fb2cf6ffdb8fa956260f97f4707520239e69d33bd002fa7a2528b28",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
@@ -302,12 +302,12 @@
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.168,
+      "value": 0.145,
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-20",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-20",
-      "snapshot_hash": "0fcd9add689670e29ead344ae26955dc2b988a19518ba242efa779dd39a83a7a",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "340aa2c83fb2cf6ffdb8fa956260f97f4707520239e69d33bd002fa7a2528b28",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -319,12 +319,12 @@
       "quote": "GLM-5.3 (Max)"
     },
     "benchmark.arena_text_coding": {
-      "value": 1523,
+      "value": 1522,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-11-23",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-11-23",
-      "snapshot_hash": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "a0fc6469348efa1238d013dd8a51dfa596c9afcde107056c09d622b771ecd278",
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {
@@ -355,6 +355,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "Tenstorrent",
+          "quantization": "fp8",
+          "input": 0.4,
+          "output": 0.8,
+          "cached_input": 0.03,
+          "context_length": 1044480
+        },
+        {
           "provider": "Fireworks",
           "quantization": "unknown",
           "input": 0.35,
@@ -379,19 +387,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "Nex AGI",
-          "quantization": "fp8",
-          "input": 0.49,
-          "output": 1.54,
-          "cached_input": 0.091,
-          "context_length": 1024000
-        },
-        {
           "provider": "Cloudflare",
           "quantization": "unknown",
           "input": 0.45,
           "output": 2,
-          "cached_input": 0.0001,
+          "cached_input": 0,
           "context_length": 1048576
         },
         {
@@ -454,8 +454,8 @@
           "provider": "Inceptron",
           "quantization": "fp4",
           "input": 0.6,
-          "output": 1.98,
-          "cached_input": 0.11,
+          "output": 2,
+          "cached_input": 0.14,
           "context_length": 1048576
         },
         {
@@ -489,14 +489,6 @@
           "output": 2.2,
           "cached_input": 0.13,
           "context_length": 1048576
-        },
-        {
-          "provider": "Tenstorrent",
-          "quantization": "fp8",
-          "input": 0.6,
-          "output": 2.5,
-          "cached_input": 0.14,
-          "context_length": 1044480
         },
         {
           "provider": "AkashML",
@@ -555,6 +547,22 @@
           "context_length": 1048576
         },
         {
+          "provider": "BaseTen",
+          "quantization": "fp4",
+          "input": 1.078,
+          "output": 3.388,
+          "cached_input": 0.1078,
+          "context_length": 1048576
+        },
+        {
+          "provider": "BaseTen",
+          "quantization": "fp4",
+          "input": 1.078,
+          "output": 3.388,
+          "cached_input": 0.1078,
+          "context_length": 1048576
+        },
+        {
           "provider": "Mistral",
           "quantization": "nvfp4",
           "input": 1.12,
@@ -569,14 +577,6 @@
           "output": 3.74,
           "cached_input": 0.238,
           "context_length": 1000000
-        },
-        {
-          "provider": "Crusoe",
-          "quantization": "fp4",
-          "input": 1.19,
-          "output": 3.74,
-          "cached_input": 0.221,
-          "context_length": 786432
         },
         {
           "provider": "Sail Research",
@@ -675,6 +675,22 @@
           "context_length": 1048575
         },
         {
+          "provider": "BaseTen",
+          "quantization": "fp8",
+          "input": 1.617,
+          "output": 5.082,
+          "cached_input": 0.1617,
+          "context_length": 1048576
+        },
+        {
+          "provider": "BaseTen",
+          "quantization": "fp8",
+          "input": 1.617,
+          "output": 5.082,
+          "cached_input": 0.1617,
+          "context_length": 1048576
+        },
+        {
           "provider": "Alibaba",
           "quantization": "unknown",
           "input": 1.68,
@@ -688,30 +704,6 @@
           "input": 1.68,
           "output": 5.28,
           "cached_input": 0.312,
-          "context_length": 1048576
-        },
-        {
-          "provider": "BaseTen",
-          "quantization": "fp4",
-          "input": 1.82,
-          "output": 5.72,
-          "cached_input": 0.182,
-          "context_length": 1048576
-        },
-        {
-          "provider": "BaseTen",
-          "quantization": "fp4",
-          "input": 1.82,
-          "output": 5.72,
-          "cached_input": 0.182,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Morph",
-          "quantization": "fp8",
-          "input": 1.8,
-          "output": 5.8,
-          "cached_input": 0.18,
           "context_length": 1048576
         },
         {
@@ -745,38 +737,22 @@
           "output": 6.6,
           "cached_input": 0.26,
           "context_length": 1048576
-        },
-        {
-          "provider": "BaseTen",
-          "quantization": "fp8",
-          "input": 2.73,
-          "output": 8.58,
-          "cached_input": 0.273,
-          "context_length": 1048576
-        },
-        {
-          "provider": "BaseTen",
-          "quantization": "fp8",
-          "input": 2.73,
-          "output": 8.58,
-          "cached_input": 0.273,
-          "context_length": 1048576
         }
       ],
       "source": "https://openrouter.ai/z-ai/glm-5.3",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "87e956435a0594826c3be0c53dc2d0f9defb3dbb4e548684668c8681e656f9fd",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "340aa2c83fb2cf6ffdb8fa956260f97f4707520239e69d33bd002fa7a2528b28",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {
-      "value": 1480,
+      "value": 1482,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-12-19",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-19",
-      "snapshot_hash": "f18f718969c899538bab0798b0048c6be5fe4f1781903ad9bc4bdcc4d7b8cad8",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "a0fc6469348efa1238d013dd8a51dfa596c9afcde107056c09d622b771ecd278",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {

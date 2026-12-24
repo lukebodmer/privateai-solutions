@@ -624,6 +624,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "DekaLLM",
+          "quantization": "unknown",
+          "input": 0.06,
+          "output": 0.36,
+          "cached_input": 0.003,
+          "context_length": 262144
+        },
+        {
           "provider": "Inworld",
           "quantization": "unknown",
           "input": 0.06,
@@ -665,10 +673,10 @@
         }
       ],
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-23",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "8388cdb6f57901727379e0df2da11fe2627cc7705bb5480e0feb0f91c615a695",
+      "verified_at": "2026-12-23",
+      "snapshot_hash": "a4b2b366307d30e6b76e4b6f08c61c34517ee5c38d0c04d4199aa0c0a98a347d",
       "snapshot_ext": "json"
     },
     "benchmark.arena_agent_code": {

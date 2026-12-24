@@ -29,7 +29,7 @@
       "value": [
         {
           "name": "TypeScript",
-          "percent": 92.7
+          "percent": 92.8
         },
         {
           "name": "Swift",
@@ -37,14 +37,14 @@
         },
         {
           "name": "Other",
-          "percent": 5.1
+          "percent": 4.8
         }
       ],
       "source": "https://github.com/earendil-works/pi",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-24",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "d8c57752590145d181971263d6154b976d40cb8c38b2692335d4a110aa383383",
+      "verified_at": "2026-12-24",
+      "snapshot_hash": "841f07564603a622b4a7e7d100f2880107a0f793015d6d3db3af387e4268a100",
       "snapshot_ext": "json"
     },
     "my_take": {
