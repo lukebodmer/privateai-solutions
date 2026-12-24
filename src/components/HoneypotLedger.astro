@@ -1,0 +1,76 @@
+---
+interface Props {
+  data: any;
+}
+const { data } = Astro.props;
+const log = data.log as any[];
+const nets = data.top_networks as any[];
+const badge: Record<string, string> = {
+  brute: 'border-amber-400/40 bg-amber-400/10 text-amber-400',
+  exploit: 'border-red-400/40 bg-red-400/10 text-red-400',
+  probe: 'border-frost-400/40 bg-frost-400/10 text-frost-400',
+  indexer: 'border-violet-400/40 bg-violet-400/10 text-violet-400',
+  touch: 'border-nord-600/60 bg-nord-700/20 text-nord-400',
+};
+const clsName: Record<string, string> = {
+  brute: 'BRUTE',
+  exploit: 'EXPLOIT',
+  probe: 'PROBE',
+  indexer: 'INDEXER',
+  touch: 'TOUCH',
+};
+// Inline layout: these must survive a stale dev stylesheet / missing JIT utility.
+const gridStyle =
+  'display:grid;grid-template-columns:58px minmax(185px,1.05fr) 44px 72px minmax(150px,1.5fr);align-items:stretch';
+const cellStyle = 'padding:3px 8px;border-right:1px solid rgba(56,63,76,.55);min-width:0';
+const headStyle = 'position:sticky;top:0;z-index:10;background:#272c36;border-bottom:1px solid #4c566a';
+const scrollStyle = 'max-height:230px;overflow:auto';
+---
+
+<figure class="my-8 -mx-4 sm:-mx-10">
+  <div class="overflow-hidden rounded-lg border border-nord-800 bg-nord-900/30">
+    <div class="flex items-baseline justify-between gap-2 border-b border-nord-800 px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-nord-500">
+      <span>All {log.length} contacts, in order</span>
+      <span class="text-nord-600">scroll the list ↓</span>
+    </div>
+    <div style={scrollStyle}>
+      <div style="min-width:620px">
+        <div class="font-mono text-[8.5px] uppercase tracking-widest text-nord-500" style={`${gridStyle};${headStyle}`}>
+          <span style={cellStyle}>Elapsed</span>
+          <span style={cellStyle}>Who</span>
+          <span style={`${cellStyle};text-align:right`}>Port</span>
+          <span style={cellStyle}>Class</span>
+          <span style={`${cellStyle};border-right:0`}>What they tried</span>
+        </div>
+        <ol>
+          {log.map((e) => (
+            <li class="border-b border-nord-800/40 text-[11px] last:border-b-0 even:bg-nord-900/20" style={gridStyle}>
+              <span class="font-mono text-nord-500" style={cellStyle}>{e.t}</span>
+              <span class="truncate text-nord-300" style={cellStyle} title={e.org}>
+                <span class="mr-0.5">{e.flag}</span>{e.org.replace(/,\s*[A-Z]{2}$/, '')}
+              </span>
+              <span class="text-right font-mono text-frost-400" style={cellStyle}>{e.port}</span>
+              <span style={cellStyle}>
+                <span class:list={["rounded border px-1 py-px font-mono text-[8.5px] tracking-wide", badge[e.cls]]}>{clsName[e.cls]}</span>
+              </span>
+              <span class="truncate font-mono text-[10.5px] text-nord-400" style={`${cellStyle};border-right:0`} title={e.label}>{e.label}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-nord-800 px-3 py-1.5 font-mono text-[9.5px] text-nord-400">
+      <span class="text-[8.5px] uppercase tracking-widest text-nord-500">Top networks</span>
+      {nets.map((n, i) => (
+        <span class="whitespace-nowrap">
+          {i > 0 && <span class="mr-2 text-nord-700">·</span>}
+          {n.flag} {n.org.split(' - ')[0]} <span class="text-nord-500">{n.n}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    A slice of the full log: {log.length} contacts in time order, one per line. Scroll inside the box to read the rest.
+    Class is a reading of the payload, not a verdict.
+  </figcaption>
+</figure>

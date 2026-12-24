@@ -1,0 +1,90 @@
+---
+interface Props {
+  data: any;
+}
+const { data } = Astro.props;
+const totals = data.totals;
+const classes = data.classes;
+const ports = data.ports as any[];
+const clsOrder = ['brute', 'exploit', 'probe', 'indexer', 'touch'];
+const clsColor: Record<string, string> = {
+  brute: '#ebcb8b',
+  exploit: '#dc9099',
+  probe: '#88c0d0',
+  indexer: '#c4a3c5',
+  touch: '#7b88a1',
+};
+const clsName: Record<string, string> = {
+  brute: 'credential',
+  exploit: 'file drop',
+  probe: 'probe',
+  indexer: 'indexer',
+  touch: 'touch',
+};
+const totalEvents = clsOrder.reduce((s, c) => s + (classes[c] || 0), 0) || 1;
+---
+
+<figure class="my-10 -mx-4 sm:-mx-10">
+  <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-900/30">
+    <div class="grid grid-cols-2 gap-px border-b border-nord-800 bg-nord-800/60 sm:grid-cols-4">
+      <div class="bg-nord-950/70 px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">First contact</div>
+        <div class="mt-1 font-mono text-2xl text-frost-400">{totals.first}</div>
+        <div class="text-[11px] text-nord-500">after opening, port :{totals.first_port}</div>
+      </div>
+      <div class="bg-nord-950/70 px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">Contacts</div>
+        <div class="mt-1 font-mono text-2xl text-nord-100">{totals.events}</div>
+        <div class="text-[11px] text-nord-500">in the first {totals.span}</div>
+      </div>
+      <div class="bg-nord-950/70 px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">Source addresses</div>
+        <div class="mt-1 font-mono text-2xl text-nord-100">{totals.sources}</div>
+        <div class="text-[11px] text-nord-500">{totals.countries} countries · {totals.networks} networks</div>
+      </div>
+      <div class="bg-nord-950/70 px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">By class</div>
+        <div class="mt-2 flex h-2 w-full overflow-hidden rounded-full bg-nord-900">
+          {clsOrder.map((c) => classes[c] ? (
+            <i style={`width:${(100 * classes[c]) / totalEvents}%;background:${clsColor[c]}`} class="block h-full"></i>
+          ) : null)}
+        </div>
+        <div class="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-nord-400">
+          {clsOrder.filter((c) => classes[c]).map((c) => (
+            <span class="inline-flex items-center gap-1"><i style={`background:${clsColor[c]}`} class="inline-block h-1.5 w-1.5 rounded-sm"></i>{clsName[c]} {classes[c]}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-px bg-nord-800/60 sm:grid-cols-4">
+      {ports.map((p) => (
+        <div class:list={["bg-nord-950/70 px-4 py-3", p.attempts === 0 && "opacity-45"]}>
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-mono text-lg text-nord-100">:{p.port}</span>
+            <span class="font-mono text-[11px] text-nord-400">{p.attempts} {p.attempts === 1 ? 'hit' : 'hits'}</span>
+          </div>
+          {p.attempts > 0 ? (
+            <>
+              <div class="mt-2 flex h-1.5 w-full overflow-hidden rounded-full bg-nord-900">
+                {clsOrder.map((c) => p.classes[c] ? (
+                  <i style={`width:${(100 * p.classes[c]) / p.attempts}%;background:${clsColor[c]}`} class="block h-full"></i>
+                ) : null)}
+              </div>
+              <div class="mt-2 flex items-baseline justify-between gap-2 text-[11px] text-nord-500">
+                <span>first seen</span><span class="font-mono text-nord-400">{p.first}</span>
+              </div>
+              <div class="mt-0.5 truncate font-mono text-[11px] text-nord-400" title={p.top}>{p.top}</div>
+            </>
+          ) : (
+            <div class="mt-2 text-[11px] text-nord-500">no contacts</div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    The classes: credential is a login or password guess; file drop is the bot's uploaded script; probe is a
+    connection that sent a payload; indexer is an internet-wide crawler; touch is a connection that sent nothing at all.
+  </figcaption>
+</figure>

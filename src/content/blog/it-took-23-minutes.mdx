@@ -1,0 +1,85 @@
+---
+title: "It took 23 minutes for a bot to try to break into my server"
+description: "I opened eight ports on an empty cloud server. Twenty-three minutes later something was guessing SSH passwords."
+date: 2026-12-23
+draft: true
+---
+
+import HoneypotPorts from '../../components/HoneypotPorts.astro';
+import HoneypotPortMap from '../../components/HoneypotPortMap.astro';
+import HoneypotTimeline from '../../components/HoneypotTimeline.astro';
+import HoneypotLedger from '../../components/HoneypotLedger.astro';
+import HoneypotBot from '../../components/HoneypotBot.astro';
+import IncidentBoard from '../../components/IncidentBoard.astro';
+import incidents from '../../data/blog/always-on-agentic-security-scanning-incidents.json';
+import honeypot from '../../data/blog/honeypot.json';
+
+The first time I set up SSH on one of my computers I noticed that pretty quickly random IPs were trying to connect. I wanted to repeat that experiment with a cloud server and a few more ports open, so on December 23, 2026 I rented a $4 cloud server and opened eight ports to the internet. I didn't tell anyone. The first connection arrived two and a half minutes later. At 23 minutes, something started trying to guess SSH passwords to break into the server.
+
+I wanted to share this experiment because I've talked to a lot of people who don't think they are a target for hacking because their business is small or their data isn't important. The truth is, the moment you connect a device to the internet, bots will start trying to attack it. Hardened security is even more important in the age of AI (especially if you're sending all your passwords and secrets to AI servers on the cloud).
+
+## Set-up
+
+The server was a fresh Ubuntu 24.04 cloud instance with nothing running on it except my logging code. I opened eight TCP ports: 22, 23, 80, 443, 445, 3389, 8080 and 5900 (see below for why I chose these ports).
+
+<HoneypotPortMap />
+
+The firewall dropped everything else inbound, and dropped all outbound traffic except replies to connections that were already open. The machine had no way to connect out to anything.
+
+For each port, a small listener read the first couple of kilobytes of whatever arrived, wrote them to a log, and closed the connection. It never accepted a login and never ran anything.
+
+This got a bit boring so after I noticed a server in Belgium was repeatedly trying SSH passwords, I decided to give that server access to my computer to see what it would do. So, after about an hour and a half I swapped the listeners on 22 and 23 for a program called Cowrie, an open-source tool that, in their words, "Cowrie pretends to be a vulnerable server. It logs brute-force logins, records every command attackers type, saves the malware they upload, and sends it all to your analysis tools as JSON". Essentially this allowed the attacking server to think that they guessed my credentials correctly and gained access to my system. We'll talk more about what they did with that access below.
+
+## What showed up
+
+In the four hours that I ran this experiment, the server logged 358 contacts from 78 source addresses in 21 countries. The shapes of those contacts are below.
+
+<HoneypotPorts data={honeypot} />
+
+<HoneypotTimeline data={honeypot} />
+
+The first contact, at 2m 26s, was a single connection on 443 followed by a TLS handshake. Internet-wide scanner companies (Censys and others) did the same thing on 443 and 80 for the rest of the day. They index the whole IPv4 space and they are the background noise of the internet.
+
+<div class="explainer">
+<p class="explainer-title"><span class="explainer-kicker">The more you know:</span> Shodan's crawler</p>
+
+Shodan and similar scanners test the entire IPv4 address space: all four billion addresses. Shodan's crawler picks random address and port pairs and walks the internet about once a week, while Censys says it scans all of IPv4 continuously and hits the most common ports every day. The newer IPv6 protocol is too large to sweep that way (2^128 addresses), so scanners find IPv6 hosts through DNS, certificate logs, redirects or by sampling. The practical consequence is that a new server on a public IPv4 address does not stay unseen for long.
+
+What's the point of doing that? Shodan is a legitimate company that claims to be for cybersecurity uses. However, allowing users to search things like "all publicly accessible webcams running a particular firmware version" can certainly be used for good and for harm. Just know that there are dedicated companies that will find any device you attach to the internet.
+</div>
+
+The interesting hit came at 23m 04s. Something opened an SSH connection on 22 with the client banner `SSH-2.0-Go`, so a program built on Go's SSH library. It started a key exchange, closed, and came back about 82 seconds later. Then again, and again.
+
+Two other things came in before the hour was up: two different networks asked for `/Bin/ScreenConnect.ClientSetup.msi`, a probe for exposed ConnectWise remote-access servers, and another host asked for `/@vite/client` and `/api/v1/ping` on 8080, looking for an open Vite dev server.
+
+<HoneypotLedger data={honeypot} />
+
+## The SSH bot
+
+I replaced the port 22 and 23 listeners with Cowrie at 1h 42m so I could give them the illusion of gaining access to the system to see what they did. The next login attempt worked, because Cowrie accepts everything. The bot had been trying one username with a new password on every connection: `administrator`, then `12345`, `123456`, `1234567`, `12345678`, `123456789`, `123abc`, `1q2w3e4r`, `abc123`, `admin`, `admin123`, `passw0rd`, `password`. After those it moved on to `debian` with `000000`.
+
+After each successful login it ran 49 shell commands in about three seconds. The names contain a fresh 32 character hex string every time and end in `_small_control`, `_small_math`, `_small_pid`, `_small_function`, `_transport_done`. They check arithmetic, process ids, shell functions, pipes and `/proc/self/status`: a check for whether the shell is real.
+
+<HoneypotBot data={honeypot} />
+
+Then it wrote a 26 byte file to `/home/administrator/filter`:
+
+```
+#!/bin/bash
+echo "xxxxxx"
+```
+
+It ran `chmod +x`, executed the file, deleted it, and disconnected. The file was identical every time, SHA-256 `af77b643964afd794460d28ab8a11b0ec8790cd5463abfde126613a4f3bccd32`. The hash is [on VirusTotal](https://www.virustotal.com/gui/file/af77b643964afd794460d28ab8a11b0ec8790cd5463abfde126613a4f3bccd32): 0 of 60 vendors flag it, it was first submitted on September 14, 2026, and its tag is `detect-debug-environment`. A comment on the file, posted four days before my experiment by another honeypot operator, records the same script four times on December 19, coming from an address on a Dutch hosting network (AS47890 UNMANAGED LTD). Same file, same month, a different server. That comment was the moment this stopped looking like my story: it is a botnet working through a list.
+
+## What I take from this
+
+Do not make the mistake that you won't be targeted by an attacker just because you don't think your data is important or interesting. The moment you connect to the internet, your privacy is at risk. This is only amplified with recent AI-boosted network attacks.
+
+## Recent AI-assisted attacks
+
+<IncidentBoard window={incidents.window} groups={incidents.groups} />
+
+<div class="mt-12 mb-4 flex flex-col items-center gap-3 border-t border-nord-800 pt-8 text-center">
+  <p class="text-nord-300">Ready for private, local, always-on agentic network scanning?</p>
+  <a href="/contact" style="display:inline-block;border-radius:9999px;background:#6fa9bb;padding:8px 20px;font-size:14px;font-weight:600;color:#1e232b;text-decoration:none">Contact us today</a>
+</div>

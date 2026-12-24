@@ -1,0 +1,35 @@
+---
+const ports = [
+  { port: 22, name: 'SSH', why: 'Remote login for servers. A password guess here is a login attempt.' },
+  { port: 23, name: 'Telnet', why: 'Login on routers, cameras and other old devices. The classic botnet door.' },
+  { port: 80, name: 'HTTP', why: 'Web. Scanners look for admin pages, router pages and old scripts.' },
+  { port: 443, name: 'HTTPS', why: 'Web over TLS. First contact here, mostly from internet-wide scanners.' },
+  { port: 445, name: 'SMB', why: 'Windows file sharing. Worm traffic lives here; many ISPs block it.' },
+  { port: 3389, name: 'RDP', why: 'Windows Remote Desktop. Password guesses and old pre-auth bugs.' },
+  { port: 8080, name: 'HTTP (alt)', why: 'Dev servers, proxies, APIs and admin consoles that should not be public.' },
+  { port: 5900, name: 'VNC', why: 'Remote screen access. Its handshake answers before any password.' },
+];
+---
+
+<figure class="my-10 -mx-4 sm:-mx-10">
+  <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-900/30">
+    <div class="border-b border-nord-800 px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-nord-500">
+      The eight ports, and what they are for
+    </div>
+    <div class="grid grid-cols-1 gap-px bg-nord-800/60 sm:grid-cols-2">
+      {ports.map((p) => (
+        <div class="flex items-baseline gap-3 bg-nord-950/70 px-4 py-2.5">
+          <span class="w-14 shrink-0 font-mono text-lg text-frost-400">:{p.port}</span>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] text-nord-100">{p.name}</div>
+            <div class="text-[11px] leading-snug text-nord-500">{p.why}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    Chosen because they are what a default install, a forgotten appliance or a developer's quick test tends to leave
+    exposed, and because bots already have lists for all eight.
+  </figcaption>
+</figure>

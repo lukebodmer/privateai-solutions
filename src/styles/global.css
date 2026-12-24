@@ -396,6 +396,9 @@ dialog[data-post-lightbox]::backdrop {
 .explainer p {
   @apply text-sm text-nord-300;
 }
+.explainer p + p {
+  @apply mt-3;
+}
 .explainer .task-card {
   @apply my-3;
 }

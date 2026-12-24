@@ -1,0 +1,64 @@
+---
+interface Props {
+  data: any;
+}
+const { data } = Astro.props;
+const bot = data.bot;
+const sessions = bot.sessions as any[];
+const first = sessions[0];
+const families = (first.families || []) as string[];
+const downloads = bot.downloads as any[];
+---
+
+<figure class="my-10 -mx-4 sm:-mx-10">
+  <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-900/30">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-nord-800 px-4 py-3">
+      <span class="font-mono text-[10px] uppercase tracking-widest text-nord-500">
+        SSH credential attempts · {bot.network.split(' - ')[0]}
+      </span>
+      <span class="font-mono text-[11px] text-nord-400">one attempt every ~{bot.interval}s</span>
+    </div>
+
+    <div class="px-4 py-4">
+      <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">Credentials tried, in order</div>
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        {sessions.map((s) => (
+          <span class="inline-flex items-baseline gap-0.5 rounded border border-nord-800 bg-nord-950/60 px-2 py-1 font-mono text-[11px]">
+            <span class="text-nord-500">{s.username}</span><span class="text-nord-600">:</span><span class="text-amber-400">{s.password}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid divide-y divide-nord-800 border-t border-nord-800 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div class="px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">After the login</div>
+        <div class="mt-1 font-mono text-2xl text-nord-100">{first.ncmd} commands</div>
+        <div class="mt-1 text-[11px] leading-relaxed text-nord-500">in roughly three seconds. They carry a fresh 32 hex character id and check shell behaviour:</div>
+        <div class="mt-2 flex flex-wrap gap-1 font-mono text-[10px] text-frost-400">
+          {families.map((f) => <span class="rounded bg-nord-900 px-1.5 py-0.5">{f}</span>)}
+        </div>
+      </div>
+      <div class="px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">File written</div>
+        <div class="mt-2 font-mono text-[11.5px] text-nord-200">{downloads[0]?.destfile ?? '/home/administrator/filter'}</div>
+        <pre class="mt-2 rounded border border-nord-800 bg-nord-950/70 px-2.5 py-2 font-mono text-[11px] leading-relaxed text-nord-300">#!/bin/bash
+echo "xxxxxx"</pre>
+        <div class="mt-1.5 break-all font-mono text-[10px] text-nord-500">sha256 {downloads[0]?.sha ?? 'af77b643964afd79'}… · same file every time</div>
+      </div>
+      <div class="px-4 py-3">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-nord-500">The pattern</div>
+        <div class="mt-2 space-y-1.5 text-[11.5px] text-nord-400">
+          <div><span class="font-mono text-nord-100">{sessions.length}</span> logins in <span class="font-mono text-nord-100">{sessions[sessions.length - 1].t}</span></div>
+          <div><span class="font-mono text-nord-100">{bot.ncommands.toLocaleString('en-US')}</span> shell commands in total</div>
+          <div>then <span class="font-mono text-nord-100">chmod +x</span>, run, delete, disconnect</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    {sessions.length} logins from one address on AS48090. The passwords are a plain list of common ones, tried in order,
+    one every ~{bot.interval} seconds. Every login ran the same {first.ncmd} command identity check and wrote the same
+    26 byte script. IP address omitted.
+  </figcaption>
+</figure>

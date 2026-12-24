@@ -1,0 +1,88 @@
+---
+interface Props {
+  data: any;
+}
+const { data } = Astro.props;
+const times = data.timeline.by_class_times as Record<string, number[]>;
+const span = data.totals.span_s as number;
+const clsOrder = ['brute', 'exploit', 'probe', 'indexer', 'touch'];
+const clsColor: Record<string, string> = {
+  brute: '#ebcb8b',
+  exploit: '#dc9099',
+  probe: '#88c0d0',
+  indexer: '#c4a3c5',
+  touch: '#7b88a1',
+};
+const clsName: Record<string, string> = {
+  brute: 'credential',
+  exploit: 'file drop',
+  probe: 'probe',
+  indexer: 'indexer',
+  touch: 'touch',
+};
+const W = 840;
+const H = 210;
+const L = 32;
+const R = 12;
+const T = 14;
+const B = 168;
+const max = Math.max(1, data.totals.events);
+const y = (v: number) => B - (v / max) * (B - T);
+const x = (t: number) => L + (t / span) * (W - L - R);
+const paths = clsOrder.map((c) => {
+  const ts = times[c] || [];
+  let d = `M ${L} ${B}`;
+  ts.forEach((t, i) => {
+    d += ` H ${x(t).toFixed(1)} V ${y(i + 1).toFixed(1)}`;
+  });
+  d += ` H ${W - R}`;
+  const end = { cx: x(ts.length ? ts[ts.length - 1] : 0), cy: y(ts.length), n: ts.length };
+  return { c, d, end };
+});
+const hourStep = span > 12 * 3600 ? 4 : span > 4 * 3600 ? 2 : 1;
+const hourTicks: number[] = [];
+for (let h = 0; h * 3600 <= span; h += hourStep) hourTicks.push(h);
+const gridVals = [0, Math.round(max / 2), max];
+---
+
+<figure class="my-10 -mx-4 sm:-mx-10">
+  <div class="overflow-hidden rounded-xl border border-nord-800 bg-nord-900/30">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-nord-800 px-4 py-3">
+      <span class="font-mono text-[10px] uppercase tracking-widest text-nord-500">Contacts over time, by class (cumulative)</span>
+      <span class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-nord-400">
+        {clsOrder.map((c) => (
+          <span class="inline-flex items-center gap-1"><i style={`background:${clsColor[c]}`} class="inline-block h-1.5 w-1.5 rounded-sm"></i>{clsName[c]} {paths.find((p) => p.c === c)?.end.n}</span>
+        ))}
+      </span>
+    </div>
+    <div class="px-2 py-3">
+      <svg viewBox={`0 0 ${W} ${H}`} class="w-full h-auto" role="img"
+        aria-label="Cumulative line chart of contacts over time, one line per class">
+        {gridVals.map((v) => (
+          <>
+            <line x1={L} y1={y(v)} x2={W - R} y2={y(v)} stroke="#383f4c" stroke-width="1" stroke-dasharray={v === 0 ? undefined : '2 4'} />
+            <text x={L - 6} y={y(v) + 3} text-anchor="end" fill="#7b88a1" font-size="10">{v}</text>
+          </>
+        ))}
+        {paths.map((p) => (
+          <>
+            <path d={p.d} fill="none" stroke={clsColor[p.c]} stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+            <circle cx={p.end.cx} cy={p.end.cy} r="2.6" fill="#1e232b" stroke={clsColor[p.c]} stroke-width="1.8" />
+          </>
+        ))}
+        {hourTicks.map((h) => (
+          <text x={x(h * 3600)} y={B + 16} text-anchor="middle" fill="#7b88a1" font-size="10">{h}h</text>
+        ))}
+      </svg>
+    </div>
+    <div class="flex flex-wrap gap-x-6 gap-y-1 border-t border-nord-800 px-4 py-2.5 font-mono text-[10.5px] text-nord-500">
+      <span>ports open <span class="text-nord-200">0</span></span>
+      <span>first contact <span class="text-frost-400">{data.totals.first}</span></span>
+      <span>SSH bot <span class="text-amber-400">23m 04s</span></span>
+      <span>Cowrie on <span class="text-nord-200">{data.bot?.sessions?.[0]?.t ?? '1h 42m'}</span></span>
+    </div>
+  </div>
+  <figcaption>
+    Running total of contacts since the ports opened, one line per class.
+  </figcaption>
+</figure>
