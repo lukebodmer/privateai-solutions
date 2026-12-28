@@ -203,7 +203,9 @@ Frame 601 is frame 1, so the loop joins without a cut.
 - **Neuman's status bar** — `Neuman_Status` lengthens and shortens on the rack
   face in an uneven slow pulse.
 - **The lines** — seven `Pulse_*` spheres run their route from port to cabinet
-  in 10 s, staggered, pulsing in size; the dashes themselves pulse through
+  in 10 s, staggered, pulsing in size. Each fades out as it reaches the
+  cabinet, stays hidden through the wrap, and fades back in at its own port,
+  so it never streaks across the room. The dashes themselves pulse through
   their material in the browser.
 
 The GLB carries one clip per animated object — glTF splits it that way — all

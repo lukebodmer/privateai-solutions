@@ -1775,18 +1775,35 @@ def build_animation():
             arm.keyframe_insert('rotation_euler', index=0, frame=f)
             arm.keyframe_insert('rotation_euler', index=2, frame=f)
 
-    # light running along each route to Neuman, pulsing as it goes
+    # light running along each route to Neuman, pulsing as it goes. Each dot
+    # travels its route, fades out at the cabinet, stays hidden through the
+    # turn of the cycle, then fades in again at its own port, so the wrap
+    # never streaks it across the room.
+    route_span = 10.0
+    hidden_hold = 0.35
+    fade = 0.25
     for i, route in enumerate(ROUTES):
         first = Vector(route[0])
         pulse = ball(f'Pulse_{i}', 0.05, tuple(first), MAT['neon'], sub=2)
         set_origin(pulse, first)
         phase = i / max(1, len(ROUTES))
-        for f in range(1, end + 1, 4):
+        for f in range(1, end + 1, 2):
             t = (f - 1) / fps
-            u = ((t / 10.0) + phase) % 1.0
+            tc = ((t / route_span) + phase) % 1.0 * route_span
+            if tc < hidden_hold:
+                u, env = 0.0, 0.0
+            elif tc > route_span - hidden_hold:
+                u, env = 1.0, 0.0
+            else:
+                u = (tc - hidden_hold) / (route_span - 2 * hidden_hold)
+                env = min(1.0, (tc - hidden_hold) / fade,
+                          (route_span - hidden_hold - tc) / fade)
+                env = env * env * (3.0 - 2.0 * env)
             pulse.location = point_on_route(route, u)
             pulse.keyframe_insert('location', frame=f)
-            s = 0.75 + 0.30 * math.sin(math.tau * t / 2.5 + phase * math.tau)
+            base = 0.75 + 0.30 * math.sin(
+                math.tau * t / 2.5 + phase * math.tau)
+            s = base * env
             pulse.scale = (s, s, s)
             pulse.keyframe_insert('scale', frame=f)
 
