@@ -822,7 +822,7 @@ with a safe slug charset.
 | `scripts/sync-{aa,arena,openrouter,hf,github}.mjs` | API syncs |
 | `scripts/ingest-snapshots.mjs` | Content-addressed archive (`ingestBytes`) |
 | `src/components/GliderMark.astro`, `public/favicon.svg` | The mark: a Game of Life glider, animated through its four generations on nav hover and on the 404 page |
-| `src/components/OfficeScene.astro` | The home page hero's background: the office Neuman lives in, a glTF model whose people, the light along the lines to the cabinet, and the camera are all animated |
+| `src/components/OfficeScene.astro` | The home page hero's background: the office Neuman lives in, a prerendered 20 s transparent video loop (alpha WebM with an MP4 fallback and poster) whose people, the light along the lines to the cabinet, and the camera drift are all in the loop |
 | `src/components/LifeWord.astro` | The last word of the hero's first line, taken away and put back by a band of Game of Life cells |
 | `scripts/brand-images.mjs` (`pnpm brand`) | The mark's raster images: the link-preview card (`public/og-image.svg`, and the `og-image.png` that `Base.astro` points at, built from the home page hero copy) and `public/apple-touch-icon.png` for iOS home screens |
 

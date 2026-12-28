@@ -1,5 +1,5 @@
 """The office diorama behind privateai.solutions: a cut-away floor with an open
-work pod, a glazed conference room, a small office, a coffee point and Neuman's
+work pod, a glazed conference room, a shared office, a coffee point and Neuman's
 servers -- plus the dashed lines that leave every computer, rise to the ceiling
 and come down into Neuman's rack.
 
@@ -333,9 +333,10 @@ RACK_X = []
 RACK_Y = 4.55
 RACK_W, RACK_D, RACK_H = 0.72, 1.02, 2.02
 
-# glazed rooms along the back wall
-OFF_X0, OFF_X1, OFF_Y0 = -2.55, 1.05, 2.95
-CONF_X0, CONF_X1, CONF_Y0 = 1.05, 6.20, 2.05
+# glazed rooms along the back wall, their glass fronts on one line and the
+# partition between them centred between their two doors
+OFF_X0, OFF_X1, OFF_Y0 = -2.55, 1.30, 2.05
+CONF_X0, CONF_X1, CONF_Y0 = 1.40, 6.20, 2.05
 ROOM_H = 2.60
 
 # the open pod: four desks round a planter, each person facing the middle
@@ -488,6 +489,13 @@ def build_racks():
     ]
     body = join([body] + light_parts, 'Server_Racks')
 
+    # an activity bar on the rack face, its length is animated with Neuman's
+    # work
+    status = box('Neuman_Status', (0.32, 0.016, 0.020),
+                 (x, front - 0.052, 2.02), MAT['led_green'], bevel=0.003)
+    status.data.transform(place)
+    set_origin(status, place @ Vector((x - 0.16, front - 0.052, 2.02)))
+
     # a plant under the new window on the freed back wall
     join(tall_plant('Neuman_Plant', -4.30, 4.72, h=1.15, seed=31),
          'Neuman_Plant')
@@ -570,6 +578,33 @@ def window_run(name, p0, p1, z0, z1, step=1.6):
                          (p.x + n.x * 0.03, p.y + n.y * 0.03, zc),
                          MAT['metal_dark'], bevel=0.003, rot=(0, 0, ang)))
     return parts
+
+
+def glass_door(name, hinge, ang, w=0.90):
+    """A glazed door leaf hinged at `hinge`, swung open at `ang` radians."""
+    hx, hy = hinge
+    p1 = (hx + math.cos(ang) * w, hy + math.sin(ang) * w)
+    parts = glass_wall(name, (hx, hy), p1)
+    tx = hx + math.cos(ang) * (w - 0.10)
+    ty = hy + math.sin(ang) * (w - 0.10)
+    nx, ny = -math.sin(ang), math.cos(ang)
+    for i, side in enumerate((-1, 1)):
+        parts.append(box(f'{name}_Pull{i}', (0.024, 0.024, 0.36),
+                         (tx + nx * 0.055 * side, ty + ny * 0.055 * side,
+                          1.05), MAT['metal'], bevel=0.005, rot=(0, 0, ang)))
+    return parts
+
+
+def glass_band(name, p0, p1, z=1.12, h=0.10):
+    """A frosted privacy band across a glass front."""
+    d = Vector((p1[0] - p0[0], p1[1] - p0[1], 0))
+    L = d.length
+    if L < 0.05:
+        return []
+    ang = math.atan2(d.y, d.x)
+    mid = (Vector((p0[0], p0[1], 0)) + Vector((p1[0], p1[1], 0))) * 0.5
+    return [box(name, (L, 0.026, h), (mid.x, mid.y, z), MAT['frosted'],
+                bevel=0.0, rot=(0, 0, ang))]
 
 
 # ---------------------------------------------------------------- furniture
@@ -676,7 +711,8 @@ def person(name, cx, cy, rz, skin=0, hair=0, shirt='shirt_frost',
     from the reference, sized for this room. `extras`, when given, collects
     parts that should stay separate (the crossed leg on the sofa). When
     `arms_out` is a dict, the requested arms are put there instead of in the
-    body, so they can be pivoted and animated (typing, reaching).
+    body, so they can be pivoted and animated (typing, gesturing, checking a
+    watch).
     """
     P = _faces(rz, cx, cy)
     z0 = CHAIR_LIFT if pose in ('sit', 'couch') else 0.0
@@ -704,11 +740,15 @@ def person(name, cx, cy, rz, skin=0, hair=0, shirt='shirt_frost',
             side = 'L' if sx > 0 else 'R'
             split = arms_out is not None and side in arms_sides
             if split:
+                # the upper arm stays with the body; the forearm and hand
+                # are separate so they can fold at the elbow
+                B(f'{name}_Arm{sx}', (0.10, 0.12, 0.24), sx * 0.24, 0.0,
+                  1.29, sh)
                 arms_out[side] = [
-                    B(f'{name}_Arm{sx}', (0.10, 0.12, 0.44), sx * 0.24, 0.0,
-                      1.19, sh, collect=False),
+                    B(f'{name}_Fore{sx}', (0.09, 0.10, 0.24), sx * 0.24, 0.0,
+                      1.05, sh, collect=False),
                     B(f'{name}_Hand{sx}', (0.09, 0.10, 0.10), sx * 0.24, 0.0,
-                      0.91, sk, collect=False)]
+                      0.89, sk, collect=False)]
             else:
                 B(f'{name}_Arm{sx}', (0.10, 0.12, 0.44), sx * 0.24, 0.0,
                   1.19, sh)
@@ -910,6 +950,11 @@ def bushy_plant(name, cx, cy, h=1.7, z0=0.56, seed=4):
 
 def build_pod():
     parts = []
+    # a round rug anchors the pod on the tile
+    parts.append(cyl('Pod_Rug_Edge', 2.66, 0.014, (POD_CX, POD_CY, 0.007),
+                     MAT['rug_trim'], segs=72))
+    parts.append(cyl('Pod_Rug', 2.50, 0.014, (POD_CX, POD_CY, 0.016),
+                     MAT['rug'], segs=72))
     people = [
         (POD_CX, POD_CY - POD_R, 0, dict(skin=1, hair=1, shirt='shirt_frost',
                                          trousers='trouser_dark')),
@@ -929,6 +974,40 @@ def build_pod():
         port, desk_parts = desk_unit(f'Desk{i}', cx, cy, rz, mug=mugs.get(i))
         PORTS.append(port)
         parts += desk_parts
+        m = Matrix.Translation(Vector((cx, cy, 0))) @ Matrix.Rotation(rz, 4, 'Z')
+
+        def lw(x, y, z, m=m):
+            v = m @ Vector((x, y, z))
+            return (v.x, v.y, v.z)
+
+        # small things that make the desk someone's
+        book_mat = ('accent', 'fabric_soft', 'note_frost', 'paper')[i]
+        parts.append(box(f'Desk{i}_Book', (0.22, 0.30, 0.016),
+                         lw(-0.46, -0.06, DESK_H + 0.031), MAT[book_mat],
+                         bevel=0.004, rot=(0, 0, rz + D(8))))
+        parts.append(box(f'Desk{i}_Pen', (0.12, 0.014, 0.012),
+                         lw(-0.40, -0.27, DESK_H + 0.029), MAT['dark'],
+                         bevel=0.003, rot=(0, 0, rz + D(24))))
+        if i == 0:          # he's on the sofa; his headphones are on the desk
+            parts.append(box('Desk0_Headphones_Band', (0.20, 0.055, 0.024),
+                             lw(0.42, -0.10, DESK_H + 0.108),
+                             MAT['metal_dark'], bevel=0.006, rot=(0, 0, rz)))
+            for k, sx in enumerate((-1, 1)):
+                parts.append(box(f'Desk0_Headphones_Cup{k}', (0.06, 0.10, 0.085),
+                                 lw(0.42 + sx * 0.10, -0.10,
+                                    DESK_H + 0.066), MAT['fabric'],
+                                 bevel=0.008, rot=(0, 0, rz)))
+        if i == 2:
+            parts.append(cyl(f'Desk{i}_Lamp_Base', 0.075, 0.02,
+                             lw(0.55, 0.16, DESK_H + 0.033),
+                             MAT['metal_dark'], segs=14))
+            parts.append(box(f'Desk{i}_Lamp_Stem', (0.022, 0.022, 0.32),
+                             lw(0.55, 0.16, DESK_H + 0.20), MAT['metal'],
+                             bevel=0.003, rot=(0, 0, rz)))
+            parts.append(box(f'Desk{i}_Lamp_Head', (0.17, 0.09, 0.055),
+                             lw(0.50, 0.13, DESK_H + 0.37),
+                             MAT['metal_dark'], bevel=0.008,
+                             rot=(D(16), 0, rz)))
         if i == 0:
             continue          # this one is sitting on the sofa instead
         mx = Matrix.Translation(Vector((cx, cy, 0))) @ Matrix.Rotation(rz, 4, 'Z')
@@ -953,53 +1032,85 @@ def build_pod():
 # ---------------------------------------------------------------- rooms
 def build_office_room():
     parts = []
-    # solid partitions left and right, glazed front with a door
+    # solid partitions left and right, glazed front with the door at its
+    # right end and a glazed leaf swung open into the room
     parts += solid_partition('Office_Partition_L',
                              (OFF_X0 - 0.05, OFF_Y0), (OFF_X0 - 0.05, HY))
     parts += solid_partition('Office_Partition_R',
                              (OFF_X1 + 0.05, OFF_Y0), (OFF_X1 + 0.05, HY))
-    parts += glass_wall('Office_Glass_F1', (OFF_X0, OFF_Y0), (-1.55, OFF_Y0))
-    parts += glass_wall('Office_Glass_F2', (-0.65, OFF_Y0), (OFF_X1, OFF_Y0))
-    # windows onto the exterior wall, either side of the art
-    parts += window_run('Office_Win', (-2.35, HY), (0.85, HY), 1.10, 2.45)
+    parts += glass_wall('Office_Glass_F1', (OFF_X0, OFF_Y0), (0.15, OFF_Y0))
+    parts += glass_wall('Office_Glass_F2', (1.05, OFF_Y0), (OFF_X1, OFF_Y0))
+    parts += glass_band('Office_Glass_Band1', (OFF_X0, OFF_Y0), (0.15, OFF_Y0))
+    parts += glass_band('Office_Glass_Band2', (1.05, OFF_Y0), (OFF_X1, OFF_Y0))
+    parts += glass_door('Office_Door', (1.05, OFF_Y0 + 0.01), D(90))
+    # one wide window across the back wall
+    parts += window_run('Office_Win', (-2.35, HY), (1.10, HY), 1.10, 2.45)
 
-    # the desk tucked into the left corner, with a visitor corner to itself
-    port, desk_parts = desk_unit('Office_Desk', -1.70, 4.50, 0,
-                                 mug='pot_frost')
-    PORTS.append(port)
-    parts += desk_parts
-    mx = Matrix.Translation(Vector((-1.70, 4.50, 0))) @ Matrix.Rotation(0, 4, 'Z')
-    pv = mx @ Vector((0, -0.52, 0))
-    office_arms = {}
-    who = person('Person_Office', pv.x, pv.y, D(180), skin=2, hair=1,
-                 shirt='shirt_teal', trousers='trouser_slate', pose='sit',
-                 arms_out=office_arms)
-    office_body = join(who, 'Person_Office')
-    set_origin(office_body, (pv.x, pv.y, 0))
-    split_person_arms('Person_Office', office_arms, pv.x, pv.y, D(180),
-                      CHAIR_LIFT + 0.36, body=office_body)
+    # two people share the office: one desk against the back wall under the
+    # window, one against the shared partition
+    seats = [
+        ('Window', -1.65, 4.50, 0, 'Person_Office', 'pot_frost',
+         dict(skin=2, hair=1, shirt='shirt_teal', trousers='trouser_slate')),
+        ('Partition', 0.90, 3.90, D(-90), 'Person_Office2', 'pot',
+         dict(skin=0, hair=2, shirt='shirt_slate', trousers='trouser_blue')),
+    ]
+    for label, cx, cy, rz, pname, mug, who in seats:
+        port, desk_parts = desk_unit(f'Office_Desk{label}', cx, cy, rz,
+                                     mug=mug)
+        PORTS.append(port)
+        parts += desk_parts
+        mx = Matrix.Translation(Vector((cx, cy, 0))) @ Matrix.Rotation(rz, 4, 'Z')
+        pv = mx @ Vector((0, -0.52, 0))
+        p_rz = rz + D(180)
+        arms = {}
+        wp = person(pname, pv.x, pv.y, p_rz, pose='sit', arms_out=arms,
+                    **who)
+        body = join(wp, pname)
+        set_origin(body, (pv.x, pv.y, 0))
+        split_person_arms(pname, arms, pv.x, pv.y, p_rz,
+                          CHAIR_LIFT + 0.36, body=body)
 
-    parts += plant('Office_Plant', -2.15, 3.55, 0.9, MAT['pot_frost'],
-                   MAT['leaf'], seed=7, z0=0.0)
-    parts += armchair('Office_Guest', 0.30, 3.60, D(252),
-                      accent=MAT['note_amber'])
-    parts += plant('Office_Guest_Plant', 0.88, 3.18, 0.55, MAT['pot'],
-                   MAT['leaf_teal'], seed=9, z0=0.0)
-    parts.append(box('Office_Cabinet', (0.45, 0.55, 0.72), (0.62, 4.86, 0.36),
-                     MAT['baseboard'], bevel=0.006))
-    parts += plant('Office_Cab_Plant', 0.62, 4.86, 0.42, MAT['pot'],
-                   MAT['leaf_teal'], seed=8, z0=0.72)
+    # a shared planning board on the left wall, a bookcase on the right
+    parts.append(box('Office_Board_Frame', (0.03, 1.50, 0.86),
+                     (-2.535, 3.62, 1.78), MAT['metal_dark'], bevel=0.005))
+    parts.append(box('Office_Board_Face', (0.01, 1.42, 0.78),
+                     (-2.518, 3.62, 1.78), MAT['paper'], bevel=0.003))
+    for i, (mat, yy, zz) in enumerate([
+            ('note_amber', 3.08, 1.98), ('note_frost', 3.42, 1.94),
+            ('note_green', 3.86, 1.66), ('note_frost', 4.08, 2.00)]):
+        parts.append(box(f'Office_Board_Note{i}', (0.006, 0.13, 0.13),
+                         (-2.509, yy, zz), MAT[mat], bevel=0.002))
+    parts.append(box('Office_Board_Line0', (0.004, 0.62, 0.016),
+                     (-2.509, 3.62, 1.84), MAT['metal_dark'], bevel=0.0))
+    parts.append(box('Office_Board_Line1', (0.004, 0.40, 0.016),
+                     (-2.509, 3.72, 1.58), MAT['metal_dark'], bevel=0.0))
+
+    parts.append(box('Office_Shelf', (0.30, 1.20, 0.78),
+                     (-2.40, 3.45, 0.39), MAT['baseboard'], bevel=0.006,
+                     seg=1))
+    parts.append(box('Office_Shelf_Top', (0.34, 1.24, 0.04),
+                     (-2.40, 3.45, 0.80), MAT['desktop'], bevel=0.005))
+    parts.append(box('Office_Shelf_Book0', (0.22, 0.10, 0.26),
+                     (-2.40, 3.02, 0.95), MAT['accent'], bevel=0.004))
+    parts.append(box('Office_Shelf_Book1', (0.20, 0.10, 0.23),
+                     (-2.40, 3.15, 0.935), MAT['fabric_soft'], bevel=0.004))
+    parts += plant('Office_Shelf_Plant', -2.38, 3.80, 0.42, MAT['pot'],
+                   MAT['leaf_teal'], seed=8, z0=0.82)
+
+    parts += tall_plant('Office_Plant', -2.25, 2.42, h=1.10, seed=7)
     return join(parts, 'Office_Room')
 
 
 def build_conference():
     parts = []
-    # glass front around a door, a short glass return, then the shared wall
+    # glass front around a door; the left side is the office partition
     parts += glass_wall('Conf_Glass_F1', (CONF_X0, CONF_Y0), (1.65, CONF_Y0))
     parts += glass_wall('Conf_Glass_F2', (2.55, CONF_Y0), (CONF_X1, CONF_Y0))
-    parts += glass_wall('Conf_Glass_L', (CONF_X0, CONF_Y0), (CONF_X0, OFF_Y0))
+    parts += glass_band('Conf_Glass_Band1', (CONF_X0, CONF_Y0), (1.65, CONF_Y0))
+    parts += glass_band('Conf_Glass_Band2', (2.55, CONF_Y0), (CONF_X1, CONF_Y0))
+    parts += glass_door('Conf_Door', (1.65, CONF_Y0 + 0.01), D(90))
     # one wide window across the exterior wall
-    parts += window_run('Conf_Win', (1.26, HY), (6.10, HY), 1.05, 2.45)
+    parts += window_run('Conf_Win', (1.51, HY), (6.10, HY), 1.05, 2.45)
 
     tx, ty = 3.90, 3.62
     parts.append(box('Conf_Table_Top', (2.60, 1.10, 0.06), (tx, ty, 0.74),
@@ -1009,38 +1120,78 @@ def build_conference():
             parts.append(box(f'Conf_Table_Leg{sx}{sy}', (0.06, 0.06, 0.71),
                              (tx + sx * 1.15, ty + sy * 0.42, 0.355),
                              MAT['metal_dark'], bevel=0.004))
-    # four chairs, two on each side, two of them occupied
+    # four chairs, two on each side; the two people sit opposite each other
     seats = [
         (3.25, 2.92, D(180), dict(skin=1, hair=1, shirt='shirt_snow',
                                   trousers='trouser_slate')),
         (4.55, 2.92, D(180), None),
-        (3.25, 4.32, 0, None),
-        (4.55, 4.32, 0, dict(skin=0, hair=2, shirt='shirt_frost',
+        (3.25, 4.32, 0, dict(skin=0, hair=2, shirt='shirt_frost',
                              trousers='trouser_dark', hair_style='bun')),
+        (4.55, 4.32, 0, None),
     ]
     for i, (cx, cy, rz, who) in enumerate(seats):
         parts += chair(f'Conf_Chair{i}', cx, cy, rz)
         if who:
-            wp = person(f'Person_Conf{i}', cx, cy, rz, pose='sit', **who)
-            set_origin(join(wp, f'Person_Conf{i}'), (cx, cy, 0))
+            arms = {}
+            wp = person(f'Person_Conf{i}', cx, cy, rz, pose='sit',
+                        arms_out=arms, **who)
+            body = join(wp, f'Person_Conf{i}')
+            set_origin(body, (cx, cy, 0))
+            split_person_arms(f'Person_Conf{i}', arms, cx, cy, rz,
+                              CHAIR_LIFT + 0.36, body=body)
+
+    # a shared board on the wall the conference room shares with the office
+    parts.append(box('Conf_Board_Frame', (0.03, 1.36, 0.86),
+                     (1.415, 3.55, 1.72), MAT['metal_dark'], bevel=0.005))
+    parts.append(box('Conf_Board_Face', (0.01, 1.28, 0.78),
+                     (1.433, 3.55, 1.72), MAT['paper'], bevel=0.003))
+    for i, (mat, yy, zz) in enumerate([
+            ('note_frost', 3.10, 1.94), ('note_amber', 3.42, 1.88),
+            ('note_green', 3.92, 1.62)]):
+        parts.append(box(f'Conf_Board_Note{i}', (0.006, 0.13, 0.13),
+                         (1.444, yy, zz), MAT[mat], bevel=0.002))
+    parts.append(box('Conf_Board_Line0', (0.004, 0.60, 0.016),
+                     (1.444, 3.55, 1.78), MAT['metal_dark'], bevel=0.0))
+    parts.append(box('Conf_Board_Line1', (0.004, 0.38, 0.016),
+                     (1.444, 3.66, 1.52), MAT['metal_dark'], bevel=0.0))
+
+    # a low credenza under the back window, and a speakerphone on the table
+    parts.append(box('Conf_Credenza', (3.10, 0.38, 0.60), (3.65, 4.99, 0.30),
+                     MAT['baseboard'], bevel=0.006, seg=1))
+    parts.append(box('Conf_Credenza_Top', (3.16, 0.42, 0.04),
+                     (3.65, 4.99, 0.62), MAT['desktop'], bevel=0.005))
+    for i, (mat, xx, ww, hh) in enumerate([
+            ('accent', 2.55, 0.20, 0.44), ('fabric_soft', 2.80, 0.16, 0.36),
+            ('paper', 4.35, 0.24, 0.42)]):
+        parts.append(box(f'Conf_Credenza_Item{i}', (ww, 0.12, hh),
+                         (xx, 4.94, 0.64 + hh / 2), MAT[mat], bevel=0.004))
+    parts += plant('Conf_Credenza_Plant', 4.95, 4.96, 0.50, MAT['pot_frost'],
+                   MAT['leaf'], seed=19, z0=0.64)
+    parts.append(cyl('Conf_Speaker', 0.13, 0.032, (3.92, 3.66, 0.786),
+                     MAT['metal_dark'], segs=20))
+    parts.append(cyl('Conf_Speaker_Glow', 0.10, 0.006, (3.92, 3.66, 0.804),
+                     MAT['neon_soft'], segs=20))
 
     # a plant in the corner, a laptop and two mugs left from the meeting
     parts += plant('Conf_Plant', 5.80, 4.65, 1.1, MAT['pot_frost'],
                    MAT['leaf_teal'], seed=13)
-    parts.append(box('Conf_Laptop_Base', (0.34, 0.24, 0.02),
-                     (4.30, 3.52, 0.78), MAT['metal_dark'], bevel=0.004))
-    parts.append(box('Conf_Laptop_Lid', (0.34, 0.02, 0.22),
-                     (4.30, 3.40, 0.88), MAT['metal_dark'], bevel=0.004,
-                     rot=(D(18), 0, 0)))
-    parts.append(box('Conf_Laptop_Screen', (0.30, 0.006, 0.18),
-                     (4.30, 3.407, 0.885), MAT['screen'], bevel=0.002,
-                     rot=(D(18), 0, 0)))
+    # the laptop sits at the right end of the table, open toward the pair
+    lap = [
+        box('Conf_Laptop_Base', (0.34, 0.24, 0.02), (0.0, 0.12, 0.78),
+            MAT['metal_dark'], bevel=0.004),
+        box('Conf_Laptop_Lid', (0.34, 0.02, 0.22), (0.0, 0.0, 0.88),
+            MAT['metal_dark'], bevel=0.004, rot=(D(18), 0, 0)),
+        box('Conf_Laptop_Screen', (0.30, 0.006, 0.18), (0.0, 0.007, 0.885),
+            MAT['screen'], bevel=0.002, rot=(D(18), 0, 0)),
+    ]
+    at(lap, 4.45, 3.62, D(90))
+    parts += lap
     parts.append(cyl('Conf_Mug0', 0.035, 0.09, (3.45, 3.35, 0.815),
                      MAT['pot'], segs=10))
     parts.append(cyl('Conf_Mug1', 0.035, 0.09, (3.95, 3.30, 0.815),
                      MAT['pot_frost'], segs=10))
     # the laptop has its own line to Neuman
-    PORTS.append(Vector((4.30, 3.42, 1.00)))
+    PORTS.append(Vector((4.44, 3.62, 1.00)))
     return join(parts, 'Conference')
 
 
@@ -1111,15 +1262,31 @@ def build_coffee():
     parts.append(box('Coffee_MenuMark', (0.012, 0.24, 0.05),
                      (-HX + 0.045, 2.35, 1.70), MAT['accent'], bevel=0.0))
 
-    # the coffee guy, close enough to reach the pot; his free arm is split
-    cpx, cpy, crz = -5.18, 3.30, D(265)
+    # a little bin at the end of the counter
+    parts.append(cyl('Coffee_Bin', 0.13, 0.42, (-6.05, 0.58, 0.21),
+                     MAT['metal_dark'], segs=16))
+    parts.append(cyl('Coffee_Bin_Rim', 0.14, 0.03, (-6.05, 0.58, 0.43),
+                     MAT['metal'], segs=16))
+
+    # the coffee guy, turned towards the room; his free arm folds at the
+    # elbow to check the watch on his wrist
+    cpx, cpy, crz = -5.18, 3.30, D(290)
     arms = {}
     who = person('Person_Coffee', cpx, cpy, crz, skin=0, hair=1,
                  shirt='shirt_deep', trousers='trouser_dark', pose='stand',
                  holding='mug', arms_out=arms, arms_sides=('L',))
     coffee_body = join(who, 'Person_Coffee')
     set_origin(coffee_body, (cpx, cpy, 0))
-    split_arm('Person_Coffee_ArmL', arms['L'], cpx, cpy, crz, 0.24, 0.0, 1.41,
+    P = _faces(crz, cpx, cpy)
+    wx, wy = P(0.24, 0.0)
+    arms['L'].append(box('Person_Coffee_WatchBand', (0.105, 0.115, 0.035),
+                         (wx, wy, 0.96), MAT['metal_dark'], bevel=0.004,
+                         rot=(0, 0, crz)))
+    fx, fy = P(0.24, -0.062)
+    arms['L'].append(box('Person_Coffee_WatchFace', (0.045, 0.014, 0.045),
+                         (fx, fy, 0.96), MAT['paper'], bevel=0.002,
+                         rot=(0, 0, crz)))
+    split_arm('Person_Coffee_ArmL', arms['L'], cpx, cpy, crz, 0.24, 0.0, 1.17,
               body=coffee_body)
     return join(parts, 'Coffee_Point')
 
@@ -1321,6 +1488,25 @@ def build_wall_details():
     parts += window_run('Left_Win_Server', (-HX, 3.15), (-HX, 3.92), 1.15, 2.30)
     parts += window_run('Back_Win', (-5.20, HY), (-3.10, HY), 1.10, 2.40)
 
+    # coat pegs with two coats, and an umbrella stand, by the entrance
+    parts.append(box('Coat_Rail', (0.05, 0.55, 0.09), (-HX + 0.03, -4.90, 1.72),
+                     MAT['metal_dark'], bevel=0.008))
+    for i, yy in enumerate((-5.08, -4.90, -4.72)):
+        parts.append(cyl(f'Coat_Peg{i}', 0.022, 0.10, (-HX + 0.08, yy, 1.72),
+                         MAT['metal'], segs=10, rot=(0, D(90), 0)))
+    parts.append(box('Coat_0', (0.08, 0.28, 0.72), (-HX + 0.11, -5.02, 1.34),
+                     MAT['shirt_deep'], bevel=0.05, seg=2, rot=(0, 0, D(2))))
+    parts.append(box('Coat_1', (0.08, 0.28, 0.60), (-HX + 0.11, -4.74, 1.40),
+                     MAT['note_amber'], bevel=0.05, seg=2, rot=(0, 0, D(-2))))
+    parts.append(cyl('Umbrella_Stand', 0.10, 0.46, (-HX + 0.26, -4.56, 0.23),
+                     MAT['metal_dark'], segs=16))
+    parts.append(cyl('Umbrella_Stand_Rim', 0.115, 0.03, (-HX + 0.26, -4.56, 0.47),
+                     MAT['metal'], segs=16))
+    parts.append(box('Umbrella_Stick', (0.025, 0.025, 0.72),
+                     (-HX + 0.26, -4.56, 0.78), MAT['dark'], bevel=0.004))
+    parts.append(box('Umbrella_Handle', (0.05, 0.10, 0.05),
+                     (-HX + 0.26, -4.56, 1.16), MAT['accent'], bevel=0.012))
+
     return join(parts, 'Wall_Details')
 
 
@@ -1341,11 +1527,50 @@ def dashes_3d(p0, p1, dash=0.14, gap=0.085):
     return out
 
 
+def merge_axis_segs(segs, tol=1e-4):
+    """Merge collinear overlapping segments, so where lines join the bus they
+    are drawn as one dotted run rather than two sets of dashes on top of each
+    other."""
+    groups = {}
+    for a, b in segs:
+        a, b = Vector(a), Vector(b)
+        d = b - a
+        if d.length < 1e-6:
+            continue
+        ax = max(range(3), key=lambda i: abs(d[i]))
+        fixed = tuple(round(a[i], 5) for i in range(3) if i != ax)
+        lo, hi = sorted((a[ax], b[ax]))
+        groups.setdefault((ax,) + fixed, []).append((lo, hi))
+    out = []
+    for key, ivs in groups.items():
+        ax, fixed = key[0], key[1:]
+        ivs.sort()
+        merged = []
+        for lo, hi in ivs:
+            if merged and lo <= merged[-1][1] + tol:
+                merged[-1][1] = max(merged[-1][1], hi)
+            else:
+                merged.append([lo, hi])
+        for lo, hi in merged:
+            p0 = [0.0, 0.0, 0.0]
+            p1 = [0.0, 0.0, 0.0]
+            k = 0
+            for i in range(3):
+                if i == ax:
+                    p0[i], p1[i] = lo, hi
+                else:
+                    p0[i] = p1[i] = fixed[k]
+                    k += 1
+            out.append((tuple(p0), tuple(p1)))
+    return out
+
+
 def build_network():
     """Every port rises to the ceiling, joins a bus, and drops into Neuman.
 
-    The pod's four desks share one ceiling bus; the private office keeps its
-    own run along the back wall. Both come down onto the same rack.
+    The pod's four desks share one ceiling bus; the shared office monitors
+    and the conference laptop share a run along the back wall. All come down
+    onto the same rack.
     """
     bus_y = 1.15
     hero_x, drop_y = NEUMAN_X, NEUMAN_Y
@@ -1365,9 +1590,8 @@ def build_network():
         x_end = max(p.x for p in pod)
         segs.append(((x_end, bus_y, top), (hero_x, bus_y, top)))
         segs.append(((hero_x, bus_y, top), (hero_x, drop_y, top)))
-    # the office line and the conference laptop share one back-wall run:
-    # the laptop's line runs west and joins the office riser, then both
-    # continue to Neuman as a single line
+    # the shared-office monitors and the conference laptop join one back-wall
+    # run into Neuman
     back.sort(key=lambda p: p.x)
     if back:
         lane = 4.72
@@ -1391,6 +1615,7 @@ def build_network():
     # every line meets at one point and goes down as a single drop
     segs.append(((hero_x, drop_y, top), (hero_x, drop_y, 2.14)))
 
+    segs = merge_axis_segs(segs)
     dash_specs = []
     for a, b in segs:
         for center, u, length in dashes_3d(a, b):
@@ -1433,25 +1658,33 @@ def point_on_route(points, u):
 
 def build_animation():
     """Keyframe the office's idle life: typing, talking, the sofa leg, the
-    coffee reach, and the light running along the lines to Neuman."""
+    watch check, Neuman's status bar, and the light running along the lines
+    to Neuman."""
     sc = bpy.context.scene
     fps, end = 30, 601          # 20 seconds, last frame matches the first
     sc.render.fps = fps
     sc.frame_start, sc.frame_end = 1, end
 
-    def key_rot(name, axis, fn, step=10):
+    def key_rot(name, axis, fn, step=10, add_base=False):
         ob = bpy.data.objects.get(name)
         if ob is None:
             print('animation target missing:', name)
             return
         ob.rotation_mode = 'XYZ'
+        base = ob.rotation_euler[axis] if add_base else 0.0
         for f in range(1, end + 1, step):
             t = (f - 1) / fps
-            ob.rotation_euler[axis] = fn(t)
+            ob.rotation_euler[axis] = base + fn(t)
             ob.keyframe_insert('rotation_euler', index=axis, frame=f)
 
     def sine(amp, period, phase=0.0):
         return lambda t: amp * math.sin(math.tau * t / period + phase)
+
+    def bump(t, start, dur):
+        u = (t - start) / dur
+        if u < 0.0 or u > 1.0:
+            return 0.0
+        return 0.5 - 0.5 * math.cos(math.tau * u)
 
     # idle: a slow shift of weight, plus a breathing lean; the conference
     # pair move more, the way people do when they are talking
@@ -1460,38 +1693,87 @@ def build_animation():
         'Person_Pod2': (0.016, 10.0, 2.2, 0.006, 5.0, 1.1),
         'Person_Pod3': (0.018, 10.0, 4.1, 0.006, 5.0, 2.4),
         'Person_Office': (0.020, 10.0, 1.3, 0.008, 5.0, 0.6),
+        'Person_Office2': (0.018, 10.0, 2.9, 0.007, 5.0, 1.2),
         'Person_Couch': (0.012, 10.0, 3.0, 0.005, 5.0, 1.7),
         'Person_Coffee': (0.010, 10.0, 0.8, 0.004, 5.0, 2.9),
         'Person_Conf0': (0.070, 5.0, 0.0, 0.030, 10.0, 0.2),
-        'Person_Conf3': (0.060, 5.0, 2.5, 0.026, 10.0, 1.6),
+        'Person_Conf2': (0.060, 5.0, 2.5, 0.026, 10.0, 1.6),
     }
     for name, (ya, yp, yph, ta, tp, tph) in people.items():
         key_rot(name, 2, sine(ya, yp, yph), step=10)
-        key_rot(name, 0, sine(ta, tp, tph), step=10)
+        lean = sine(ta, tp, tph)
+        if name == 'Person_Coffee':
+            key_rot(name, 0,
+                    lambda t, b=lean: b(t) + 0.10 * bump(t, 4.2, 5.2), step=2)
+        else:
+            key_rot(name, 0, lean, step=10)
 
     # typing: the forearms rock up and down, left and right out of phase
     typing = {'Person_Pod1': 0.0, 'Person_Pod2': 1.0,
-              'Person_Pod3': 2.0, 'Person_Office': 2.6}
+              'Person_Pod3': 2.0, 'Person_Office': 2.6,
+              'Person_Office2': 3.7}
     for name, off in typing.items():
         for side, phase in (('L', 0.0), ('R', math.pi * 0.9)):
             key_rot(f'{name}_Arm{side}_Pivot', 0,
                     sine(0.09, 1.25, phase + off), step=2)
 
+    # conversation: the conference pair gesture at each other; alternating
+    # forearms lift and turn out in speech-like beats with pauses between
+    talkers = {
+        'Person_Conf0': {
+            'L': (5.0, 0.30, 0.42, 0.20),
+            'R': (20.0 / 3.0, 2.20, 0.32, 0.16),
+        },
+        'Person_Conf2': {
+            'L': (5.0, 3.40, 0.28, 0.14),
+            'R': (20.0 / 3.0, 0.90, 0.38, 0.18),
+        },
+    }
+    for name, sides in talkers.items():
+        for side, (period, phase, amp, swing) in sides.items():
+            sx = 1 if side == 'L' else -1
+
+            def env(t, p=period, q=phase):
+                s = math.sin(math.tau * t / p + q)
+                return max(0.0, s) ** 2.2
+
+            key_rot(f'{name}_Arm{side}_Pivot', 0,
+                    lambda t, e=env, a=amp: -(0.08 + a * e(t)), step=2)
+            key_rot(f'{name}_Arm{side}_Pivot', 2,
+                    lambda t, e=env, s=swing, d=sx: d * s * e(t), step=2,
+                    add_base=True)
+
+    # the activity bar on Neuman's cabinet lengthens and shortens in a slow,
+    # uneven pulse, like a machine working
+    status = bpy.data.objects.get('Neuman_Status')
+    if status:
+        for f in range(1, end + 1, 2):
+            t = (f - 1) / fps
+            p = 0.5 + 0.5 * math.sin(
+                math.tau * t / 2.5 + 0.6 * math.sin(math.tau * t / 10.0))
+            status.scale = (1.0, 0.28 + 0.72 * p ** 3, 1.0)
+            status.keyframe_insert('scale', index=1, frame=f)
+
     # the crossed leg taps
     key_rot('Person_Couch_Leg', 0, sine(0.10, 1.25, 0.7), step=2)
 
-    # the coffee arm: rest, reach to the pot, hold, come back; twice
+    # the coffee guy checks his watch: forearm folds up across his chest,
+    # holds while he reads it, then drops back to his side
     arm = bpy.data.objects.get('Person_Coffee_ArmL_Pivot')
     if arm:
         arm.rotation_mode = 'XYZ'
-        for start in (0.0, 10.0):
-            for t, ang in ((0.0, 0.0), (1.8, 0.0), (3.2, -1.15),
-                           (4.4, -1.15), (5.8, 0.0), (10.0, 0.0)):
-                f = int(round((start + t) * fps)) + 1
-                if f > end:
-                    continue
-                arm.rotation_euler.x = ang
-                arm.keyframe_insert('rotation_euler', index=0, frame=f)
+        base_z = arm.rotation_euler[2]
+        for t, rx, rz in ((0.0, 0.0, 0.0), (3.6, 0.0, 0.0),
+                          (4.8, -1.48, -0.30), (6.6, -1.56, -0.38),
+                          (8.4, -1.48, -0.30), (9.6, 0.0, 0.0),
+                          (20.0, 0.0, 0.0)):
+            f = int(round(t * fps)) + 1
+            if f > end:
+                continue
+            arm.rotation_euler.x = rx
+            arm.rotation_euler.z = base_z + rz
+            arm.keyframe_insert('rotation_euler', index=0, frame=f)
+            arm.keyframe_insert('rotation_euler', index=2, frame=f)
 
     # light running along each route to Neuman, pulsing as it goes
     for i, route in enumerate(ROUTES):
