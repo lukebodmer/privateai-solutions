@@ -364,8 +364,8 @@ tile is a one-file YAML add plus a sync-written schema key.
 
 ### Admin dashboard
 
-**URL:** `/admin` (dev-only — renders nothing in production builds
-via `import.meta.env.DEV` guard)
+**URL:** `/admin` (dev-only — the production build drops the page,
+so it is a 404 there)
 
 Start `pnpm dev` then open `http://localhost:4321/admin`:
 
@@ -900,5 +900,6 @@ Everything is built ahead of time. Cloudflare Pages serves HTML directly.
 No database, no API, no server process. The admin server and Neuman only
 run on Luke's machines — never deployed.
 
-The admin page at `/admin` checks `import.meta.env.DEV` at build time. In
-production it produces an empty document.
+The admin page at `/admin` is dev-only: `astro.config.mjs` removes it after
+the production build, so `/admin` is a 404 there. Its `import.meta.env.DEV`
+guard also keeps the dashboard out of the markup.
