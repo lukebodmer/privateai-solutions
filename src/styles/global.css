@@ -203,6 +203,11 @@
 .post-hero figcaption {
   @apply mt-2 text-[11px] text-nord-600;
 }
+.post-hero figcaption sup {
+  @apply text-[0.7em];
+  line-height: 0;
+  vertical-align: super;
+}
 
 /* Screenshot disclosures inside the report list: the summary carries the
    source's colour, the figure opens below it. */
