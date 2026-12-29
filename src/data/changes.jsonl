@@ -1436,3 +1436,55 @@
 {"date":"2026-12-24","entity":"model/minimax-m3","key":"providers","from":"7 rows","to":"6 rows","by":"auto","source":"https://openrouter.ai/minimax/minimax-m3"}
 {"date":"2026-12-24","entity":"harness/pi","key":"language","from":"3 rows","to":"3 rows","by":"auto","source":"https://github.com/earendil-works/pi"}
 {"date":"2026-12-24","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}
+{"date":"2026-12-26","entity":"model/glm-5.3-flash","key":"benchmark.arena_text_science","from":1493,"to":1494,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-26","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_coding","from":1539,"to":1538,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-26","entity":"model/kimi-k3.1-pro","key":"benchmark.arena_text_legal","from":1479,"to":1480,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-26","entity":"model/minimax-m3","key":"benchmark.arena_text_coding","from":1490,"to":1491,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-26","entity":"model/qwen3.8-27b","key":"benchmark.arena_text_legal","from":1438,"to":1439,"by":"auto","source":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"}
+{"date":"2026-12-26","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.input_per_m_usd","from":0.147,"to":0.15,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-26","entity":"model/deepseek-v4.1-flash-1017","key":"providers","from":"60 rows","to":"58 rows","by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-26","entity":"model/glm-5.3-flash","key":"pricing.input_per_m_usd","from":0.1275,"to":0.13,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-26","entity":"model/glm-5.3-flash","key":"pricing.output_per_m_usd","from":0.4,"to":0.429,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-26","entity":"model/glm-5.3-flash","key":"pricing.blended_per_m_usd","from":0.1975,"to":0.1988,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-26","entity":"model/glm-5.3-flash","key":"providers","from":"47 rows","to":"46 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-26","entity":"model/glm-5.3","key":"pricing.input_per_m_usd","from":0.98,"to":0.75,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-26","entity":"model/glm-5.3","key":"pricing.output_per_m_usd","from":3.388,"to":3.3,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-26","entity":"model/glm-5.3","key":"pricing.cached_input_per_m_usd","from":0.145,"to":0.15,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-26","entity":"model/glm-5.3","key":"pricing.blended_per_m_usd","from":1.505,"to":1.3125,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-26","entity":"model/glm-5.3","key":"pricing.blended_min_per_m_usd","from":0.3824,"to":0.4466,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-26","entity":"model/glm-5.3","key":"providers","from":"50 rows","to":"47 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-26","entity":"model/kimi-k3.1-pro","key":"pricing.input_per_m_usd","from":1.9,"to":2,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-26","entity":"model/kimi-k3.1-pro","key":"pricing.blended_min_per_m_usd","from":1.9,"to":1.4975,"by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-26","entity":"model/kimi-k3.1-pro","key":"providers","from":"45 rows","to":"47 rows","by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-26","entity":"model/qwen-4-35b-a3b","key":"providers","from":"18 rows","to":"19 rows","by":"auto","source":"https://openrouter.ai/qwen/qwen4-35b-a3b"}
+{"date":"2026-12-26","entity":"model/qwen3.8-27b","key":"pricing.output_per_m_usd","from":1.955,"to":1.95,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-26","entity":"model/qwen3.8-27b","key":"pricing.cached_input_per_m_usd","from":0.05,"to":0.0475,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-26","entity":"model/qwen3.8-27b","key":"pricing.blended_per_m_usd","from":0.5781,"to":0.575,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-26","entity":"model/qwen3.8-27b","key":"providers","from":"24 rows","to":"23 rows","by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-26","entity":"harness/deepseek-harness","key":"language","from":"2 rows","to":"2 rows","by":"auto","source":"https://github.com/deepseek-ai/deepseek-harness"}
+{"date":"2026-12-26","entity":"harness/opencode","key":"language","from":"4 rows","to":"4 rows","by":"auto","source":"https://github.com/anomalyco/opencode"}
+{"date":"2026-12-26","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}
+{"date":"2026-12-28","entity":"model/deepseek-v4.1-flash-1017","key":"pricing.cached_input_per_m_usd","from":0.0042,"to":0.0044,"by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-28","entity":"model/deepseek-v4.1-flash-1017","key":"providers","from":"58 rows","to":"55 rows","by":"auto","source":"https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"}
+{"date":"2026-12-28","entity":"model/glm-5.3-flash","key":"pricing.input_per_m_usd","from":0.13,"to":0.12,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-28","entity":"model/glm-5.3-flash","key":"pricing.output_per_m_usd","from":0.429,"to":0.4,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-28","entity":"model/glm-5.3-flash","key":"pricing.cached_input_per_m_usd","from":0.026,"to":0.024,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-28","entity":"model/glm-5.3-flash","key":"pricing.blended_per_m_usd","from":0.1988,"to":0.19,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-28","entity":"model/glm-5.3-flash","key":"providers","from":"46 rows","to":"47 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3-flash"}
+{"date":"2026-12-28","entity":"model/glm-5.3","key":"pricing.input_per_m_usd","from":0.75,"to":0.83,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-28","entity":"model/glm-5.3","key":"pricing.output_per_m_usd","from":3.3,"to":3.4,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-28","entity":"model/glm-5.3","key":"pricing.cached_input_per_m_usd","from":0.15,"to":0.152,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-28","entity":"model/glm-5.3","key":"pricing.blended_per_m_usd","from":1.3125,"to":1.355,"by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-28","entity":"model/glm-5.3","key":"providers","from":"47 rows","to":"46 rows","by":"auto","source":"https://openrouter.ai/z-ai/glm-5.3"}
+{"date":"2026-12-28","entity":"model/kimi-k3.1-pro","key":"providers","from":"47 rows","to":"47 rows","by":"auto","source":"https://openrouter.ai/moonshotai/kimi-k3.1-pro"}
+{"date":"2026-12-28","entity":"model/qwen-4-35b-a3b","key":"pricing.output_per_m_usd","from":0.36,"to":0.355,"by":"auto","source":"https://openrouter.ai/qwen/qwen4-35b-a3b"}
+{"date":"2026-12-28","entity":"model/qwen-4-35b-a3b","key":"pricing.blended_per_m_usd","from":0.135,"to":0.1338,"by":"auto","source":"https://openrouter.ai/qwen/qwen4-35b-a3b"}
+{"date":"2026-12-28","entity":"model/qwen-4-35b-a3b","key":"providers","from":"19 rows","to":"18 rows","by":"auto","source":"https://openrouter.ai/qwen/qwen4-35b-a3b"}
+{"date":"2026-12-28","entity":"model/qwen3.8-27b","key":"pricing.input_per_m_usd","from":0.2,"to":0.19,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-28","entity":"model/qwen3.8-27b","key":"pricing.output_per_m_usd","from":1.95,"to":1.9125,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-28","entity":"model/qwen3.8-27b","key":"pricing.cached_input_per_m_usd","from":0.0475,"to":0.045,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-28","entity":"model/qwen3.8-27b","key":"pricing.blended_per_m_usd","from":0.575,"to":0.5781,"by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-28","entity":"model/qwen3.8-27b","key":"providers","from":"23 rows","to":"24 rows","by":"auto","source":"https://openrouter.ai/qwen/qwen3.8-27b"}
+{"date":"2026-12-28","entity":"model/qwen-4-35b-a3b","key":"quantizations_unsloth","from":"23 rows","to":"23 rows","by":"auto","source":"https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"}
+{"date":"2026-12-28","entity":"harness/opencode","key":"language","from":"4 rows","to":"4 rows","by":"auto","source":"https://github.com/anomalyco/opencode"}
+{"date":"2026-12-28","entity":"harness/qwen-code","key":"language","from":"5 rows","to":"5 rows","by":"auto","source":"https://github.com/QwenLM/qwen-code"}

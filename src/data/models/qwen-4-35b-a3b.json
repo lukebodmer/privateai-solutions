@@ -236,15 +236,15 @@
       "value": [
         {
           "name": "UD-IQ1_S",
-          "size_gb": 21.3
+          "size_gb": 21.9
         },
         {
           "name": "UD-IQ1_M",
-          "size_gb": 22.3
+          "size_gb": 23
         },
         {
           "name": "UD-IQ2_XXS",
-          "size_gb": 23.4
+          "size_gb": 23.9
         },
         {
           "name": "UD-IQ2_XS",
@@ -264,11 +264,11 @@
         },
         {
           "name": "UD-IQ3_XXS",
-          "size_gb": 28.7
+          "size_gb": 28.8
         },
         {
           "name": "UD-IQ3_S",
-          "size_gb": 29.8
+          "size_gb": 29.9
         },
         {
           "name": "UD-Q3_K_XL",
@@ -292,7 +292,7 @@
         },
         {
           "name": "UD-Q4_K_XL",
-          "size_gb": 36.2
+          "size_gb": 36.6
         },
         {
           "name": "UD-Q5_K_S",
@@ -320,7 +320,7 @@
         },
         {
           "name": "UD-Q8_K_XL",
-          "size_gb": 62.3
+          "size_gb": 63.4
         },
         {
           "name": "BF16",
@@ -328,10 +328,10 @@
         }
       ],
       "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-      "fetched": "2026-12-14",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-15",
-      "snapshot_hash": "09dc9bec2c62c26827a019ad5a9c08f5e930db1f77d5275c776683dda86b3501",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "c0f6bbac7932efa4b500d5599800638fc28a993559a9c041ba1229e6dfa1f6e4",
       "snapshot_ext": "json"
     },
     "snapshot.bartowski_gguf": {
@@ -490,12 +490,12 @@
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
-      "value": 0.36,
+      "value": 0.355,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "8388cdb6f57901727379e0df2da11fe2627cc7705bb5480e0feb0f91c615a695",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "65732ac9dd85a513db396b78f32f659c3da9b70c837624c349da539818966955",
       "snapshot_ext": "json"
     },
     "pricing.cached_input_per_m_usd": {
@@ -508,12 +508,12 @@
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.135,
+      "value": 0.1338,
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-22",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-22",
-      "snapshot_hash": "8388cdb6f57901727379e0df2da11fe2627cc7705bb5480e0feb0f91c615a695",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "65732ac9dd85a513db396b78f32f659c3da9b70c837624c349da539818966955",
       "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
@@ -544,6 +544,22 @@
           "context_length": 1048576
         },
         {
+          "provider": "DekaLLM",
+          "quantization": "unknown",
+          "input": 0.03,
+          "output": 0.18,
+          "cached_input": 0.0015,
+          "context_length": 262144
+        },
+        {
+          "provider": "Io Net",
+          "quantization": "fp8",
+          "input": 0.03,
+          "output": 0.18,
+          "cached_input": 0.0015,
+          "context_length": 262144
+        },
+        {
           "provider": "PrimeIntellect",
           "quantization": "fp8",
           "input": 0.03,
@@ -552,19 +568,11 @@
           "context_length": 1048576
         },
         {
-          "provider": "Chutes",
-          "quantization": "fp4",
-          "input": 0.036,
-          "output": 0.22,
-          "cached_input": 0.0018,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Io Net",
+          "provider": "Wafer",
           "quantization": "fp8",
-          "input": 0.045,
-          "output": 0.268,
-          "cached_input": 0.0023,
+          "input": 0.03,
+          "output": 0.18,
+          "cached_input": 0.003,
           "context_length": 262144
         },
         {
@@ -624,22 +632,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "DekaLLM",
-          "quantization": "unknown",
-          "input": 0.06,
-          "output": 0.36,
-          "cached_input": 0.003,
-          "context_length": 262144
-        },
-        {
-          "provider": "Inworld",
-          "quantization": "unknown",
-          "input": 0.06,
-          "output": 0.36,
-          "cached_input": 0.003,
-          "context_length": 983040
-        },
-        {
           "provider": "Modal",
           "quantization": "fp8",
           "input": 0.06,
@@ -664,6 +656,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "Chutes",
+          "quantization": "fp4",
+          "input": 0.06,
+          "output": 0.37,
+          "cached_input": 0.003,
+          "context_length": 1048576
+        },
+        {
           "provider": "PrimeIntellect",
           "quantization": "fp8",
           "input": 0.12,
@@ -673,10 +673,10 @@
         }
       ],
       "source": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "a4b2b366307d30e6b76e4b6f08c61c34517ee5c38d0c04d4199aa0c0a98a347d",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "65732ac9dd85a513db396b78f32f659c3da9b70c837624c349da539818966955",
       "snapshot_ext": "json"
     },
     "benchmark.arena_agent_code": {

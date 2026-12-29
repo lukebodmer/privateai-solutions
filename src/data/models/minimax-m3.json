@@ -453,12 +453,12 @@
       "quote": "MiniMax-M3"
     },
     "benchmark.arena_text_coding": {
-      "value": 1490,
+      "value": 1491,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-12-16",
+      "fetched": "2026-12-26",
       "verified_by": "auto",
-      "verified_at": "2026-12-16",
-      "snapshot_hash": "957035ae56ae90ef0ec1a49ce04013f097437f4e5c7734d277368e7504c55d58",
+      "verified_at": "2026-12-26",
+      "snapshot_hash": "d459a8b83899d6c432fadac2e78e4bc082940f43ee8bb1ab6904c0a9b7df7b8d",
       "snapshot_ext": "parquet"
     },
     "pricing.blended_min_per_m_usd": {

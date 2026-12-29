@@ -29,7 +29,10 @@ const fmt = (d: Date) =>
         )}
       </div>
       <h1 class="text-[2rem] sm:text-[2.75rem] font-light text-nord-50 leading-[1.1] tracking-[-0.03em]">{post.data.title}</h1>
-      <p class="text-nord-400 text-base mt-4 leading-relaxed">{post.data.description}</p>
+      <p class="mt-3 text-xs text-nord-500">Written by Luke Bodmer, PhD</p>
+      {post.data.description && (
+        <p class="text-nord-400 text-base mt-4 leading-relaxed">{post.data.description}</p>
+      )}
     </header>
 
     <article class:list={["prose-blog", post.slug === "cost-comparison-local-ai-vs-cloud" && "center-h2"]}>

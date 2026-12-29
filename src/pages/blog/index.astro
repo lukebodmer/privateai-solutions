@@ -32,7 +32,9 @@ const fmt = (d: Date) =>
               </h2>
               <span class="text-[11px] text-nord-500 font-mono shrink-0">{fmt(post.data.date)}</span>
             </div>
-            <p class="text-nord-400 text-sm mt-2 leading-relaxed">{post.data.description}</p>
+            {post.data.description && (
+              <p class="text-nord-400 text-sm mt-2 leading-relaxed">{post.data.description}</p>
+            )}
           </a>
         </li>
       ))}

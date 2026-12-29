@@ -183,12 +183,12 @@
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_coding": {
-      "value": 1539,
+      "value": 1538,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-26",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "928225e1429796120b21830b1e79af9239e4b07bef4c1415bb0500e469efb5aa",
+      "verified_at": "2026-12-26",
+      "snapshot_hash": "d459a8b83899d6c432fadac2e78e4bc082940f43ee8bb1ab6904c0a9b7df7b8d",
       "snapshot_ext": "parquet"
     },
     "native_size_gb": {
@@ -224,12 +224,12 @@
       "verified_at": "2026-11-12"
     },
     "pricing.input_per_m_usd": {
-      "value": 1.9,
+      "value": 2,
       "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "fetched": "2026-12-24",
+      "fetched": "2026-12-26",
       "verified_by": "auto",
-      "verified_at": "2026-12-24",
-      "snapshot_hash": "10c8a95ab80b8810a0f834eac6dee35a638e9af23e3bfa214d99a513f2d706c6",
+      "verified_at": "2026-12-26",
+      "snapshot_hash": "d6d7c33768f5d517e923c5affc96ad4397273390f2865fdfa6ad57c80428b923",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
@@ -260,22 +260,30 @@
       "snapshot_ext": "json"
     },
     "pricing.blended_min_per_m_usd": {
-      "value": 1.9,
+      "value": 1.4975,
       "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "fetched": "2026-12-24",
+      "fetched": "2026-12-26",
       "verified_by": "auto",
-      "verified_at": "2026-12-24",
-      "snapshot_hash": "10c8a95ab80b8810a0f834eac6dee35a638e9af23e3bfa214d99a513f2d706c6",
+      "verified_at": "2026-12-26",
+      "snapshot_hash": "d6d7c33768f5d517e923c5affc96ad4397273390f2865fdfa6ad57c80428b923",
       "snapshot_ext": "json"
     },
     "providers": {
       "value": [
         {
           "provider": "Ornn",
-          "quantization": "unknown",
-          "input": 0.91,
-          "output": 4.87,
-          "cached_input": 0.0784,
+          "quantization": "mxfp4",
+          "input": 0.66,
+          "output": 4.01,
+          "cached_input": 0.059,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Morph",
+          "quantization": "fp8",
+          "input": 0.846,
+          "output": 5.157,
+          "cached_input": 0.098,
           "context_length": 1048576
         },
         {
@@ -303,11 +311,19 @@
           "context_length": 1048576
         },
         {
-          "provider": "Morph",
-          "quantization": "fp8",
-          "input": 1.069,
-          "output": 6.671,
-          "cached_input": 0.127,
+          "provider": "Nex AGI",
+          "quantization": "mxfp4",
+          "input": 0.65,
+          "output": 8,
+          "cached_input": 0.2,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Thinking Machines",
+          "quantization": "fp4",
+          "input": 0.65,
+          "output": 8,
+          "cached_input": 0.08,
           "context_length": 1048576
         },
         {
@@ -327,22 +343,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "Thinking Machines",
-          "quantization": "fp4",
-          "input": 0.3,
-          "output": 10,
-          "cached_input": 0.05,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Nex AGI",
-          "quantization": "mxfp4",
-          "input": 1.4,
-          "output": 7,
-          "cached_input": 0.14,
-          "context_length": 1048576
-        },
-        {
           "provider": "InferenceNet",
           "quantization": "mxfp4",
           "input": 1.41,
@@ -359,12 +359,20 @@
           "context_length": 1048576
         },
         {
-          "provider": "Io Net",
-          "quantization": "fp4",
-          "input": 1.6,
-          "output": 7,
-          "cached_input": 0.16,
-          "context_length": 600000
+          "provider": "InferenceNet",
+          "quantization": "mxfp4",
+          "input": 2.1,
+          "output": 5.6,
+          "cached_input": 0.21,
+          "context_length": 1048576
+        },
+        {
+          "provider": "InferenceNet",
+          "quantization": "mxfp4",
+          "input": 2.1,
+          "output": 5.6,
+          "cached_input": 0.21,
+          "context_length": 1048576
         },
         {
           "provider": "Sail Research",
@@ -407,6 +415,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "Io Net",
+          "quantization": "fp4",
+          "input": 1.7,
+          "output": 8,
+          "cached_input": 0.17,
+          "context_length": 1048576
+        },
+        {
           "provider": "Doubleword",
           "quantization": "mxfp4",
           "input": 1.65,
@@ -420,22 +436,6 @@
           "input": 1.65,
           "output": 8.25,
           "cached_input": 0.165,
-          "context_length": 1048576
-        },
-        {
-          "provider": "InferenceNet",
-          "quantization": "mxfp4",
-          "input": 2.1,
-          "output": 8,
-          "cached_input": 0.21,
-          "context_length": 1048576
-        },
-        {
-          "provider": "InferenceNet",
-          "quantization": "mxfp4",
-          "input": 2.1,
-          "output": 8,
-          "cached_input": 0.21,
           "context_length": 1048576
         },
         {
@@ -495,6 +495,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "Inferact vLLM",
+          "quantization": "mxfp4",
+          "input": 2,
+          "output": 10,
+          "cached_input": 0.25,
+          "context_length": 1048576
+        },
+        {
           "provider": "Modal",
           "quantization": "mxfp4",
           "input": 2,
@@ -505,14 +513,6 @@
         {
           "provider": "Moonshot AI",
           "quantization": "mxfp4",
-          "input": 2,
-          "output": 10,
-          "cached_input": 0.2,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Nebius",
-          "quantization": "fp4",
           "input": 2,
           "output": 10,
           "cached_input": 0.2,
@@ -537,6 +537,14 @@
         {
           "provider": "River",
           "quantization": "unknown",
+          "input": 2,
+          "output": 10,
+          "cached_input": 0.2,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Tenstorrent",
+          "quantization": "fp8",
           "input": 2,
           "output": 10,
           "cached_input": 0.2,
@@ -580,6 +588,14 @@
           "input": 2.5,
           "output": 12.5,
           "cached_input": 0.25,
+          "context_length": 1048576
+        },
+        {
+          "provider": "Chutes",
+          "quantization": "mxfp4",
+          "input": 2.7,
+          "output": 13.5,
+          "cached_input": 0.27,
           "context_length": 1048576
         },
         {
@@ -632,10 +648,10 @@
         }
       ],
       "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "fetched": "2026-12-24",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-24",
-      "snapshot_hash": "10c8a95ab80b8810a0f834eac6dee35a638e9af23e3bfa214d99a513f2d706c6",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "a5a742588f33ab40262a0774235fca7cba87d8293b269dde337ff51f246266b8",
       "snapshot_ext": "json"
     },
     "architecture.experts": {
@@ -657,12 +673,12 @@
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {
-      "value": 1479,
+      "value": 1480,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-12-24",
+      "fetched": "2026-12-26",
       "verified_by": "auto",
-      "verified_at": "2026-12-24",
-      "snapshot_hash": "a0fc6469348efa1238d013dd8a51dfa596c9afcde107056c09d622b771ecd278",
+      "verified_at": "2026-12-26",
+      "snapshot_hash": "d459a8b83899d6c432fadac2e78e4bc082940f43ee8bb1ab6904c0a9b7df7b8d",
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {

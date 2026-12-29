@@ -193,6 +193,14 @@
   max-width: 420px;
 }
 
+/* A post's lead image: full column width, directly under the subtitle. */
+.post-hero {
+  @apply my-0;
+}
+.post-hero img {
+  @apply h-auto w-full rounded-xl border border-nord-800;
+}
+
 /* Screenshot disclosures inside the report list: the summary carries the
    source's colour, the figure opens below it. */
 .shot-details {
@@ -564,4 +572,19 @@ dialog[data-post-lightbox]::backdrop {
 /* This post's section headings sit centred over their content. */
 .prose-blog.center-h2 h2 {
   text-align: center;
+}
+
+/* An essay's part headings, set apart from ordinary section headings, and a
+   coloured lead-in for an item in a list. */
+.prose-blog h2.essay-heading {
+  @apply mt-16 mb-3 border-t border-nord-800 pt-8 text-center text-2xl font-light uppercase tracking-[0.18em] text-nord-50;
+}
+.prose-blog .essay-accent {
+  color: #ebcb8b;
+  font-weight: 600;
+}
+.prose-blog .essay-detail {
+  display: block;
+  margin-left: 1.5rem;
+  color: #9aa8bc;
 }

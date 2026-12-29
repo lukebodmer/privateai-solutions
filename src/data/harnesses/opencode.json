@@ -29,15 +29,15 @@
       "value": [
         {
           "name": "Rust",
-          "percent": 45.9
+          "percent": 46.1
         },
         {
           "name": "TypeScript",
-          "percent": 31.2
+          "percent": 31.3
         },
         {
           "name": "MDX",
-          "percent": 19.6
+          "percent": 19.4
         },
         {
           "name": "Other",
@@ -45,10 +45,10 @@
         }
       ],
       "source": "https://github.com/anomalyco/opencode",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "3c6e6838083a8b90f020409d0cee9398a62b8569bbf2d9deb2d6b34a791a8581",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "67c247b78a616bf590be9b344acf497b4e90743f9e0356ec09c5feeec1c96fe6",
       "snapshot_ext": "json"
     },
     "my_take": {

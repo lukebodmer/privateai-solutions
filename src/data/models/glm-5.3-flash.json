@@ -203,30 +203,30 @@
       "snapshot_ext": "json"
     },
     "pricing.input_per_m_usd": {
-      "value": 0.1275,
+      "value": 0.12,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "398859d0c1de9f7510a1ac822d6ad5019f458d80325950edf9bc5ead44ce37cf",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "a88abe0c29b652c2d9b725f1232b65c0074f2e5eb3255300e141485f3a857672",
       "snapshot_ext": "json"
     },
     "pricing.output_per_m_usd": {
       "value": 0.4,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "398859d0c1de9f7510a1ac822d6ad5019f458d80325950edf9bc5ead44ce37cf",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "a88abe0c29b652c2d9b725f1232b65c0074f2e5eb3255300e141485f3a857672",
       "snapshot_ext": "json"
     },
     "pricing.blended_per_m_usd": {
-      "value": 0.1975,
+      "value": 0.19,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "398859d0c1de9f7510a1ac822d6ad5019f458d80325950edf9bc5ead44ce37cf",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "a88abe0c29b652c2d9b725f1232b65c0074f2e5eb3255300e141485f3a857672",
       "snapshot_ext": "json"
     },
     "speed.output_tokens_per_second": {
@@ -292,12 +292,12 @@
       "snapshot_ext": "html"
     },
     "pricing.cached_input_per_m_usd": {
-      "value": 0.026,
+      "value": 0.024,
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "398859d0c1de9f7510a1ac822d6ad5019f458d80325950edf9bc5ead44ce37cf",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "a88abe0c29b652c2d9b725f1232b65c0074f2e5eb3255300e141485f3a857672",
       "snapshot_ext": "json"
     },
     "arena_name": {
@@ -417,6 +417,14 @@
           "context_length": 1048576
         },
         {
+          "provider": "DekaLLM",
+          "quantization": "unknown",
+          "input": 0.08,
+          "output": 0.4,
+          "cached_input": 0.024,
+          "context_length": 1048576
+        },
+        {
           "provider": "Doubleword",
           "quantization": "fp4",
           "input": 0.1,
@@ -430,6 +438,14 @@
           "input": 0.14,
           "output": 0.25,
           "cached_input": 0.05,
+          "context_length": 1048576
+        },
+        {
+          "provider": "OpenInference",
+          "quantization": "fp4",
+          "input": 0.1,
+          "output": 0.38,
+          "cached_input": 0.015,
           "context_length": 1048576
         },
         {
@@ -529,14 +545,6 @@
           "context_length": 1048576
         },
         {
-          "provider": "DekaLLM",
-          "quantization": "unknown",
-          "input": 0.1,
-          "output": 0.5,
-          "cached_input": 0.03,
-          "context_length": 1048576
-        },
-        {
           "provider": "Inworld",
           "quantization": "unknown",
           "input": 0.1275,
@@ -602,14 +610,6 @@
         },
         {
           "provider": "ModelRun",
-          "quantization": "fp4",
-          "input": 0.15,
-          "output": 0.5,
-          "cached_input": 0.03,
-          "context_length": 1048576
-        },
-        {
-          "provider": "Nebius",
           "quantization": "fp4",
           "input": 0.15,
           "output": 0.5,
@@ -706,10 +706,10 @@
         }
       ],
       "source": "https://openrouter.ai/z-ai/glm-5.3-flash",
-      "fetched": "2026-12-23",
+      "fetched": "2026-12-28",
       "verified_by": "auto",
-      "verified_at": "2026-12-23",
-      "snapshot_hash": "398859d0c1de9f7510a1ac822d6ad5019f458d80325950edf9bc5ead44ce37cf",
+      "verified_at": "2026-12-28",
+      "snapshot_hash": "a88abe0c29b652c2d9b725f1232b65c0074f2e5eb3255300e141485f3a857672",
       "snapshot_ext": "json"
     },
     "benchmark.arena_text_legal": {
@@ -722,12 +722,12 @@
       "snapshot_ext": "parquet"
     },
     "benchmark.arena_text_science": {
-      "value": 1493,
+      "value": 1494,
       "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "fetched": "2026-12-24",
+      "fetched": "2026-12-26",
       "verified_by": "auto",
-      "verified_at": "2026-12-24",
-      "snapshot_hash": "a0fc6469348efa1238d013dd8a51dfa596c9afcde107056c09d622b771ecd278",
+      "verified_at": "2026-12-26",
+      "snapshot_hash": "d459a8b83899d6c432fadac2e78e4bc082940f43ee8bb1ab6904c0a9b7df7b8d",
       "snapshot_ext": "parquet"
     },
     "kv_cache_bytes_per_token": {
