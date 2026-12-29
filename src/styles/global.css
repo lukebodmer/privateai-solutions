@@ -200,6 +200,9 @@
 .post-hero img {
   @apply h-auto w-full rounded-xl border border-nord-800;
 }
+.post-hero figcaption {
+  @apply mt-2 text-[11px] text-nord-600;
+}
 
 /* Screenshot disclosures inside the report list: the summary carries the
    source's colour, the figure opens below it. */
