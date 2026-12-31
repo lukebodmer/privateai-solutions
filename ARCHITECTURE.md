@@ -821,6 +821,7 @@ with a safe slug charset.
 | `src/lib/docs.ts`, `src/layouts/DocsLayout.astro`, `src/pages/docs/`, `src/components/DocCard.astro` | The docs section: sidebar groups, layout, pages, the card `/docs` and the home page share |
 | `scripts/sync-{aa,arena,openrouter,hf,github}.mjs` | API syncs |
 | `scripts/ingest-snapshots.mjs` | Content-addressed archive (`ingestBytes`) |
+| `src/components/DemoVideo.astro`, `public/neuman/` | The home page's demo reels: muted player with seek, pause, replay and expand; each reel is `<name>.webm` (AV1), `<name>.mp4` (H.264, faststart) and `<name>-poster.jpg`. How the reels are made is in `assets/neuman/README.md` |
 | `src/components/GliderMark.astro`, `public/favicon.svg` | The mark: a Game of Life glider, animated through its four generations on nav hover and on the 404 page |
 | `src/components/OfficeScene.astro` | The home page hero's background: the office Neuman lives in, a prerendered 20 s transparent video loop (alpha WebM with an MP4 fallback and poster) whose people, the light along the lines to the cabinet, and the camera drift are all in the loop |
 | `src/components/LifeWord.astro` | The last word of the hero's first line, taken away and put back by a band of Game of Life cells |

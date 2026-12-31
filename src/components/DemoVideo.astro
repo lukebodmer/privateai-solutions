@@ -1,13 +1,10 @@
 ---
-// A screen recording of Neuman at work: muted, played once while on screen,
-// with a seek bar, a pause button, a "Watch again" overlay at the end and an
-// expand button that lifts it into a large view over the page.
+// A video of Neuman at work: muted, played once while on screen, with a seek
+// bar, a pause button, a "Watch again" overlay at the end and an expand
+// button that lifts it into a large view over the page.
 // Expects `public/neuman/<name>.webm` (AV1), `<name>.mp4` (H.264, faststart)
-// and `<name>-poster.jpg`, made from `assets/neuman/<name>-source.*` at
-// 1080p30 with no audio, cropped of the screen grab's border and cut before
-// any fade to black, so the last frame is worth looking at behind the replay
-// button. Two recordings are sped up: Blender plays the source's 0:04-0:10
-// at 2x, and research plays 0:00-0:09 at 2.5x.
+// and `<name>-poster.jpg` at 1080p30 with no audio, ending on a frame worth
+// leaving behind the replay button.
 interface Props {
   name: string;
   label: string;
